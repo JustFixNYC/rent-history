@@ -167,7 +167,8 @@ $rail-gutter: 3.5rem; // 56px per Figma
 
     > .timeline-element__copy-paragraph,
     > .timeline-element__section-heading,
-    > .timeline-element__bullet-list {
+    > .timeline-element__bullet-list,
+    > .timeline-element__ordered-list {
       margin: 0 0 jfcl.$JF_SPACING_04;
 
       &:last-child {
@@ -193,6 +194,27 @@ $rail-gutter: 3.5rem; // 56px per Figma
     color: jfcl.$OFF_BLACK;
     padding-left: 1.5em;
     list-style: disc;
+
+    .timeline-element__ordered-list > &,
+    .timeline-element__ordered-list li > & {
+      margin-top: jfcl.$JF_SPACING_03;
+      margin-bottom: 0;
+    }
+  }
+
+  &__ordered-list {
+    @include jfcl.body_standard_mobile;
+    color: jfcl.$OFF_BLACK;
+    padding-left: 1.5em;
+    list-style: decimal;
+
+    > li {
+      margin-bottom: jfcl.$JF_SPACING_03;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
   }
 
   &__footnote {

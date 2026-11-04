@@ -88,6 +88,11 @@ msgstr ""
 #~ msgid "timeline.copy.posthstpa_nonreg_investigate"
 #~ msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/SubstantialRehabExplainedParagraph.tsx:5
+#~ msgid "timeline.copy.substantial_rehab_explained"
+#~ msgstr ""
+
 #: src/Components/Pages/PostScanFlow/PostScanFlow.tsx:112
 #~ msgid "."
 #~ msgstr ""
@@ -226,11 +231,6 @@ msgstr ""
 #~ msgid "A scan image failed to download. Use Restart scanning to try again."
 #~ msgstr ""
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/SubstantialRehabExplainedParagraph.tsx:5
-msgid "timeline.copy.substantial_rehab_explained"
-msgstr ""
-
 #: src/Components/Pages/AboutPage/AboutPage.tsx:7
 #: src/Components/Pages/PageLayout/AppNavItems.tsx:56
 msgid "About"
@@ -242,6 +242,31 @@ msgstr ""
 
 #: src/Components/Pages/LoginPage/LoginDesktopView.tsx:69
 msgid "Access completed or in-progress reports"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:66
+msgid "timeline.copy.nonreg_middle.standard_allowable_between_years"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:74
+msgid "timeline.copy.nonreg_end.standard_allowable_between_years"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:97
+msgid "timeline.copy.outdated.standard_allowable_between_years"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:77
+msgid "timeline.copy.posthstpa_increase.standard_allowable.pref"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:88
+msgid "timeline.copy.posthstpa_increase.standard_allowable.legal"
 msgstr ""
 
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:100
@@ -294,8 +319,28 @@ msgstr ""
 #~ msgstr ""
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:200
+msgid "timeline.copy.posthstpa_increase.iai_lead.default.pref"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:135
+msgid "timeline.copy.nonreg_middle.iai_during_missing_reg"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:177
+msgid "timeline.copy.posthstpa_increase.iai_lead.noted.pref"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/TaxExemptionProgramsParagraph.tsx:7
 msgid "timeline.copy.tax_exemption_programs"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:193
+msgid "timeline.copy.destab_prehstpa_viol.iai_possible"
 msgstr ""
 
 #: src/Components/Pages/Landing/Landing.tsx:83
@@ -312,7 +357,7 @@ msgid "findings.HRVD.intro.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:102
+#: src/Components/TimelineElement/copy/titles/titles.tsx:176
 msgid "timeline.title.nonreg_viol_posthstpa_overcharge"
 msgstr ""
 
@@ -332,21 +377,6 @@ msgid "findings.NONREGISTRATION_PREHSTPA.intro.description"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:6
-msgid "timeline.title.destab_viol_prehstpa"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:20
-msgid "timeline.title.destab_viol_posthstpa"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:13
-msgid "timeline.title.destab_no_viol_prehstpa"
-msgstr ""
-
-#. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:19
 msgid "findings.NONREGISTRATION_PREHSTPA.intro.title"
 msgstr ""
@@ -362,27 +392,27 @@ msgid "findings.NONREGISTRATION_POSTHSTPA.intro.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:47
+#: src/Components/TimelineElement/copy/titles/titles.tsx:111
 msgid "timeline.title.nonreg_viol_prehstpa_same_tenant"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:62
+#: src/Components/TimelineElement/copy/titles/titles.tsx:126
 msgid "timeline.title.nonreg_no_viol_same_tenant"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:33
+#: src/Components/TimelineElement/copy/titles/titles.tsx:97
 msgid "timeline.title.nonreg_viol_prehstpa_new_tenant"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:88
+#: src/Components/TimelineElement/copy/titles/titles.tsx:162
 msgid "timeline.title.nonreg_viol_posthstpa_new_tenant"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:117
+#: src/Components/TimelineElement/copy/titles/titles.tsx:191
 msgid "timeline.title.nonreg_no_viol_posthstpa"
 msgstr ""
 
@@ -430,6 +460,78 @@ msgid "BBL"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:87
+msgid "timeline.copy.increase_no_viol_prehstpa.longevity_disqualifier"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabHrvdNoViolPrehstpaEvidence.tsx:49
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:70
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrehstpaEvidence.tsx:49
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:70
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:178
+msgid "timeline.copy.destab_prehstpa_viol.longevity_disqualifier"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:141
+msgid "timeline.copy.posthstpa_increase.tenancy_change_confirmed_pref_limit"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:300
+msgid "timeline.copy.revoke_pref_posthstpa.tenancy_change_confirmed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:51
+msgid "timeline.copy.increase_no_viol_prehstpa.bonus_with_longevity"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:142
+msgid "timeline.copy.destab_prehstpa_viol.bonus_with_longevity"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:171
+msgid "timeline.copy.destab_prehstpa_viol.bonus_vacancy_only"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:80
+msgid "timeline.copy.increase_no_viol_prehstpa.bonus_vacancy_only"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabHrvdNoViolPrehstpaEvidence.tsx:42
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:63
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrehstpaEvidence.tsx:42
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:63
+msgid "timeline.copy.destab_no_viol_prehstpa.bonus_vacancy_only"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:104
+msgid "timeline.copy.nonreg_middle.vacancy_confirmed_example"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:123
+msgid "timeline.copy.nonreg_middle.vacancy_not_confirmed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:147
+msgid "timeline.copy.posthstpa_increase.no_tenancy_change_pref_limit"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:306
+msgid "timeline.copy.revoke_pref_posthstpa.no_tenancy_change"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/StillStabilizedSameTenantParagraph.tsx:11
 msgid "timeline.copy.still_stabilized_same_tenant"
 msgstr ""
@@ -437,6 +539,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:40
 msgid "timeline.copy.still_stabilized_since_last_reg_year"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:26
+msgid "timeline.copy.destab_prehstpa_viol.hrvd_intro.generic"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -454,6 +561,21 @@ msgstr ""
 
 #: src/Components/Pages/RentStabilizedMap/RentStabilizedMapPage.tsx:383
 msgid "Building details"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:122
+msgid "timeline.copy.outdated.vacancy_longevity_disqualifier"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:54
+msgid "timeline.copy.destab_posthstpa_viol.no_reasons_step"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MismatchViolEvidence.tsx:35
+msgid "timeline.copy.mismatch.reported_rent_step"
 msgstr ""
 
 #: src/Components/Pages/PageLayout/Footer.tsx:95
@@ -556,6 +678,11 @@ msgstr ""
 
 #: src/Components/TimelineElement/TimelineElement.tsx:108
 msgid "Details"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:137
+#: src/Components/GlossaryLink/glossaryTerms.tsx:137
+msgid "DHCR"
 msgstr ""
 
 #: src/Components/Pages/FindingsReview/steps/VacancyStep.tsx:60
@@ -827,6 +954,16 @@ msgstr "Glosario"
 msgid "Go to login"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:55
+msgid "timeline.copy.destab_prehstpa_viol.hrvd_walkthrough_lead.appears"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:60
+msgid "timeline.copy.destab_prehstpa_viol.hrvd_walkthrough_lead"
+msgstr ""
+
 #: src/Components/TimelineElement/TimelineElement.tsx:106
 msgid "Hide supporting evidence"
 msgstr ""
@@ -862,6 +999,12 @@ msgstr ""
 msgid "How it works"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:40
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:40
+msgid "timeline.copy.destab_no_viol_prev_overcharge_prehstpa.walkthrough_heading"
+msgstr ""
+
 #: src/Components/Pages/Scanner/CameraAccessScreen.tsx:40
 msgid "How to allow access:"
 msgstr ""
@@ -883,7 +1026,135 @@ msgid "If it seems like any pages are missing, you can add them now by scanning.
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:18
+#: src/Components/TimelineElement/copy/paragraphs/MismatchViolEvidence.tsx:41
+msgid "timeline.copy.mismatch.dhcr_step"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:179
+msgid "timeline.copy.outdated.explanation.tax"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:156
+msgid "timeline.copy.nonreg_end.explanation.tax"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:43
+msgid "timeline.copy.nonreg_end_rh_ends.explanation.tax"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:33
+msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:214
+msgid "timeline.copy.destab_prehstpa_viol.other_tax"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:83
+msgid "timeline.implications.nonreg_end_rh_ends.may_still_stab"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:49
+msgid "timeline.implications.destabilization_legal_remedy"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:246
+msgid "timeline.implications.revoke_pref_posthstpa_legal_remedy"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:152
+#: src/Components/TimelineElement/copy/implications/implications.tsx:200
+#: src/Components/TimelineElement/copy/implications/implications.tsx:223
+msgid "timeline.implications.posthstpa_rent_increase_legal_remedy"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:25
+msgid "timeline.implications.destab_sub_rehab_posthstpa.legal_remedy"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:175
+msgid "timeline.implications.mismatch_viol_legal_remedy"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:158
+msgid "timeline.copy.outdated.explanation.iai.new_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:164
+msgid "timeline.copy.outdated.explanation.iai.same_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:139
+msgid "timeline.copy.nonreg_end.explanation.iai.new_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:145
+msgid "timeline.copy.nonreg_end.explanation.iai.same_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:195
+msgid "timeline.copy.outdated.explanation.rehab"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:222
+msgid "timeline.copy.destab_prehstpa_viol.other_rehab"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:51
+msgid "timeline.copy.nonreg_end_rh_ends.explanation.rehab"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:172
+msgid "timeline.copy.nonreg_end.explanation.rehab.new_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:179
+msgid "timeline.copy.nonreg_end.explanation.rehab.same_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:43
+msgid "timeline.copy.destab_posthstpa_viol.explanation.rehab"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:29
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:29
+msgid "timeline.copy.destab_no_viol_prev_overcharge_prehstpa.prior_violations_body"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:206
+msgid "timeline.copy.outdated.explanation.hrvd"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:124
+msgid "timeline.copy.nonreg_end.explanation.hrvd"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:65
 msgid "timeline.implications.posthstpa_destab"
 msgstr ""
 
@@ -898,6 +1169,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/implications/implications.tsx:9
 msgid "timeline.implications.improper_destabilization"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:50
+msgid "timeline.copy.destab_sub_rehab_posthstpa.rehab_improper_destab"
 msgstr ""
 
 #: src/Components/Pages/Landing/Landing.tsx:30
@@ -923,26 +1199,6 @@ msgstr ""
 msgid "timeline.copy.program_421a_rent"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:76
-msgid "timeline.title.increase_no_viol_prehstpa"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:126
-msgid "timeline.title.increase_legal_viol_posthstpa"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:140
-msgid "timeline.title.increase_pref_no_viol_posthstpa"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:133
-msgid "timeline.title.increase_pref_viol_posthstpa"
-msgstr ""
-
 #: src/Components/GlossaryLink/glossaryTerms.tsx:41
 #: src/Components/GlossaryLink/glossaryTerms.tsx:42
 msgid "Individual Apartment Improvements (IAIs)"
@@ -959,13 +1215,18 @@ msgid "timeline.copy.nonreg_overcharge_destab_intro"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:67
+#: src/Components/TimelineElement/copy/implications/implications.tsx:136
 msgid "timeline.implications.program_421a_pref"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/MissingRegExplainedByHrvdParagraph.tsx:20
 msgid "timeline.copy.landlord_stopped_registering"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:24
+msgid "timeline.copy.destab_posthstpa_viol.possible_paths_lead"
 msgstr ""
 
 #: src/Components/TimelineElement/TimelineElement.tsx:95
@@ -999,7 +1260,7 @@ msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.intro.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:69
+#: src/Components/TimelineElement/copy/titles/titles.tsx:133
 msgid "timeline.title.increase_viol_prehstpa"
 msgstr ""
 
@@ -1024,6 +1285,14 @@ msgstr ""
 
 #: src/Components/Pages/PageLayout/Footer.tsx:32
 msgid "Legal Disclaimer"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:118
+msgid "legal regulated rent"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:119
+msgid "Legal regulated rent"
 msgstr ""
 
 #: src/Components/Pages/FindingsReview/fields/OcrFieldWrappers.tsx:44
@@ -1146,6 +1415,11 @@ msgstr ""
 msgid "Menu"
 msgstr "Menú"
 
+#: src/Components/GlossaryLink/glossaryTerms.tsx:145
+msgid "missing registration"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:146
 #: src/Components/TimelineElement/TimelineElement.tsx:91
 msgid "Missing registration"
 msgstr ""
@@ -1225,7 +1499,7 @@ msgid "No"
 msgstr "No"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:185
+#: src/Components/TimelineElement/copy/titles/titles.tsx:296
 msgid "timeline.title.no_finding"
 msgstr ""
 
@@ -1256,8 +1530,69 @@ msgid "findings.result.dismissed.title"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:27
+msgid "timeline.copy.increase_no_viol_prehstpa.vacancy_longevity_possible"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:77
+msgid "timeline.copy.nonreg_middle.vacancy_longevity_possible"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:85
+msgid "timeline.copy.nonreg_end.vacancy_longevity_same_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:108
+msgid "timeline.copy.outdated.vacancy_longevity_possible"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:94
+msgid "timeline.copy.nonreg_end.vacancy_longevity_new_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#. placeholder {0}: formatTimelineCurrency(maxRent)
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:291
+msgid "timeline.copy.revoke_pref_posthstpa.tenancy_change_possible"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:132
+msgid "timeline.copy.posthstpa_increase.tenancy_change_possible"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:30
+msgid "timeline.copy.destab_sub_rehab_posthstpa.rehab_explanation_lead"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:211
+msgid "timeline.copy.posthstpa_increase.iai_lead.default.legal"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:147
+msgid "timeline.copy.nonreg_middle.posthstpa_iai_during_missing_reg"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:188
+msgid "timeline.copy.posthstpa_increase.iai_lead.noted.legal"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:59
 msgid "timeline.copy.iai_during_missing_reg"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:117
+msgid "timeline.copy.destab_prehstpa_viol.vacancy_longevity_possible"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1279,6 +1614,21 @@ msgstr ""
 
 #: src/Components/LoginQrLockup/LoginQrLockup.tsx:26
 msgid "Or, type this URL into your phone's browser:"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:208
+msgid "timeline.copy.destab_prehstpa_viol.other_explanations_lead"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:135
+msgid "timeline.copy.outdated.other_explanations_lead"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:116
+msgid "timeline.copy.nonreg_end.other_explanations_lead"
 msgstr ""
 
 #: src/Components/GlossaryLink/glossaryTerms.tsx:71
@@ -1384,6 +1734,12 @@ msgid "Points show residential buildings with at least one rent-stabilized unit 
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPosthstpaOverchargeEvidence.tsx:52
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:143
+msgid "timeline.copy.outdated.posthstpa_explanations_lead"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:22
 msgid "timeline.copy.missing_reg_destab_heading"
 msgstr ""
@@ -1397,12 +1753,26 @@ msgstr ""
 msgid "findings.result.potential_violation.title"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:21
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:21
+msgid "timeline.copy.destab_no_viol_prev_overcharge_prehstpa.prior_violations_heading"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:108
+msgid "preferential rent"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:109
+msgid "Preferential rent"
+msgstr ""
+
 #: src/Components/Pages/FindingsReview/fields/OcrFieldWrappers.tsx:63
 msgid "Preferential Rent"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:153
+#: src/Components/TimelineElement/copy/titles/titles.tsx:261
 msgid "timeline.title.pref_421a_viol"
 msgstr ""
 
@@ -1414,11 +1784,6 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/PREFRENT_421A/ReviewCopy.tsx:13
 msgid "findings.PREFRENT_421A.intro.title"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:147
-msgid "timeline.title.revoke_pref_viol_posthstpa"
 msgstr ""
 
 #: src/Components/Pages/Scanner/PreScanScreen.tsx:84
@@ -1539,6 +1904,18 @@ msgstr ""
 msgid "Review and edit your rent history"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:33
+#: src/Components/TimelineElement/copy/implications/implications.tsx:57
+#: src/Components/TimelineElement/copy/implications/implications.tsx:89
+#: src/Components/TimelineElement/copy/implications/implications.tsx:159
+#: src/Components/TimelineElement/copy/implications/implications.tsx:183
+#: src/Components/TimelineElement/copy/implications/implications.tsx:207
+#: src/Components/TimelineElement/copy/implications/implications.tsx:230
+#: src/Components/TimelineElement/copy/implications/implications.tsx:253
+msgid "timeline.implications.review_next_steps"
+msgstr ""
+
 #: src/Components/AnalysisFlowProgress/analysisFlow.ts:34
 msgid "Review Scan"
 msgstr ""
@@ -1629,8 +2006,8 @@ msgid "Search for a building"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:34
-#: src/Components/TimelineElement/copy/implications/implications.tsx:59
+#: src/Components/TimelineElement/copy/implications/implications.tsx:103
+#: src/Components/TimelineElement/copy/implications/implications.tsx:128
 msgid "timeline.implications.see_next_steps"
 msgstr ""
 
@@ -1705,6 +2082,14 @@ msgstr ""
 
 #: src/Components/Pages/PageLayout/Footer.tsx:75
 msgid "Stabilized NYC"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:98
+msgid "standard allowable rent increase"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:99
+msgid "Standard allowable rent increase"
 msgstr ""
 
 #: src/Components/GlossaryLink/glossaryTerms.tsx:88
@@ -1796,6 +2181,14 @@ msgstr ""
 msgid "Substantial rehabilitation"
 msgstr ""
 
+#: src/Components/GlossaryLink/glossaryTerms.tsx:128
+msgid "succession"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:129
+msgid "Succession"
+msgstr ""
+
 #: src/Components/TimelineElement/TimelineElement.tsx:192
 msgid "Supporting evidence"
 msgstr ""
@@ -1837,8 +2230,83 @@ msgid "That code is incorrect. Try again."
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:108
+msgid "timeline.copy.posthstpa_increase.unexplained_amount"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:107
+msgid "timeline.copy.destab_prehstpa_viol.unexplained_to_threshold"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MismatchViolEvidence.tsx:29
+msgid "timeline.copy.mismatch.rh_legal_rent_step"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:40
+msgid "timeline.copy.posthstpa_increase.rent_from_prior_year.pref"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPosthstpaOverchargeEvidence.tsx:41
+msgid "timeline.copy.nonreg_end.rent_increase_step.pref"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:64
+msgid "timeline.copy.outdated.rent_increase_step.pref"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/compose/missingReg.tsx:11
 msgid "timeline.copy.missing_reg"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
+msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
+msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddlePrehstpaEvidence.tsx:18
+msgid "timeline.copy.nonreg_middle.missing_reg_between_years_glossary"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:386
+msgid "timeline.title.nonreg_end_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:32
+msgid "timeline.copy.nonreg_end.missing_reg_onward"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:407
+msgid "timeline.title.nonreg_end_overcharge"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:374
+msgid "timeline.title.nonreg_middle_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:25
+msgid "timeline.copy.nonreg_middle.missing_reg_between_years"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:357
+msgid "timeline.title.nonreg_middle_overcharge"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1852,8 +2320,48 @@ msgid "timeline.copy.missing_registration_from_year"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:160
+#: src/Components/TimelineElement/copy/titles/titles.tsx:268
 msgid "timeline.title.missing_reg"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:37
+msgid "timeline.title.destab_no_viol_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:72
+msgid "timeline.title.destab_no_viol_hrvd_prev_overcharge_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:62
+msgid "timeline.title.destab_hrvd_no_viol_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:51
+msgid "timeline.title.destab_no_viol_prev_overcharge_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:83
+msgid "timeline.title.destab_viol_posthstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:12
+msgid "timeline.title.destab_viol_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:288
+msgid "timeline.title.destab_sub_rehab_posthstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:22
+msgid "timeline.title.destab_hrvd_viol_prehstpa"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1862,8 +2370,13 @@ msgid "timeline.copy.exempt_starting_year"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:178
-msgid "timeline.title.destab_sub_rehab_posthstpa"
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
+msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:15
+msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1872,7 +2385,7 @@ msgid "timeline.copy.temp_exemption"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:166
+#: src/Components/TimelineElement/copy/titles/titles.tsx:274
 msgid "timeline.title.temp_exemption"
 msgstr ""
 
@@ -1945,6 +2458,21 @@ msgid "timeline.copy.vacancy_longevity_bonus.vacancy_only"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:104
+msgid "timeline.copy.nonreg_end.vacancy_disqualifier"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:241
+msgid "timeline.copy.posthstpa_increase.iai_permission"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:37
+msgid "timeline.copy.destab_sub_rehab_posthstpa.rehab_permission"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/RentInYearParagraph.tsx:31
 msgid "timeline.copy.rent_in_year.legal"
 msgstr ""
@@ -2005,8 +2533,23 @@ msgid "timeline.copy.rent_in_year.preferential"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:219
+msgid "timeline.title.increase_pref_viol_posthstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:230
+msgid "timeline.title.increase_pref_no_viol_posthstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREFRENT_POSTHSTPA/ReviewCopy.tsx:24
 msgid "findings.OVERCHARGE_PREFRENT_POSTHSTPA.intro.description"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:345
+msgid "timeline.copy.posthstpa_increase.pref_rent_within_allowed"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2022,6 +2565,26 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/IncreasePreferentialParagraphs.tsx:143
 msgid "timeline.copy.preferential_tenancy_limit.exceeds"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:254
+msgid "timeline.title.revoke_pref_no_viol_posthstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:244
+msgid "timeline.title.revoke_pref_viol_posthstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:336
+msgid "timeline.title.mismatch_viol"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:35
+msgid "timeline.copy.nonreg_end.rent_within_allowable_despite_missing_reg"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2050,9 +2613,64 @@ msgid "findings.OVERCHARGE_PREHSTPA.result.confirmed.body"
 msgstr "El alquiler regulado legal aumentó de ${rent0} en {year0} a ${rent1} en {year1}, y los bonos permitidos podrían no explicar completamente el salto."
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:315
+msgid "timeline.title.outdated_viol"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:148
+msgid "timeline.title.increase_no_viol_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:208
+msgid "timeline.title.increase_legal_viol_posthstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREHSTPA/ReviewCopy.tsx:29
 msgid "findings.OVERCHARGE_PREHSTPA.intro.description"
 msgstr "El alquiler subió un {percentIncrease}% en un año. Verificaremos si este aumento puede explicarse mediante bonos permitidos."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:104
+msgid "timeline.copy.increase_no_viol_prehstpa.rent_within_allowed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddlePrehstpaEvidence.tsx:37
+msgid "timeline.copy.nonreg_middle.rent_within_allowable_despite_missing_reg"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:77
+msgid "timeline.copy.destab_prehstpa_viol.rent_listed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:51
+msgid "timeline.copy.posthstpa_increase.rent_from_prior_year.legal"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:52
+msgid "timeline.copy.nonreg_end.rent_increase_step"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:45
+msgid "timeline.copy.nonreg_middle.rent_increase_step"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:75
+msgid "timeline.copy.outdated.rent_increase_step.legal"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:268
+msgid "timeline.copy.revoke_pref_posthstpa.rent_transition"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/IncreasePreferentialParagraphs.tsx:98
@@ -2065,7 +2683,12 @@ msgid "timeline.copy.tenant_change.unchanged"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:44
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:31
+msgid "timeline.copy.nonreg_end_rh_ends.destab_during_gap"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:113
 msgid "timeline.implications.improper_overcharge"
 msgstr ""
 
@@ -2080,6 +2703,11 @@ msgid "findings.OVERCHARGE_PREFRENTREMOVED_POSTHSTPA.ocr.no_pref_rent_label"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:325
+msgid "timeline.copy.revoke_pref_posthstpa.no_pref_listed"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/MissingRegNoReasonProvidedParagraph.tsx:5
 msgid "timeline.copy.missing_reg_no_reason_provided"
 msgstr ""
@@ -2087,6 +2715,18 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/NoReasonProvidedParagraph.tsx:5
 msgid "timeline.copy.no_reason_provided"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabHrvdNoViolPrehstpaEvidence.tsx:61
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrehstpaEvidence.tsx:61
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:82
+msgid "timeline.copy.destab_no_viol_prehstpa.hrvd_threshold_met"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:88
+msgid "timeline.copy.destab_no_viol_hrvd_prev_overcharge_prehstpa.hrvd_threshold_met"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2135,6 +2775,20 @@ msgstr ""
 msgid "This resume link is missing required information."
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabHrvdNoViolPrehstpaEvidence.tsx:19
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrehstpaEvidence.tsx:19
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:11
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:19
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseNoViolEvidence.tsx:17
+msgid "timeline.copy.increase_no_viol_prehstpa.explanation_intro"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:13
+msgid "timeline.copy.posthstpa_violation_evidence_intro"
+msgstr ""
+
 #: src/Components/Pages/Landing/Landing.tsx:162
 msgid "This tool was created by JustFix, in collaboration with leading rent history experts."
 msgstr ""
@@ -2162,6 +2816,16 @@ msgstr ""
 #: src/Components/Pages/FindingsReview/steps/OcrConfirmStep.tsx:85
 msgid "to confirm the information below matches."
 msgstr "para confirmar que la información a continuación coincide."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:92
+msgid "timeline.copy.destab_prehstpa_viol.hrvd_threshold"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:234
+msgid "timeline.copy.posthstpa_increase.iai_cost_records"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/IaiNeededParagraph.tsx:16
@@ -2254,12 +2918,12 @@ msgid "Unit number"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:29
+#: src/Components/TimelineElement/copy/implications/implications.tsx:98
 msgid "timeline.implications.missing_registration"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:53
+#: src/Components/TimelineElement/copy/implications/implications.tsx:122
 msgid "timeline.implications.rgb_overcharge"
 msgstr ""
 
@@ -2332,6 +2996,11 @@ msgstr ""
 
 #: src/Components/Pages/Landing/Landing.tsx:178
 msgid "Visit JustFix"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:38
+msgid "timeline.copy.nonreg_end_rh_ends.destab_ways_lead"
 msgstr ""
 
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:152
@@ -2463,6 +3132,11 @@ msgstr ""
 msgid "What we found"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:43
+msgid "timeline.copy.destab_sub_rehab_posthstpa.rehab_permanent_exempt"
+msgstr ""
+
 #: src/Components/Pages/Scanner/PreScanScreen.tsx:13
 msgid "When your camera recognizes the page, it will take a photo automatically."
 msgstr ""
@@ -2563,6 +3237,46 @@ msgid "You must allow access to your device's camera to scan your document"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:77
+msgid "timeline.implications.nonreg_end_rh_ends.question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:20
+msgid "timeline.implications.destab_sub_rehab_posthstpa.question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:193
+msgid "timeline.implications.nonreg_end_same_tenant_question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:217
+msgid "timeline.implications.nonreg_end_new_tenant_question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:43
+msgid "timeline.implications.destabilization_question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:240
+msgid "timeline.implications.revoke_pref_posthstpa_question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:146
+msgid "timeline.implications.posthstpa_rent_increase_question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:169
+msgid "timeline.implications.mismatch_viol_question"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/PREFRENT_421A/ReviewCopy.tsx:57
 msgid "findings.PREFRENT_421A.result.dismissed.body"
 msgstr ""
@@ -2589,7 +3303,7 @@ msgid "Your apartment"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:172
+#: src/Components/TimelineElement/copy/titles/titles.tsx:280
 msgid "timeline.title.still_stab"
 msgstr ""
 
@@ -2626,6 +3340,11 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:93
 msgid "findings.NONREGISTRATION_PREHSTPA.result.potential_violation.no.body"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:20
+msgid "timeline.copy.nonreg_end_rh_ends.apartment_data_up_to"
 msgstr ""
 
 #: src/api/account/errors.ts:171
@@ -2667,6 +3386,16 @@ msgstr "su historial de alquiler"
 #: src/Components/DocumentLink/DocumentLink.tsx:34
 msgid "Your rent history"
 msgstr "Su historial de alquiler"
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:46
+msgid "timeline.copy.destab_prehstpa_viol.hrvd_intro.noted"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:38
+msgid "timeline.copy.outdated.rh_ends_at_year"
+msgstr ""
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:222
 msgid "Your rent history report(s)"

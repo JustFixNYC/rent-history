@@ -92,13 +92,13 @@ describe("TimelineElement", () => {
     );
   });
 
-  it("uses Details toggle on secondary and omits implications callout", () => {
+  it("uses Details toggle on secondary and shows implications when provided", () => {
     renderElement({
       variant: "secondary",
       year: 2016,
       title: "Secondary item",
       description: "Secondary evidence",
-      whatThisMeans: "Should not show",
+      whatThisMeans: "Secondary implications",
     });
 
     const toggle = screen.getByRole("button", { name: /details/i });
@@ -106,10 +106,8 @@ describe("TimelineElement", () => {
 
     expect(screen.getByText("Secondary evidence")).toBeVisible();
     expect(screen.queryByText("Supporting evidence")).not.toBeInTheDocument();
-    expect(
-      screen.queryByText("What this means for you")
-    ).not.toBeInTheDocument();
-    expect(screen.queryByText("Should not show")).not.toBeInTheDocument();
+    expect(screen.getByText("What this means for you")).toBeVisible();
+    expect(screen.getByText("Secondary implications")).toBeVisible();
   });
 
   it("renders a decorative rail that is hidden from assistive tech", () => {

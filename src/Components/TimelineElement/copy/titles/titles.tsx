@@ -1,25 +1,89 @@
 import { Trans } from "@lingui/react/macro";
 
-import { HrvdLink } from "../../../GlossaryLink/glossaryTerms";
+import { formatTimelineCurrency } from "../../format";
 
-export const DestabViolPrehstpaTitle = () => (
+type DestabViolPrehstpaTitleProps = {
+  year: number;
+};
+
+export const DestabViolPrehstpaTitle = ({
+  year,
+}: DestabViolPrehstpaTitleProps) => (
   <Trans id="timeline.title.destab_viol_prehstpa">
-    Apartment listed as exempt from rent stabilization and may have been
-    improperly destabilized.
+    The apartment was listed as exempt from rent stabilization in {year}, which
+    means it was destabilized. The information we reviewed in your rent history
+    does not appear to fully explain how the destabilization was legal.
   </Trans>
 );
 
-export const DestabNoViolPrehstpaTitle = () => (
+export const DestabHrvdViolPrehstpaTitle = ({
+  year,
+}: DestabViolPrehstpaTitleProps) => (
+  <Trans id="timeline.title.destab_hrvd_viol_prehstpa">
+    The apartment was listed as exempt from rent stabilization in {year}, with
+    &ldquo;HIGH RENT VACANCY&rdquo; noted as the reason. The information we
+    reviewed in your rent history does not appear to fully explain how the rent
+    reached the amount needed for destabilization.
+  </Trans>
+);
+
+type DestabNoViolPrehstpaTitleProps = {
+  findingYear: number;
+};
+
+export const DestabNoViolPrehstpaTitle = ({
+  findingYear,
+}: DestabNoViolPrehstpaTitleProps) => (
   <Trans id="timeline.title.destab_no_viol_prehstpa">
-    Apartment listed as exempt from rent stabilization. This appears to be
-    explained by <HrvdLink />.
+    The apartment was listed as exempt from rent stabilization in {findingYear},
+    which means it was destabilized. This appears to be explained by what&apos;s
+    in your rent history.
   </Trans>
 );
 
-export const DestabViolPosthstpaTitle = () => (
+type DestabNoViolPrevOverchargePrehstpaTitleProps = {
+  findingYear: number;
+};
+
+export const DestabNoViolPrevOverchargePrehstpaTitle = ({
+  findingYear,
+}: DestabNoViolPrevOverchargePrehstpaTitleProps) => (
+  <Trans id="timeline.title.destab_no_viol_prev_overcharge_prehstpa">
+    The apartment was listed as exempt from rent stabilization in {findingYear}.
+    This appears to be explained by high rent vacancy destabilization, but an
+    earlier rent increase may have caused the rent to reach the destabilization
+    rent limit sooner.
+  </Trans>
+);
+
+export const DestabHrvdNoViolPrehstpaTitle = ({
+  findingYear,
+}: DestabNoViolPrehstpaTitleProps) => (
+  <Trans id="timeline.title.destab_hrvd_no_viol_prehstpa">
+    The apartment was listed as exempt from rent stabilization in {findingYear},
+    with &ldquo;HIGH RENT VACANCY&rdquo; noted as the reason. This appears to be
+    explained by what&apos;s in your rent history.
+  </Trans>
+);
+
+export const DestabNoViolHrvdPrevOverchargePrehstpaTitle = ({
+  findingYear,
+}: DestabNoViolPrevOverchargePrehstpaTitleProps) => (
+  <Trans id="timeline.title.destab_no_viol_hrvd_prev_overcharge_prehstpa">
+    The apartment was listed as exempt from rent stabilization in {findingYear},
+    with &ldquo;HIGH RENT VACANCY&rdquo; noted as the reason. The rent appears
+    to have reached the destabilization rent limit, but an earlier rent increase
+    may have caused it to reach that limit sooner.
+  </Trans>
+);
+
+export const DestabViolPosthstpaTitle = ({
+  year,
+}: DestabViolPrehstpaTitleProps) => (
   <Trans id="timeline.title.destab_viol_posthstpa">
-    Apartment listed as exempt from rent stabilization without a specified
-    reason.
+    The apartment was listed as exempt from rent stabilization in {year}, which
+    means it was destabilized. The information in your rent history does not
+    appear to fully explain how the destabilization was legal.
   </Trans>
 );
 
@@ -72,9 +136,19 @@ export const IncreaseViolPrehstpaTitle = () => (
   </Trans>
 );
 
-export const IncreaseNoViolPrehstpaTitle = () => (
+type IncreaseNoViolPrehstpaTitleProps = {
+  previousYear: number;
+  findingYear: number;
+};
+
+export const IncreaseNoViolPrehstpaTitle = ({
+  previousYear,
+  findingYear,
+}: IncreaseNoViolPrehstpaTitleProps) => (
   <Trans id="timeline.title.increase_no_viol_prehstpa">
-    Increase in legal regulated rent that appears to be within allowable limits.
+    The rent increased by a large amount from {previousYear} to {findingYear}.
+    The information in your rent history appears to explain how the increase was
+    legal.
   </Trans>
 );
 
@@ -122,30 +196,64 @@ export const NonregNoViolPosthstpaTitle = ({
   </Trans>
 );
 
-export const IncreaseLegalViolPosthstpaTitle = () => (
+type IncreasePosthstpaViolTitleProps = {
+  previousYear: number;
+  findingYear: number;
+};
+
+export const IncreaseLegalViolPosthstpaTitle = ({
+  previousYear,
+  findingYear,
+}: IncreasePosthstpaViolTitleProps) => (
   <Trans id="timeline.title.increase_legal_viol_posthstpa">
-    Increase in legal regulated rent that does not appear to be explained by the
-    standard RGB increase alone.
+    The rent increased by a large amount from {previousYear} to {findingYear}.
+    The information in your rent history does not appear to fully explain how
+    the increase was legal.
   </Trans>
 );
 
-export const IncreasePrefViolPosthstpaTitle = () => (
+export const IncreasePrefViolPosthstpaTitle = ({
+  previousYear,
+  findingYear,
+}: IncreasePosthstpaViolTitleProps) => (
   <Trans id="timeline.title.increase_pref_viol_posthstpa">
-    Increase in preferential rent that does not appear to be explained by the
-    standard RGB increase alone.
+    The preferential rent increased by a large amount from {previousYear} to{" "}
+    {findingYear}. The information in your rent history does not appear to fully
+    explain how the increase was legal.
   </Trans>
 );
 
-export const IncreasePrefNoViolPosthstpaTitle = () => (
+export const IncreasePrefNoViolPosthstpaTitle = ({
+  previousYear,
+  findingYear,
+}: IncreasePosthstpaViolTitleProps) => (
   <Trans id="timeline.title.increase_pref_no_viol_posthstpa">
-    Increase in preferential rent that appears to be explained by a change in
-    tenancy.
+    The preferential rent increased by a large amount from {previousYear} to{" "}
+    {findingYear}. The information in your rent history seems to explain how the
+    increase was legal.
   </Trans>
 );
 
-export const RevokePrefViolPosthstpaTitle = () => (
+type RevokePrefViolPosthstpaTitleProps = {
+  findingYear: number;
+};
+
+export const RevokePrefViolPosthstpaTitle = ({
+  findingYear,
+}: RevokePrefViolPosthstpaTitleProps) => (
   <Trans id="timeline.title.revoke_pref_viol_posthstpa">
-    Preferential rent was not offered when it should have been.
+    The preferential rent was removed in {findingYear}. The information we
+    reviewed in your rent history does not appear to fully explain how this was
+    legal.
+  </Trans>
+);
+
+export const RevokePrefNoViolPosthstpaTitle = ({
+  findingYear,
+}: RevokePrefViolPosthstpaTitleProps) => (
+  <Trans id="timeline.title.revoke_pref_no_viol_posthstpa">
+    The preferential rent was removed in {findingYear}. The information we
+    reviewed in your rent history appears to explain how this was legal.
   </Trans>
 );
 
@@ -174,10 +282,13 @@ export const StillStabTitle = () => (
   </Trans>
 );
 
-export const DestabSubRehabPosthstpaTitle = () => (
+export const DestabSubRehabPosthstpaTitle = ({
+  year,
+}: DestabViolPrehstpaTitleProps) => (
   <Trans id="timeline.title.destab_sub_rehab_posthstpa">
-    The apartment was listed as exempt from rent stabilization. This appears to
-    be explained by substantial rehabilitation.
+    The apartment was listed as exempt from rent stabilization in {year}, which
+    means it was destabilized. This appears to be explained by substantial
+    rehabilitation.
   </Trans>
 );
 
@@ -186,3 +297,119 @@ export const NoFindingTitle = () => (
     No large rent increases or suspicious deregulations found.
   </Trans>
 );
+
+type OutdatedViolTitleProps = {
+  yearLastRegistered: number;
+  rentAnswerYear: number;
+  currentRent: number;
+};
+
+export const OutdatedViolTitle = ({
+  yearLastRegistered,
+  rentAnswerYear,
+  currentRent,
+}: OutdatedViolTitleProps) => {
+  const formattedRent = formatTimelineCurrency(currentRent);
+
+  return (
+    <Trans id="timeline.title.outdated_viol">
+      The rent increased by a large amount between {yearLastRegistered} and{" "}
+      {rentAnswerYear}, when you let us know the rent was {formattedRent} a
+      month. The information in your rent history does not appear to fully
+      explain how the increase was legal.
+    </Trans>
+  );
+};
+
+type MismatchViolTitleProps = {
+  rentAnswerYear: number;
+  currentRent: number;
+};
+
+export const MismatchViolTitle = ({
+  rentAnswerYear,
+  currentRent,
+}: MismatchViolTitleProps) => {
+  const formattedRent = formatTimelineCurrency(currentRent);
+
+  return (
+    <Trans id="timeline.title.mismatch_viol">
+      The rent amount listed in your rent history in {rentAnswerYear} appears to
+      be less than {formattedRent}, the total monthly rent for {rentAnswerYear},
+      based on what you let us know.
+    </Trans>
+  );
+};
+
+type NonregMiddleOverchargeTitleProps = {
+  gapStartYear: number;
+  gapEndYear: number;
+  previousYear: number;
+  postGapYear: number;
+};
+
+export const NonregMiddleOverchargeTitle = ({
+  gapStartYear,
+  gapEndYear,
+  previousYear,
+  postGapYear,
+}: NonregMiddleOverchargeTitleProps) => (
+  <Trans id="timeline.title.nonreg_middle_overcharge">
+    The apartment is missing registration from {gapStartYear} to {gapEndYear}.
+    The rent increased by a large amount from {previousYear} to {postGapYear}.
+    The information in your rent history does not appear to fully explain how
+    the increase was legal.
+  </Trans>
+);
+
+type NonregMiddlePrehstpaTitleProps = {
+  gapStartYear: number;
+  gapEndYear: number;
+};
+
+export const NonregMiddlePrehstpaTitle = ({
+  gapStartYear,
+  gapEndYear,
+}: NonregMiddlePrehstpaTitleProps) => (
+  <Trans id="timeline.title.nonreg_middle_prehstpa">
+    The apartment is missing registration from {gapStartYear} to {gapEndYear}.
+  </Trans>
+);
+
+type NonregEndPrehstpaTitleProps = {
+  gapStartYear: number;
+};
+
+export const NonregEndPrehstpaTitle = ({
+  gapStartYear,
+}: NonregEndPrehstpaTitleProps) => (
+  <Trans id="timeline.title.nonreg_end_prehstpa">
+    The apartment is missing registration from {gapStartYear} onward.
+  </Trans>
+);
+
+type NonregEndOverchargeTitleProps = {
+  gapStartYear: number;
+  previousYear: number;
+  rentAnswerYear: number;
+  currentRent: number;
+};
+
+export const NonregEndOverchargeTitle = ({
+  gapStartYear,
+  previousYear,
+  rentAnswerYear,
+  currentRent,
+}: NonregEndOverchargeTitleProps) => {
+  const formattedRent = formatTimelineCurrency(currentRent);
+
+  return (
+    <Trans id="timeline.title.nonreg_end_overcharge">
+      The apartment is missing registration from {gapStartYear} onward. During
+      those years, the rent increased by a large amount between {previousYear}{" "}
+      and {rentAnswerYear}, when you let us know the rent was {formattedRent} a
+      month. The information in your rent history does not appear to fully
+      explain how the increase was legal.
+    </Trans>
+  );
+};

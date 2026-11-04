@@ -1,31 +1,18 @@
 import type { TimelineElementData } from "../../types";
-import { showTaxExemptionProgramCopy } from "../../format";
-import { PosthstpaDestabImplications } from "../implications/implications";
-import { ExemptStartingYearParagraph } from "../paragraphs/ExemptStartingYearParagraph";
-import { InvestigateRehabParagraph } from "../paragraphs/InvestigateRehabParagraph";
-import { NoReasonProvidedParagraph } from "../paragraphs/NoReasonProvidedParagraph";
-import { SubstantialRehabPossibleParagraph } from "../paragraphs/SubstantialRehabPossibleParagraph";
-import { TaxExemptionProgramsParagraph } from "../paragraphs/TaxExemptionProgramsParagraph";
+import { DestabilizationQuestionImplications } from "../implications/implications";
+import { DestabViolPosthstpaEvidence } from "../paragraphs/DestabViolPosthstpaEvidence";
 import { DestabViolPosthstpaTitle } from "../titles/titles";
 import type { TimelineComposerContext, TimelineContent } from "./types";
 
 export function composeDestabViolPosthstpa(
-  data: TimelineElementData,
+  _data: TimelineElementData,
   context: TimelineComposerContext
 ): TimelineContent {
+  const findingYear = context.findingYear;
+
   return {
-    title: <DestabViolPosthstpaTitle />,
-    description: (
-      <>
-        <ExemptStartingYearParagraph year={context.findingYear} />
-        <NoReasonProvidedParagraph />
-        <SubstantialRehabPossibleParagraph />
-        {showTaxExemptionProgramCopy(data.program) ? (
-          <TaxExemptionProgramsParagraph />
-        ) : null}
-        <InvestigateRehabParagraph />
-      </>
-    ),
-    whatThisMeans: <PosthstpaDestabImplications />,
+    title: <DestabViolPosthstpaTitle year={findingYear} />,
+    description: <DestabViolPosthstpaEvidence findingYear={findingYear} />,
+    whatThisMeans: <DestabilizationQuestionImplications />,
   };
 }

@@ -112,7 +112,7 @@ export const TimelineElement = ({
     setIsOpen((open) => !open);
   };
 
-  const showImplications = variant === "primary" && whatThisMeans != null;
+  const showImplications = whatThisMeans != null;
 
   return (
     <div
