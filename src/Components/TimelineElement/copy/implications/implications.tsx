@@ -93,22 +93,6 @@ export const NonregEndRhEndsImplications = () => (
   </>
 );
 
-export const MissingRegistrationImplications = () => (
-  <>
-    <Trans id="timeline.implications.missing_registration">
-      Unless your landlord can prove legal destabilization during the years of
-      missing registration, your apartment may still be rent stabilized.
-    </Trans>
-    <p className="timeline-element__copy-paragraph">
-      <Trans id="timeline.implications.see_next_steps">
-        See next steps you can take below.
-      </Trans>
-    </p>
-  </>
-);
-
-export const PosthstpaMissingRegImplications = MissingRegistrationImplications;
-
 export const ImproperOverchargeImplications = () => (
   <Trans id="timeline.implications.improper_overcharge">
     There is a chance your rent may have been unlawfully or improperly raised,

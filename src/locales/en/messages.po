@@ -93,6 +93,196 @@ msgstr ""
 #~ msgid "timeline.copy.substantial_rehab_explained"
 #~ msgstr "A substantial rehabilitation involves major reconstruction of a building, including replacement of most of its major systems. When a building is substantially rehabilitated, its apartments can become permanently exempt from rent stabilization because the building is treated as newly constructed. If you do not believe a substantial rehabilitation occurred, there is a chance your apartment was improperly destabilized."
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:71
+#~ msgid "timeline.copy.missing_reg_destab_list.hrvd"
+#~ msgstr "<0/> between {hrvdStartYear} and 2019."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:86
+#~ msgid "timeline.copy.missing_reg_destab_list.rehab_after_year"
+#~ msgstr "A <0/> to the building some time after {rehabAfterYear}."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:113
+#~ msgid "timeline.copy.nonreg_overcharge_destab_list.rehab"
+#~ msgstr "A <0/> to the building some time after {rehabAfterYear}."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:91
+#~ msgid "timeline.copy.missing_reg_destab_list.rehab"
+#~ msgstr "A <0/> was done to the building."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:176
+#~ msgid "timeline.title.nonreg_viol_posthstpa_overcharge"
+#~ msgstr "Apartment is missing registration from {year} onward, and the rent amount you reported may be more than what it should be. The information we checked in your rent history does not seem to explain the missing registration or current rent amount."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:111
+#~ msgid "timeline.title.nonreg_viol_prehstpa_same_tenant"
+#~ msgstr "Apartment missing registration from year {year} onward and your current rent appears to exceed the allowable amount, based on standard RGB increases."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:126
+#~ msgid "timeline.title.nonreg_no_viol_same_tenant"
+#~ msgstr "Apartment missing registration from year {year} onward, but it appears that you are still rent stabilized and your current rent appears to be in line with standard RGB increases."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:97
+#~ msgid "timeline.title.nonreg_viol_prehstpa_new_tenant"
+#~ msgstr "The apartment is missing registration from year {year} onward. This may indicate that your apartment is currently being treated as unofficially destabilized."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:162
+#~ msgid "timeline.title.nonreg_viol_posthstpa_new_tenant"
+#~ msgstr "The apartment is missing registration from year {year} onward. This may indicate that your apartment is currently being treated as unofficially destabilized."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:191
+#~ msgid "timeline.title.nonreg_no_viol_posthstpa"
+#~ msgstr "Apartment missing registration from year {year} onward. The most recent rent amount you reported appears to be in line with standard increases, which suggests that your apartment was being treated as rent stabilized during the years of missing registration."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:19
+#~ msgid "timeline.copy.reported_rent_rgb_projection"
+#~ msgstr "Based on the <0/>, the rent could have reached {formattedAmount} in {reportedYear}."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/RgbProjectionParagraph.tsx:19
+#~ msgid "timeline.copy.rgb_projection"
+#~ msgstr "Based on the <0/>, the rent could have reached {formattedAmount} in year {comparisonYear}."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/StillStabilizedSameTenantParagraph.tsx:11
+#~ msgid "timeline.copy.still_stabilized_same_tenant"
+#~ msgstr "Because you have been the tenant since year {findingYear}, your apartment should still be rent stabilized, even though your landlord has not been registering."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:40
+#~ msgid "timeline.copy.still_stabilized_since_last_reg_year"
+#~ msgstr "Because you've lived in the apartment since {lastRegYear}, the most recent year of registration, your apartment should still be rent stabilized, even though your landlord has not been registering it."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:78
+#~ msgid "timeline.copy.missing_reg_destab_list.tax"
+#~ msgstr "Expiration of your building's participation in <0/> like j51 and 421a."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:106
+#~ msgid "timeline.copy.nonreg_overcharge_destab_list.tax"
+#~ msgstr "Expiration of the building's participation in <0/> like j51 and 421a."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEvidenceIntroParagraph.tsx:14
+#~ msgid "timeline.copy.nonreg_no_viol_details_intro"
+#~ msgstr "In this section, we go step by step to see how the missing registration is explained."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEvidenceIntroParagraph.tsx:5
+#~ msgid "timeline.copy.nonreg_viol_evidence_intro"
+#~ msgstr "In this section, we go step by step to see what can be explained and what may be missing."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:32
+#~ msgid "timeline.copy.missing_reg_destab_intro"
+#~ msgstr "It is also possible that the apartment was legally destabilized some time after year {year} through the use of one of the following:"
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:52
+#~ msgid "timeline.copy.nonreg_overcharge_destab_intro"
+#~ msgstr "It is also possible that the rent increased as a result of destabilization some time after {year} through the use of one of the following:"
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegExplainedByHrvdParagraph.tsx:20
+#~ msgid "timeline.copy.landlord_stopped_registering"
+#~ msgstr "It is likely that your landlord stopped registering your apartment after it met the high rent destabilization threshold."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:59
+#~ msgid "timeline.copy.iai_during_missing_reg"
+#~ msgstr "One way the rent could have reached {formattedReportedRent}, is if the landlord made an <0/> during the years of missing registration."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:16
+#~ msgid "timeline.copy.iai_possible_same_tenant"
+#~ msgstr "One way your rent could have reached the current amount is if the landlord made an <0/> between {lastRegYear} and {comparisonYear}."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:22
+#~ msgid "timeline.copy.missing_reg_destab_heading"
+#~ msgstr "Potential Destabilization during years of missing registration"
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/compose/missingReg.tsx:11
+#~ msgid "timeline.copy.missing_reg"
+#~ msgstr "The apartment does not have a rent registration for this period. A missing registration does not necessarily mean that anything was done improperly. Understanding why an apartment was not registered during a particular period can help clarify its rent stabilization history."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegExplainedByHrvdParagraph.tsx:11
+#~ msgid "timeline.copy.missing_reg_explained_by_hrvd"
+#~ msgstr "The apartment is missing registration from {year} onward, and this appears to be explained by high rent vacancy destabilization."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegistrationFromYearParagraph.tsx:11
+#~ msgid "timeline.copy.missing_registration_from_year"
+#~ msgstr "The apartment is missing registration from year {year} onward."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:268
+#~ msgid "timeline.title.missing_reg"
+#~ msgstr "The apartment is missing registration."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/LegalRentInLastRegYearParagraph.tsx:19
+#~ msgid "timeline.copy.legal_rent_in_last_reg_year"
+#~ msgstr "The legal rent listed for {lastRegYear}, the last year of registration, was {formattedAmount}."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/LegalRentLastRegYearParagraph.tsx:18
+#~ msgid "timeline.copy.legal_rent_last_reg_year"
+#~ msgstr "The legal rent listed for the last year of registration, {lastRegYear}, was {formattedAmount}."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:41
+#~ msgid "timeline.copy.missing_reg_could_indicate_destab"
+#~ msgstr "The missing registration could indicate that the apartment may have destabilized through the use of one of the following:"
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:72
+#~ msgid "timeline.copy.nonreg_stabilized_despite_missing_reg"
+#~ msgstr "The rent amount of {formattedReportedRent} in {reportedYear} suggests that the apartment was being treated as rent stabilized during the years of missing registration, even though the landlord has not been registering the apartment."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:39
+#~ msgid "timeline.copy.reported_rent_rgb_comparison.within"
+#~ msgstr "The rent amount you reported for {reportedYear}, appears to be equal to or less than what the rent could have reached in {reportedYear}, based on standard RGB increases*."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:50
+#~ msgid "timeline.copy.reported_rent_rgb_comparison.exceeds"
+#~ msgstr "The rent amount you reported for {reportedYear}, appears to be more than what the rent could have reached in {reportedYear}, based on standard RGB increases*."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegNoReasonProvidedParagraph.tsx:5
+#~ msgid "timeline.copy.missing_reg_no_reason_provided"
+#~ msgstr "There is no reason provided in the rent history document to explain the missing registration."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:98
+#~ msgid "timeline.implications.missing_registration"
+#~ msgstr "Unless there is proof of legal destabilization during the years of missing registration, your apartment may still be rent stabilized."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:69
+#~ msgid "timeline.copy.nonreg_no_viol_same_tenant_stabilized"
+#~ msgstr "Your current rent amount suggests that your apartment is being treated as rent stabilized, even though your landlord has not been registering your apartment."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:25
+#~ msgid "timeline.copy.iai_permission_required_same_tenant"
+#~ msgstr "Your landlord would have needed to get your permission to perform individual apartment improvements while you were living there."
+
 #: src/Components/Pages/PostScanFlow/PostScanFlow.tsx:112
 #~ msgid "."
 #~ msgstr "."
@@ -158,11 +348,6 @@ msgstr "*percentage increases based on 1-year leases"
 #~ msgid "+ Start a new analysis"
 #~ msgstr "+ Start a new analysis"
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:71
-msgid "timeline.copy.missing_reg_destab_list.hrvd"
-msgstr "<0/> between {hrvdStartYear} and 2019."
-
 #: src/Components/Pages/PageLayout/Header.tsx:72
 msgid "<0>By</0> <1>JustFix</1>"
 msgstr "<0>By</0> <1>JustFix</1>"
@@ -176,23 +361,8 @@ msgid "421-a expiration"
 msgstr "421-a expiration"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:86
-msgid "timeline.copy.missing_reg_destab_list.rehab_after_year"
-msgstr "A <0/> to the building some time after {rehabAfterYear}."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:113
-msgid "timeline.copy.nonreg_overcharge_destab_list.rehab"
-msgstr "A <0/> to the building some time after {rehabAfterYear}."
-
-#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/PosthstpaChargeJustificationList.tsx:34
 msgid "timeline.copy.posthstpa_charge_justification.rehab"
-msgstr "A <0/> was done to the building."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:91
-msgid "timeline.copy.missing_reg_destab_list.rehab"
 msgstr "A <0/> was done to the building."
 
 #: src/Components/Pages/LoginPage/LoginPage.tsx:146
@@ -255,7 +425,7 @@ msgid "timeline.copy.nonreg_end.standard_allowable_between_years"
 msgstr "According to the <0/> for {leaseTerm} leases between {previousYear} and {rentAnswerYear} the landlord could have raised the rent up to {formattedMax}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:97
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:101
 msgid "timeline.copy.outdated.standard_allowable_between_years"
 msgstr "According to the <0/> for {leaseTerm} leases between {yearLastRegistered} and {rentAnswerYear} the landlord could have raised the rent up to {formattedMax}."
 
@@ -334,12 +504,22 @@ msgid "timeline.copy.posthstpa_increase.iai_lead.noted.pref"
 msgstr "Another possible explanation for the large rent increase is if an <0/> (or \"IAI\") appears on your rent history in {findingYear}:"
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseViolPrehstpaEvidence.tsx:56
+msgid "timeline.copy.increase_viol_prehstpa.iai_lead.noted"
+msgstr "Another possible explanation for the large rent increase is if an <0/> (or \"IAI\") appears on your rent history in {findingYear}:"
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseViolPrehstpaEvidence.tsx:67
+msgid "timeline.copy.increase_viol_prehstpa.iai_lead.default"
+msgstr "Another possible explanation for the large rent increase is if the landlord made <0/> between {previousYear} and {findingYear}:"
+
+#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/TaxExemptionProgramsParagraph.tsx:7
 msgid "timeline.copy.tax_exemption_programs"
 msgstr "Another way that this exemption could have happened legally is through expiration of your building's participation in <0/> like j51 and 421a."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:193
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:192
 msgid "timeline.copy.destab_prehstpa_viol.iai_possible"
 msgstr "Another way the rent increase could have possibly reached the destabilization rent limit is if the landlord made <0/> between {previousYear} and {findingYear}:"
 
@@ -355,11 +535,6 @@ msgstr "Apartment address"
 #: src/Components/Pages/FindingsReview/findings/HRVD/ReviewCopy.tsx:16
 msgid "findings.HRVD.intro.title"
 msgstr "Apartment claimed exempt from rent stabilization"
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:176
-msgid "timeline.title.nonreg_viol_posthstpa_overcharge"
-msgstr "Apartment is missing registration from {year} onward, and the rent amount you reported may be more than what it should be. The information we checked in your rent history does not seem to explain the missing registration or current rent amount."
 
 #. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:26
@@ -391,31 +566,6 @@ msgstr "Apartment missing registration"
 msgid "findings.NONREGISTRATION_POSTHSTPA.intro.title"
 msgstr "Apartment missing registration"
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:111
-msgid "timeline.title.nonreg_viol_prehstpa_same_tenant"
-msgstr "Apartment missing registration from year {year} onward and your current rent appears to exceed the allowable amount, based on standard RGB increases."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:126
-msgid "timeline.title.nonreg_no_viol_same_tenant"
-msgstr "Apartment missing registration from year {year} onward, but it appears that you are still rent stabilized and your current rent appears to be in line with standard RGB increases."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:97
-msgid "timeline.title.nonreg_viol_prehstpa_new_tenant"
-msgstr "The apartment is missing registration from year {year} onward. This may indicate that your apartment is currently being treated as unofficially destabilized."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:162
-msgid "timeline.title.nonreg_viol_posthstpa_new_tenant"
-msgstr "The apartment is missing registration from year {year} onward. This may indicate that your apartment is currently being treated as unofficially destabilized."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:191
-msgid "timeline.title.nonreg_no_viol_posthstpa"
-msgstr "Apartment missing registration from year {year} onward. The most recent rent amount you reported appears to be in line with standard increases, which suggests that your apartment was being treated as rent stabilized during the years of missing registration."
-
 #: src/Components/Pages/FindingsReview/fields/OcrFieldWrappers.tsx:25
 msgid "Apt Stat"
 msgstr "Apt Stat"
@@ -445,16 +595,6 @@ msgstr "base rent"
 msgid "Base rent"
 msgstr "Base rent"
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:19
-msgid "timeline.copy.reported_rent_rgb_projection"
-msgstr "Based on the <0/>, the rent could have reached {formattedAmount} in {reportedYear}."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/RgbProjectionParagraph.tsx:19
-msgid "timeline.copy.rgb_projection"
-msgstr "Based on the <0/>, the rent could have reached {formattedAmount} in year {comparisonYear}."
-
 #: src/Components/Pages/RentStabilizedMap/RentStabilizedMapPage.tsx:408
 msgid "BBL"
 msgstr "BBL"
@@ -469,7 +609,7 @@ msgstr "Because the previous tenancy lasted only {previousTenancyYears} years, t
 #: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:70
 #: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrehstpaEvidence.tsx:49
 #: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:70
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:178
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:177
 msgid "timeline.copy.destab_prehstpa_viol.longevity_disqualifier"
 msgstr "Because the previous tenancy lasted only {previousTenancyYears} years, the landlord could not have added a longevity bonus."
 
@@ -489,12 +629,12 @@ msgid "timeline.copy.increase_no_viol_prehstpa.bonus_with_longevity"
 msgstr "Because there was a change in tenancy in {findingYear}, and the previous tenancy lasted {previousTenancyYears} years, the landlord could have added a vacancy bonus and a longevity bonus to increase the rent by {vacancyLongevityBonusPct}%, bringing the rent to {formattedRent}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:142
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:141
 msgid "timeline.copy.destab_prehstpa_viol.bonus_with_longevity"
 msgstr "Because there was a change in tenancy in {findingYear}, and the previous tenancy lasted {previousTenancyYears} years, the landlord could have added a vacancy bonus and a longevity bonus to increase the rent by {vacancyLongevityBonusPct}%, bringing the rent to {formattedRent}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:171
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:170
 msgid "timeline.copy.destab_prehstpa_viol.bonus_vacancy_only"
 msgstr "Because there was a change in tenancy in {findingYear}, the landlord could have added a vacancy bonus to increase the rent by {vacancyLongevityBonusPct}%, bringing the rent to {formattedRent}."
 
@@ -532,14 +672,9 @@ msgid "timeline.copy.revoke_pref_posthstpa.no_tenancy_change"
 msgstr "Because there was no change in tenancy from {previousYear} to {findingYear}, the landlord could not have removed the preferential rent."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/StillStabilizedSameTenantParagraph.tsx:11
-msgid "timeline.copy.still_stabilized_same_tenant"
-msgstr "Because you have been the tenant since year {findingYear}, your apartment should still be rent stabilized, even though your landlord has not been registering."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:40
-msgid "timeline.copy.still_stabilized_since_last_reg_year"
-msgstr "Because you've lived in the apartment since {lastRegYear}, the most recent year of registration, your apartment should still be rent stabilized, even though your landlord has not been registering it."
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseViolPrehstpaEvidence.tsx:37
+msgid "timeline.copy.increase_viol_prehstpa.no_tenancy_change_bonus"
+msgstr "Because there was no change in tenancy in {findingYear}, the landlord could not have added a vacancy bonus or longevity bonus."
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:26
@@ -564,12 +699,12 @@ msgid "Building details"
 msgstr "Building details"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:122
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:126
 msgid "timeline.copy.outdated.vacancy_longevity_disqualifier"
 msgstr "But the landlord likely could not have used a vacancy or a longevity bonus because you let us know that you've either been on the lease since {yearLastRegistered}, or that you inherited the lease through <0/> from someone who was on the lease in {yearLastRegistered}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:54
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:62
 msgid "timeline.copy.destab_posthstpa_viol.no_reasons_step"
 msgstr "But, there are no reasons listed in your rent history to explain destabilization as a result of the above."
 
@@ -680,8 +815,8 @@ msgstr "Destabilized"
 msgid "Details"
 msgstr "Details"
 
-#: src/Components/GlossaryLink/glossaryTerms.tsx:137
-#: src/Components/GlossaryLink/glossaryTerms.tsx:137
+#: src/Components/GlossaryLink/glossaryTerms.tsx:133
+#: src/Components/GlossaryLink/glossaryTerms.tsx:133
 msgid "DHCR"
 msgstr "DHCR"
 
@@ -804,16 +939,6 @@ msgstr "Enter your phone number"
 #: src/Components/Pages/LoginPage/LoginDesktopView.tsx:72
 msgid "Enter your phone number below to log in."
 msgstr "Enter your phone number below to log in."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:78
-msgid "timeline.copy.missing_reg_destab_list.tax"
-msgstr "Expiration of your building's participation in <0/> like j51 and 421a."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:106
-msgid "timeline.copy.nonreg_overcharge_destab_list.tax"
-msgstr "Expiration of the building's participation in <0/> like j51 and 421a."
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/PosthstpaChargeJustificationList.tsx:27
@@ -955,12 +1080,12 @@ msgid "Go to login"
 msgstr "Go to login"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:55
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:54
 msgid "timeline.copy.destab_prehstpa_viol.hrvd_walkthrough_lead.appears"
 msgstr "Here, we walk through how the rent appears to have reached that destabilization rent limit:"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:60
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:59
 msgid "timeline.copy.destab_prehstpa_viol.hrvd_walkthrough_lead"
 msgstr "Here, we walk through how the rent may have reached that destabilization rent limit:"
 
@@ -1031,9 +1156,14 @@ msgid "timeline.copy.mismatch.dhcr_step"
 msgstr "If the {formattedLegalRent} listed in your rent history in {rentAnswerYear} and the {formattedCurrentRent} you reported for {rentAnswerYear} are both accurate, then it is possible that your landlord may be charging you more than the amount they are reporting to New York's rent regulation agency, <0/>."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:179
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:183
 msgid "timeline.copy.outdated.explanation.tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired after {yearLastRegistered}. But the laws around tax exemptions and rent stabilization are complex, learn more here ."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:42
+msgid "timeline.copy.nonreg_end_rh_ends.explanation.tax"
+msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired during the years of missing registration. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:156
@@ -1041,17 +1171,12 @@ msgid "timeline.copy.nonreg_end.explanation.tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired during the years of missing registration. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:43
-msgid "timeline.copy.nonreg_end_rh_ends.explanation.tax"
-msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired during the years of missing registration. But the laws around tax exemptions and rent stabilization are complex, learn more here."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:33
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
 msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired in {findingYear}. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:214
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
 msgid "timeline.copy.destab_prehstpa_viol.other_tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired in {findingYear}. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
@@ -1066,14 +1191,14 @@ msgid "timeline.implications.destabilization_legal_remedy"
 msgstr "If the landlord cannot prove that the destabilization was made legally, your apartment could be returned to rent stabilization, and you may have a right to reduce your <0/> and could even be owed <1/>."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:246
+#: src/Components/TimelineElement/copy/implications/implications.tsx:230
 msgid "timeline.implications.revoke_pref_posthstpa_legal_remedy"
 msgstr "If the landlord cannot prove that the removal of the preferential rent was legal, you may have a right to reduce your <0/> and could even be owed <1/>."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:152
-#: src/Components/TimelineElement/copy/implications/implications.tsx:200
-#: src/Components/TimelineElement/copy/implications/implications.tsx:223
+#: src/Components/TimelineElement/copy/implications/implications.tsx:136
+#: src/Components/TimelineElement/copy/implications/implications.tsx:184
+#: src/Components/TimelineElement/copy/implications/implications.tsx:207
 msgid "timeline.implications.posthstpa_rent_increase_legal_remedy"
 msgstr "If the landlord cannot prove that the rent increase was made legally, you may have a right to reduce your <0/> and could even be owed <1/>."
 
@@ -1083,17 +1208,17 @@ msgid "timeline.implications.destab_sub_rehab_posthstpa.legal_remedy"
 msgstr "If the landlord cannot prove the substantial rehabilitation, your apartment could be returned to rent stabilization, and you may have a right to reduce your <0/> and could even be owed <1/>."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:175
+#: src/Components/TimelineElement/copy/implications/implications.tsx:159
 msgid "timeline.implications.mismatch_viol_legal_remedy"
 msgstr "If the landlord does not have a legal explanation for why they are charging you more than what is listed in your rent history, you may have a right to reduce your <0/> and could even be owed <1/>."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:158
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:162
 msgid "timeline.copy.outdated.explanation.iai.new_tenant"
 msgstr "If the landlord made <0/> after {yearLastRegistered}. The landlord would have needed permission from the tenants on the lease to make improvements and raise the rent."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:164
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:168
 msgid "timeline.copy.outdated.explanation.iai.same_tenant"
 msgstr "If the landlord made <0/> after {yearLastRegistered}. The landlord would have needed permission from you or other tenants on the lease to make improvements and raise the rent."
 
@@ -1108,17 +1233,17 @@ msgid "timeline.copy.nonreg_end.explanation.iai.same_tenant"
 msgstr "If the landlord made <0/> during the years of missing registration. The landlord would have needed permission from you or other tenants on the lease to make improvements and raise the rent."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:195
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:198
 msgid "timeline.copy.outdated.explanation.rehab"
 msgstr "If the landlord made a <0/> to the building after {yearLastRegistered}. The landlord would have needed permission from you or other tenants on the lease to make a substantial rehabilitation and raise the rent."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:222
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:221
 msgid "timeline.copy.destab_prehstpa_viol.other_rehab"
 msgstr "If the landlord made a <0/> to the building between {previousYear} and {findingYear}. The landlord would have needed permission from the tenants on the lease to make a substantial rehabilitation and raise the rent."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:51
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:50
 msgid "timeline.copy.nonreg_end_rh_ends.explanation.rehab"
 msgstr "If the landlord made a <0/> to the building during the years of missing registration. The landlord would have needed permission from the tenants on the lease to make a substantial rehabilitation and raise the rent."
 
@@ -1133,7 +1258,7 @@ msgid "timeline.copy.nonreg_end.explanation.rehab.same_tenant"
 msgstr "If the landlord made a <0/> to the building during the years of missing registration. The landlord would have needed permission from you or other tenants on the lease to make a substantial rehabilitation and raise the rent."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:43
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:51
 msgid "timeline.copy.destab_posthstpa_viol.explanation.rehab"
 msgstr "If the landlord made a <0/> to the building in {findingYear}. The landlord would have needed permission from you or other tenants on the lease to make a substantial rehabilitation and raise the rent."
 
@@ -1144,7 +1269,7 @@ msgid "timeline.copy.destab_no_viol_prev_overcharge_prehstpa.prior_violations_bo
 msgstr "If the potential violations before this destabilization were not legal, the apartment may not have qualified for high rent vacancy destabilization in {findingYear}. Any earlier potential violations should be reviewed with this destabilization."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:206
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:209
 msgid "timeline.copy.outdated.explanation.hrvd"
 msgstr "If the rent reached the <0/> amount during the years of missing registration, the landlord could have destabilized the apartment and increased the rent by large amounts."
 
@@ -1185,16 +1310,6 @@ msgid "In progress"
 msgstr "In progress"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEvidenceIntroParagraph.tsx:14
-msgid "timeline.copy.nonreg_no_viol_details_intro"
-msgstr "In this section, we go step by step to see how the missing registration is explained."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEvidenceIntroParagraph.tsx:5
-msgid "timeline.copy.nonreg_viol_evidence_intro"
-msgstr "In this section, we go step by step to see what can be explained and what may be missing."
-
-#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/IncreasePreferentialParagraphs.tsx:205
 msgid "timeline.copy.program_421a_rent"
 msgstr "In year {year}, the legal regulated rent was {formattedLegalRent}, and a preferential rent of {formattedPrefRent} was offered."
@@ -1205,27 +1320,12 @@ msgid "Individual Apartment Improvements (IAIs)"
 msgstr "Individual Apartment Improvements (IAIs)"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:32
-msgid "timeline.copy.missing_reg_destab_intro"
-msgstr "It is also possible that the apartment was legally destabilized some time after year {year} through the use of one of the following:"
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:52
-msgid "timeline.copy.nonreg_overcharge_destab_intro"
-msgstr "It is also possible that the rent increased as a result of destabilization some time after {year} through the use of one of the following:"
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:136
+#: src/Components/TimelineElement/copy/implications/implications.tsx:120
 msgid "timeline.implications.program_421a_pref"
 msgstr "It is illegal to offer a preferential rent during the first year of a building's participation in the 421a program, which means that your <0/> could be recalculated."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegExplainedByHrvdParagraph.tsx:20
-msgid "timeline.copy.landlord_stopped_registering"
-msgstr "It is likely that your landlord stopped registering your apartment after it met the high rent destabilization threshold."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:24
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:28
 msgid "timeline.copy.destab_posthstpa_viol.possible_paths_lead"
 msgstr "It is possible that your apartment was destabilized in {findingYear} through the use of one of the following:"
 
@@ -1260,7 +1360,7 @@ msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.intro.title"
 msgstr "Large increase in legal regulated rent"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:133
+#: src/Components/TimelineElement/copy/titles/titles.tsx:91
 msgid "timeline.title.increase_viol_prehstpa"
 msgstr "Large increase in legal regulated rent that does not appear to be explained by allowable bonuses alone."
 
@@ -1415,11 +1515,11 @@ msgstr "Map showing location of the entered address."
 msgid "Menu"
 msgstr "Menu"
 
-#: src/Components/GlossaryLink/glossaryTerms.tsx:145
+#: src/Components/GlossaryLink/glossaryTerms.tsx:140
 msgid "missing registration"
 msgstr "missing registration"
 
-#: src/Components/GlossaryLink/glossaryTerms.tsx:146
+#: src/Components/GlossaryLink/glossaryTerms.tsx:141
 #: src/Components/TimelineElement/TimelineElement.tsx:91
 msgid "Missing registration"
 msgstr "Missing registration"
@@ -1499,7 +1599,7 @@ msgid "No"
 msgstr "No"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:296
+#: src/Components/TimelineElement/copy/titles/titles.tsx:204
 msgid "timeline.title.no_finding"
 msgstr "No large rent increases or suspicious deregulations found."
 
@@ -1545,7 +1645,12 @@ msgid "timeline.copy.nonreg_end.vacancy_longevity_same_tenant"
 msgstr "One possible explanation could be if the landlord used a <0/> and a <1/> to increase the rent:"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:108
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseViolPrehstpaEvidence.tsx:25
+msgid "timeline.copy.increase_viol_prehstpa.vacancy_longevity_possible"
+msgstr "One possible explanation could be if the landlord used a <0/> and a <1/> to increase the rent:"
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:112
 msgid "timeline.copy.outdated.vacancy_longevity_possible"
 msgstr "One possible explanation could be if the landlord used a <0/> and a <1/> to increase the rent."
 
@@ -1586,19 +1691,9 @@ msgid "timeline.copy.posthstpa_increase.iai_lead.noted.legal"
 msgstr "One possible explanation for the large rent increase is if an <0/> (or \"IAI\") appears on your rent history in {findingYear}:"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:59
-msgid "timeline.copy.iai_during_missing_reg"
-msgstr "One way the rent could have reached {formattedReportedRent}, is if the landlord made an <0/> during the years of missing registration."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:117
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:116
 msgid "timeline.copy.destab_prehstpa_viol.vacancy_longevity_possible"
 msgstr "One way the rent increase could have reached the destabilization rent limit could be if the landlord used a <0/> and a <1/> to increase the rent:"
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:16
-msgid "timeline.copy.iai_possible_same_tenant"
-msgstr "One way your rent could have reached the current amount is if the landlord made an <0/> between {lastRegYear} and {comparisonYear}."
 
 #: src/Components/Pages/PageLayout/Header.tsx:48
 msgid "Open menu"
@@ -1617,12 +1712,12 @@ msgid "Or, type this URL into your phone's browser:"
 msgstr "Or, type this URL into your phone's browser:"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:208
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:207
 msgid "timeline.copy.destab_prehstpa_viol.other_explanations_lead"
 msgstr "Other possible explanations for the destabilization include:"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:135
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:139
 msgid "timeline.copy.outdated.other_explanations_lead"
 msgstr "Other possible explanations for the large rent increase include:"
 
@@ -1735,14 +1830,9 @@ msgstr "Points show residential buildings with at least one rent-stabilized unit
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/NonregEndPosthstpaOverchargeEvidence.tsx:52
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:143
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:147
 msgid "timeline.copy.outdated.posthstpa_explanations_lead"
 msgstr "Possible explanations for the large rent increase include:"
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:22
-msgid "timeline.copy.missing_reg_destab_heading"
-msgstr "Potential Destabilization during years of missing registration"
 
 #: src/Components/TimelineElement/TimelineElement.tsx:85
 msgid "Potential Violation"
@@ -1772,7 +1862,7 @@ msgid "Preferential Rent"
 msgstr "Preferential Rent"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:261
+#: src/Components/TimelineElement/copy/titles/titles.tsx:175
 msgid "timeline.title.pref_421a_viol"
 msgstr "Preferential rent charged during the first year of this building's participation in the 421a tax program."
 
@@ -1908,11 +1998,11 @@ msgstr "Review and edit your rent history"
 #: src/Components/TimelineElement/copy/implications/implications.tsx:33
 #: src/Components/TimelineElement/copy/implications/implications.tsx:57
 #: src/Components/TimelineElement/copy/implications/implications.tsx:89
-#: src/Components/TimelineElement/copy/implications/implications.tsx:159
-#: src/Components/TimelineElement/copy/implications/implications.tsx:183
-#: src/Components/TimelineElement/copy/implications/implications.tsx:207
-#: src/Components/TimelineElement/copy/implications/implications.tsx:230
-#: src/Components/TimelineElement/copy/implications/implications.tsx:253
+#: src/Components/TimelineElement/copy/implications/implications.tsx:143
+#: src/Components/TimelineElement/copy/implications/implications.tsx:167
+#: src/Components/TimelineElement/copy/implications/implications.tsx:191
+#: src/Components/TimelineElement/copy/implications/implications.tsx:214
+#: src/Components/TimelineElement/copy/implications/implications.tsx:237
 msgid "timeline.implications.review_next_steps"
 msgstr "Review next steps you can take below."
 
@@ -2006,8 +2096,7 @@ msgid "Search for a building"
 msgstr "Search for a building"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:103
-#: src/Components/TimelineElement/copy/implications/implications.tsx:128
+#: src/Components/TimelineElement/copy/implications/implications.tsx:112
 msgid "timeline.implications.see_next_steps"
 msgstr "See next steps you can take below."
 
@@ -2181,11 +2270,11 @@ msgstr "substantial rehabilitation"
 msgid "Substantial rehabilitation"
 msgstr "Substantial rehabilitation"
 
-#: src/Components/GlossaryLink/glossaryTerms.tsx:128
+#: src/Components/GlossaryLink/glossaryTerms.tsx:127
 msgid "succession"
 msgstr "succession"
 
-#: src/Components/GlossaryLink/glossaryTerms.tsx:129
+#: src/Components/GlossaryLink/glossaryTerms.tsx:127
 msgid "Succession"
 msgstr "Succession"
 
@@ -2235,7 +2324,7 @@ msgid "timeline.copy.posthstpa_increase.unexplained_amount"
 msgstr "That leaves {formatted} of the rent increase unexplained."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:107
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:106
 msgid "timeline.copy.destab_prehstpa_viol.unexplained_to_threshold"
 msgstr "That means the rent would have needed to increase by an additional {formatted} to have reached the destabilization rent limit."
 
@@ -2255,23 +2344,18 @@ msgid "timeline.copy.nonreg_end.rent_increase_step.pref"
 msgstr "The <0/> listed in your rent history increased from {formattedPrevious} in {previousYear} to {formattedCurrent} in {rentAnswerYear}, based on what you let us know."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:64
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:68
 msgid "timeline.copy.outdated.rent_increase_step.pref"
 msgstr "The <0/> listed in your rent history increased from {formattedPrevious} in {yearLastRegistered} to {formattedCurrent} in {rentAnswerYear}, based on what you let us know."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/compose/missingReg.tsx:11
-msgid "timeline.copy.missing_reg"
-msgstr "The apartment does not have a rent registration for this period. A missing registration does not necessarily mean that anything was done improperly. Understanding why an apartment was not registered during a particular period can help clarify its rent stabilization history."
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
+msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
+msgstr "The apartment is <0/> from {gapStartYear} onward."
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
 msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
-msgstr "The apartment is <0/> from {gapStartYear} onward."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
-msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
 msgstr "The apartment is <0/> from {gapStartYear} onward."
 
 #. js-lingui-explicit-id
@@ -2280,7 +2364,7 @@ msgid "timeline.copy.nonreg_middle.missing_reg_between_years_glossary"
 msgstr "The apartment is <0/> from {gapStartYear} to {gapEndYear}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:386
+#: src/Components/TimelineElement/copy/titles/titles.tsx:294
 msgid "timeline.title.nonreg_end_prehstpa"
 msgstr "The apartment is missing registration from {gapStartYear} onward."
 
@@ -2290,12 +2374,12 @@ msgid "timeline.copy.nonreg_end.missing_reg_onward"
 msgstr "The apartment is missing registration from {gapStartYear} onward."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:407
+#: src/Components/TimelineElement/copy/titles/titles.tsx:315
 msgid "timeline.title.nonreg_end_overcharge"
 msgstr "The apartment is missing registration from {gapStartYear} onward. During those years, the rent increased by a large amount between {previousYear} and {rentAnswerYear}, when you let us know the rent was {formattedRent} a month. The information in your rent history does not appear to fully explain how the increase was legal."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:374
+#: src/Components/TimelineElement/copy/titles/titles.tsx:282
 msgid "timeline.title.nonreg_middle_prehstpa"
 msgstr "The apartment is missing registration from {gapStartYear} to {gapEndYear}."
 
@@ -2305,24 +2389,9 @@ msgid "timeline.copy.nonreg_middle.missing_reg_between_years"
 msgstr "The apartment is missing registration from {gapStartYear} to {gapEndYear}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:357
+#: src/Components/TimelineElement/copy/titles/titles.tsx:265
 msgid "timeline.title.nonreg_middle_overcharge"
 msgstr "The apartment is missing registration from {gapStartYear} to {gapEndYear}. The rent increased by a large amount from {previousYear} to {postGapYear}. The information in your rent history does not appear to fully explain how the increase was legal."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegExplainedByHrvdParagraph.tsx:11
-msgid "timeline.copy.missing_reg_explained_by_hrvd"
-msgstr "The apartment is missing registration from {year} onward, and this appears to be explained by high rent vacancy destabilization."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegistrationFromYearParagraph.tsx:11
-msgid "timeline.copy.missing_registration_from_year"
-msgstr "The apartment is missing registration from year {year} onward."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:268
-msgid "timeline.title.missing_reg"
-msgstr "The apartment is missing registration."
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/titles/titles.tsx:37
@@ -2355,7 +2424,7 @@ msgid "timeline.title.destab_viol_prehstpa"
 msgstr "Apartment listed as exempt from rent stabilization and may have been improperly destabilized."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:288
+#: src/Components/TimelineElement/copy/titles/titles.tsx:196
 msgid "timeline.title.destab_sub_rehab_posthstpa"
 msgstr "The apartment was listed as exempt from rent stabilization. This appears to be explained by substantial rehabilitation."
 
@@ -2370,13 +2439,13 @@ msgid "timeline.copy.exempt_starting_year"
 msgstr "The apartment was listed as exempt from rent stabilization starting in year {year}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
-msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
+msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
 msgstr "The apartment was listed as exempt starting in {findingYear}, which means it was destabilized."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:15
-msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
+msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
 msgstr "The apartment was listed as exempt starting in {findingYear}, which means it was destabilized."
 
 #. js-lingui-explicit-id
@@ -2385,7 +2454,7 @@ msgid "timeline.copy.temp_exemption"
 msgstr "The apartment was temporarily exempt from rent stabilization during this period. A temporary exemption means that the apartment was not registered as rent stabilized during this period, but does not mean that it was permanently removed from rent stabilization."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:274
+#: src/Components/TimelineElement/copy/titles/titles.tsx:182
 msgid "timeline.title.temp_exemption"
 msgstr "The apartment was temporarily exempt from stabilization."
 
@@ -2503,16 +2572,6 @@ msgid "timeline.copy.legal_rent_exceeds_allowed.bonus_only"
 msgstr "The legal regulated rent of {formattedRent} in year {year} is more than what the landlord was allowed to charge, and does not appear to be explained by vacancy bonus alone."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/LegalRentInLastRegYearParagraph.tsx:19
-msgid "timeline.copy.legal_rent_in_last_reg_year"
-msgstr "The legal rent listed for {lastRegYear}, the last year of registration, was {formattedAmount}."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/LegalRentLastRegYearParagraph.tsx:18
-msgid "timeline.copy.legal_rent_last_reg_year"
-msgstr "The legal rent listed for the last year of registration, {lastRegYear}, was {formattedAmount}."
-
-#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/HrvdThresholdParagraph.tsx:36
 msgid "timeline.copy.hrvd_threshold.not_met"
 msgstr "The maximum the landlord was allowed to charge in year {year} ({maxFormatted}) did not reach the <0/> threshold of {thresholdFormatted}."
@@ -2523,22 +2582,17 @@ msgid "timeline.copy.hrvd_threshold.met"
 msgstr "The maximum the landlord was allowed to charge in year {year} ({maxFormatted}) meets the <0/> threshold of {thresholdFormatted}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:41
-msgid "timeline.copy.missing_reg_could_indicate_destab"
-msgstr "The missing registration could indicate that the apartment may have destabilized through the use of one of the following:"
-
-#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/RentInYearParagraph.tsx:22
 msgid "timeline.copy.rent_in_year.preferential"
 msgstr "The preferential rent in year {year} was {formattedAmount}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:219
+#: src/Components/TimelineElement/copy/titles/titles.tsx:133
 msgid "timeline.title.increase_pref_viol_posthstpa"
 msgstr "Increase in preferential rent that does not appear to be explained by the standard RGB increase alone."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:230
+#: src/Components/TimelineElement/copy/titles/titles.tsx:144
 msgid "timeline.title.increase_pref_no_viol_posthstpa"
 msgstr "Increase in preferential rent that appears to be explained by a change in tenancy."
 
@@ -2568,17 +2622,17 @@ msgid "timeline.copy.preferential_tenancy_limit.exceeds"
 msgstr "The preferential rent of {formattedPrefRent} in year {year} is more than the RGB limit ({formattedMaxRent}), and does not appear to be explained by the standard RGB increase alone."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:254
+#: src/Components/TimelineElement/copy/titles/titles.tsx:168
 msgid "timeline.title.revoke_pref_no_viol_posthstpa"
 msgstr "The preferential rent was removed in {findingYear}. The information we reviewed in your rent history appears to explain how this was legal."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:244
+#: src/Components/TimelineElement/copy/titles/titles.tsx:158
 msgid "timeline.title.revoke_pref_viol_posthstpa"
 msgstr "Preferential rent was not offered when it should have been."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:336
+#: src/Components/TimelineElement/copy/titles/titles.tsx:244
 msgid "timeline.title.mismatch_viol"
 msgstr "The rent amount listed in your rent history in {rentAnswerYear} appears to be less than {formattedRent}, the total monthly rent for {rentAnswerYear}, based on what you let us know."
 
@@ -2586,21 +2640,6 @@ msgstr "The rent amount listed in your rent history in {rentAnswerYear} appears 
 #: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:35
 msgid "timeline.copy.nonreg_end.rent_within_allowable_despite_missing_reg"
 msgstr "The rent amount of {formattedRent} in {rentAnswerYear}, based on what you let us know, is equal to, or less than, the amount the landlord could have raised the rent to. This suggests that the rent increases from {previousYear} to {rentAnswerYear} stayed within the standard allowable rent increases, despite the missing registration."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:72
-msgid "timeline.copy.nonreg_stabilized_despite_missing_reg"
-msgstr "The rent amount of {formattedReportedRent} in {reportedYear} suggests that the apartment was being treated as rent stabilized during the years of missing registration, even though the landlord has not been registering the apartment."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:39
-msgid "timeline.copy.reported_rent_rgb_comparison.within"
-msgstr "The rent amount you reported for {reportedYear}, appears to be equal to or less than what the rent could have reached in {reportedYear}, based on standard RGB increases*."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:50
-msgid "timeline.copy.reported_rent_rgb_comparison.exceeds"
-msgstr "The rent amount you reported for {reportedYear}, appears to be more than what the rent could have reached in {reportedYear}, based on standard RGB increases*."
 
 #. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREHSTPA/ReviewCopy.tsx:142
@@ -2613,17 +2652,17 @@ msgid "findings.OVERCHARGE_PREHSTPA.result.confirmed.body"
 msgstr "The legal regulated rent increased from ${rent0} in {year0} to ${rent1} in {year1}, and allowable bonuses may not fully explain the jump."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:315
+#: src/Components/TimelineElement/copy/titles/titles.tsx:223
 msgid "timeline.title.outdated_viol"
 msgstr "The rent increased by a large amount between {yearLastRegistered} and {rentAnswerYear}, when you let us know the rent was {formattedRent} a month. The information in your rent history does not appear to fully explain how the increase was legal."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:148
+#: src/Components/TimelineElement/copy/titles/titles.tsx:106
 msgid "timeline.title.increase_no_viol_prehstpa"
 msgstr "Increase in legal regulated rent that appears to be within allowable limits."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:208
+#: src/Components/TimelineElement/copy/titles/titles.tsx:122
 msgid "timeline.title.increase_legal_viol_posthstpa"
 msgstr "Increase in legal regulated rent that does not appear to be explained by the standard RGB increase alone."
 
@@ -2643,7 +2682,7 @@ msgid "timeline.copy.nonreg_middle.rent_within_allowable_despite_missing_reg"
 msgstr "The rent listed in your rent history in {postGapYear} is {formattedRent}, which is equal to, or less than, the amount the landlord could have raised the rent to. This suggests that the increases from {previousYear} to {postGapYear} stayed within the standard allowable rent increases, despite the missing registration."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:77
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:76
 msgid "timeline.copy.destab_prehstpa_viol.rent_listed"
 msgstr "The rent listed in your rent history in {previousYear} was {formatted}."
 
@@ -2663,7 +2702,7 @@ msgid "timeline.copy.nonreg_middle.rent_increase_step"
 msgstr "The rent listed in your rent history increased from {formattedPrevious} in {previousYear} to {formattedPostGap} in {postGapYear}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:75
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:79
 msgid "timeline.copy.outdated.rent_increase_step.legal"
 msgstr "The rent listed in your rent history increased from {formattedPrevious} in {yearLastRegistered} to {formattedCurrent} in {rentAnswerYear}, based on what you let us know."
 
@@ -2683,12 +2722,12 @@ msgid "timeline.copy.tenant_change.unchanged"
 msgstr "The tenant in the apartment did not change from the prior year."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:31
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:30
 msgid "timeline.copy.nonreg_end_rh_ends.destab_during_gap"
 msgstr "The years of missing registration could mean that the apartment was destabilized, either legally or illegally, during the years of missing registration."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:113
+#: src/Components/TimelineElement/copy/implications/implications.tsx:97
 msgid "timeline.implications.improper_overcharge"
 msgstr "There is a chance your rent may have been unlawfully or improperly raised, which means that you could be entitled to <0/> and your <1/> could be recalculated."
 
@@ -2706,11 +2745,6 @@ msgstr "There is no preferential rent in this year"
 #: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:325
 msgid "timeline.copy.revoke_pref_posthstpa.no_pref_listed"
 msgstr "There is no preferential rent listed in your rent history in {findingYear}."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegNoReasonProvidedParagraph.tsx:5
-msgid "timeline.copy.missing_reg_no_reason_provided"
-msgstr "There is no reason provided in the rent history document to explain the missing registration."
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/NoReasonProvidedParagraph.tsx:5
@@ -2818,7 +2852,7 @@ msgid "to confirm the information below matches."
 msgstr "to confirm the information below matches."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:92
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:91
 msgid "timeline.copy.destab_prehstpa_viol.hrvd_threshold"
 msgstr "To destabilize the apartment in {findingYear} using high rent vacancy destabilization, the rent would have needed to reach {formatted}."
 
@@ -2918,12 +2952,7 @@ msgid "Unit number"
 msgstr "Unit number"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:98
-msgid "timeline.implications.missing_registration"
-msgstr "Unless there is proof of legal destabilization during the years of missing registration, your apartment may still be rent stabilized."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:122
+#: src/Components/TimelineElement/copy/implications/implications.tsx:106
 msgid "timeline.implications.rgb_overcharge"
 msgstr "You may need to investigate further as to any alleged IAIs your landlord may have performed, because this would have been one of the only ways to have raised the rent beyond the standard RGB increase amount. If your landlord cannot prove how they legally increased your rent, there is a chance your rent may have been unlawfully or improperly raised, which means that you could be entitled to <0/> and your <1/> could be recalculated."
 
@@ -2999,7 +3028,7 @@ msgid "Visit JustFix"
 msgstr "Visit JustFix"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:38
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:37
 msgid "timeline.copy.nonreg_end_rh_ends.destab_ways_lead"
 msgstr "Ways that the apartment could have been destabilized include:"
 
@@ -3247,12 +3276,12 @@ msgid "timeline.implications.destab_sub_rehab_posthstpa.question"
 msgstr "You now have specific reasons to question this destabilization."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:193
+#: src/Components/TimelineElement/copy/implications/implications.tsx:177
 msgid "timeline.implications.nonreg_end_same_tenant_question"
 msgstr "You now have specific reasons to question whether the rent increase during the years of missing registration was legal and if your apartment is still rent stabilized."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:217
+#: src/Components/TimelineElement/copy/implications/implications.tsx:201
 msgid "timeline.implications.nonreg_end_new_tenant_question"
 msgstr "You now have specific reasons to question whether the rent increase during the years of missing registration was legal."
 
@@ -3262,17 +3291,17 @@ msgid "timeline.implications.destabilization_question"
 msgstr "You now have specific reasons to question whether this destabilization was legal."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:240
+#: src/Components/TimelineElement/copy/implications/implications.tsx:224
 msgid "timeline.implications.revoke_pref_posthstpa_question"
 msgstr "You now have specific reasons to question whether this rent amount was legal."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:146
+#: src/Components/TimelineElement/copy/implications/implications.tsx:130
 msgid "timeline.implications.posthstpa_rent_increase_question"
 msgstr "You now have specific reasons to question whether this rent increase was legal."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:169
+#: src/Components/TimelineElement/copy/implications/implications.tsx:153
 msgid "timeline.implications.mismatch_viol_question"
 msgstr "You now have specific reasons to question whether your current rent amount is legal."
 
@@ -3303,7 +3332,7 @@ msgid "Your apartment"
 msgstr "Your apartment"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:280
+#: src/Components/TimelineElement/copy/titles/titles.tsx:188
 msgid "timeline.title.still_stab"
 msgstr "Your apartment appears to be currently registered as rent stabilized."
 
@@ -3361,19 +3390,9 @@ msgstr "Your current rent amount of {formattedCurrentRent} appears to be equal t
 msgid "timeline.copy.current_rent_rgb_comparison.exceeds"
 msgstr "Your current rent amount of {formattedCurrentRent} appears to be more than what your landlord may charge in year {comparisonYear}, based on <0/>* ({formattedMaxRent})."
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:69
-msgid "timeline.copy.nonreg_no_viol_same_tenant_stabilized"
-msgstr "Your current rent amount suggests that your apartment is being treated as rent stabilized, even though your landlord has not been registering your apartment."
-
 #: src/Components/Pages/Report/ReportEmailForm.tsx:190
 msgid "Your email (required)"
 msgstr "Your email (required)"
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:25
-msgid "timeline.copy.iai_permission_required_same_tenant"
-msgstr "Your landlord would have needed to get your permission to perform individual apartment improvements while you were living there."
 
 #: src/Components/AnalysisFlowProgress/analysisFlow.ts:30
 #~ msgid "Your rent amount"
@@ -3388,12 +3407,12 @@ msgid "Your rent history"
 msgstr "Your rent history"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:46
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:45
 msgid "timeline.copy.destab_prehstpa_viol.hrvd_intro.noted"
 msgstr "Your rent history notes “HIGH RENT VACANCY” as the reason the apartment became exempt from rent stabilization in {findingYear}. This refers to <0/>, which required the rent to reach a certain rent limit."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:38
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:42
 msgid "timeline.copy.outdated.rh_ends_at_year"
 msgstr "Your rent history only includes data up to {yearLastRegistered}."
 

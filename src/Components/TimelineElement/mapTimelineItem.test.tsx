@@ -168,6 +168,86 @@ describe("mapTimelineItemToProps", () => {
     );
   });
 
+  it("renders increase__viol__prehstpa violation walkthrough with both bonuses", () => {
+    const item = mockTimelineElements.find(
+      (entry) => entry.type === "increase__viol__prehstpa"
+    );
+    expect(item).toBeDefined();
+    const props = mapTimelineItemToProps(item!);
+    const { container } = render(
+      <I18nProvider i18n={i18n}>
+        <TimelineElement {...props} defaultOpen />
+      </I18nProvider>
+    );
+
+    expect(container.textContent).toMatch(
+      /walks through the potential violation step-by-step/
+    );
+    expect(container.textContent).toMatch(
+      /does not appear to fully explain how the increase was legal/
+    );
+    expect(container.textContent).toMatch(
+      /vacancy bonus and a longevity bonus to increase the rent by 26%/
+    );
+    expect(container.textContent).toMatch(
+      /question whether this rent increase was legal/
+    );
+  });
+
+  it("renders increase__viol__prehstpa vacancy-only when longevity_amount is null", () => {
+    const item = getCatalogMockTimelineItem(
+      "increase__viol__prehstpa",
+      "longevity_absent"
+    );
+    const props = mapTimelineItemToProps(item);
+    const { container } = render(
+      <I18nProvider i18n={i18n}>
+        <TimelineElement {...props} defaultOpen />
+      </I18nProvider>
+    );
+
+    expect(container.textContent).toMatch(
+      /could not have added a longevity bonus/
+    );
+    expect(container.textContent).not.toMatch(
+      /vacancy bonus and a longevity bonus to increase the rent by/
+    );
+  });
+
+  it("renders increase__viol__prehstpa no bonus when vacancy_amount is omitted", () => {
+    const item = getCatalogMockTimelineItem(
+      "increase__viol__prehstpa",
+      "no_bonus"
+    );
+    const props = mapTimelineItemToProps(item);
+    const { container } = render(
+      <I18nProvider i18n={i18n}>
+        <TimelineElement {...props} defaultOpen />
+      </I18nProvider>
+    );
+
+    expect(container.textContent).toMatch(
+      /no change in tenancy in 2000, the landlord could not have added a vacancy bonus or longevity bonus/
+    );
+  });
+
+  it("renders increase__viol__prehstpa IAI noted on document lead", () => {
+    const item = getCatalogMockTimelineItem(
+      "increase__viol__prehstpa",
+      "iai_noted"
+    );
+    const props = mapTimelineItemToProps(item);
+    const { container } = render(
+      <I18nProvider i18n={i18n}>
+        <TimelineElement {...props} defaultOpen />
+      </I18nProvider>
+    );
+
+    expect(container.textContent).toMatch(
+      /appears on your rent history in 2000/
+    );
+  });
+
   it("renders increase__no_viol__prehstpa vacancy-only when longevity_amount is null", () => {
     const item = getCatalogMockTimelineItem(
       "increase__no_viol__prehstpa",
@@ -405,23 +485,6 @@ describe("mapTimelineItemToProps", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("formats year range for missing_reg mock item", () => {
-    const item = mockTimelineElements.find(
-      (entry) => entry.type === "missing_reg"
-    );
-    expect(item).toBeTruthy();
-
-    const props = mapTimelineItemToProps(item!);
-
-    render(
-      <I18nProvider i18n={i18n}>
-        <TimelineElement {...props} />
-      </I18nProvider>
-    );
-
-    expect(screen.getByText("2000-2004")).toBeInTheDocument();
-  });
-
   it("composes every mock timeline item without throwing", () => {
     for (const item of mockTimelineElements) {
       expect(() => mapTimelineItemToProps(item)).not.toThrow();
@@ -598,28 +661,6 @@ describe("Tax exemption program copy", () => {
       /cannot prove the substantial rehabilitation/
     );
     expect(screen.getByText(/What this means for you/i)).toBeInTheDocument();
-  });
-
-  it("gates MissingRegDestabilizationList tax bullet on program", async () => {
-    const { MissingRegDestabilizationList } = await import(
-      "./copy/paragraphs/MissingRegDestabilizationList"
-    );
-
-    const { rerender, container } = render(
-      <I18nProvider i18n={i18n}>
-        <MissingRegDestabilizationList variant="posthstpa" />
-      </I18nProvider>
-    );
-
-    expect(container.textContent).not.toMatch(taxCopyPattern);
-
-    rerender(
-      <I18nProvider i18n={i18n}>
-        <MissingRegDestabilizationList variant="posthstpa" program="j51" />
-      </I18nProvider>
-    );
-
-    expect(container.textContent).toMatch(taxCopyPattern);
   });
 
   it("renders increase_legal__viol__posthstpa step-by-step evidence", () => {

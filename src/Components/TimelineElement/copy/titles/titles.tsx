@@ -87,48 +87,6 @@ export const DestabViolPosthstpaTitle = ({
   </Trans>
 );
 
-type NonregViolPrehstpaNewTenantTitleProps = {
-  year: number;
-};
-
-export const NonregViolPrehstpaNewTenantTitle = ({
-  year,
-}: NonregViolPrehstpaNewTenantTitleProps) => (
-  <Trans id="timeline.title.nonreg_viol_prehstpa_new_tenant">
-    Apartment missing registration from {year} onward. The information we
-    checked in your rent history does not seem to explain the missing
-    registration.
-  </Trans>
-);
-
-type NonregViolPrehstpaSameTenantTitleProps = {
-  year: number;
-};
-
-export const NonregViolPrehstpaSameTenantTitle = ({
-  year,
-}: NonregViolPrehstpaSameTenantTitleProps) => (
-  <Trans id="timeline.title.nonreg_viol_prehstpa_same_tenant">
-    Apartment missing registration from {year} onward, and your current rent
-    amount may be more than what it should be. The information we checked in
-    your rent history does not seem to explain the missing registration or
-    current rent amount.
-  </Trans>
-);
-
-type NonregNoViolSameTenantTitleProps = {
-  year: number;
-};
-
-export const NonregNoViolSameTenantTitle = ({
-  year,
-}: NonregNoViolSameTenantTitleProps) => (
-  <Trans id="timeline.title.nonreg_no_viol_same_tenant">
-    Apartment missing registration from {year} onward, and your current rent
-    amount suggests that your apartment is being treated as rent stabilized.
-  </Trans>
-);
-
 export const IncreaseViolPrehstpaTitle = () => (
   <Trans id="timeline.title.increase_viol_prehstpa">
     Large increase in legal regulated rent that does not appear to be explained
@@ -149,50 +107,6 @@ export const IncreaseNoViolPrehstpaTitle = ({
     The rent increased by a large amount from {previousYear} to {findingYear}.
     The information in your rent history appears to explain how the increase was
     legal.
-  </Trans>
-);
-
-type NonregViolPosthstpaNewTenantTitleProps = {
-  year: number;
-};
-
-export const NonregViolPosthstpaNewTenantTitle = ({
-  year,
-}: NonregViolPosthstpaNewTenantTitleProps) => (
-  <Trans id="timeline.title.nonreg_viol_posthstpa_new_tenant">
-    Apartment missing registration from {year} onward. The information we
-    checked in your rent history does not seem to explain the missing
-    registration.
-  </Trans>
-);
-
-type NonregViolPosthstpaOverchargeTitleProps = {
-  year: number;
-};
-
-export const NonregViolPosthstpaOverchargeTitle = ({
-  year,
-}: NonregViolPosthstpaOverchargeTitleProps) => (
-  <Trans id="timeline.title.nonreg_viol_posthstpa_overcharge">
-    Apartment is missing registration from {year} onward, and the rent amount
-    you reported may be more than what it should be. The information we checked
-    in your rent history does not seem to explain the missing registration or
-    current rent amount.
-  </Trans>
-);
-
-type NonregNoViolPosthstpaTitleProps = {
-  year: number;
-};
-
-export const NonregNoViolPosthstpaTitle = ({
-  year,
-}: NonregNoViolPosthstpaTitleProps) => (
-  <Trans id="timeline.title.nonreg_no_viol_posthstpa">
-    Apartment missing registration from year {year} onward. The most recent rent
-    amount you reported appears to be in line with standard increases, which
-    suggests that your apartment was being treated as rent stabilized during the
-    years of missing registration.
   </Trans>
 );
 
@@ -261,12 +175,6 @@ export const Pref421aViolTitle = () => (
   <Trans id="timeline.title.pref_421a_viol">
     Preferential rent charged during the first year of this building&apos;s
     participation in the 421a tax program.
-  </Trans>
-);
-
-export const MissingRegTitle = () => (
-  <Trans id="timeline.title.missing_reg">
-    The apartment is missing registration.
   </Trans>
 );
 

@@ -1,6 +1,5 @@
 import type { TimelineFindingType } from "../../types";
 import { composeDestabSubRehabPosthstpa } from "./destabSubRehabPosthstpa";
-import { composeMissingReg } from "./missingReg";
 import { composeNoFinding } from "./noFinding";
 import { composeExpiredleaseViol } from "./expiredleaseViol";
 import { composeMismatchViol } from "./mismatchViol";
@@ -24,9 +23,6 @@ import { composeIncreaseNoViolPrehstpa } from "./increaseNoViolPrehstpa";
 import { composeIncreasePrefNoViolPosthstpa } from "./increasePrefNoViolPosthstpa";
 import { composeIncreasePrefViolPosthstpa } from "./increasePrefViolPosthstpa";
 import { composeIncreaseViolPrehstpa } from "./increaseViolPrehstpa";
-import { composeNonregNoViolPosthstpa } from "./nonregNoViolPosthstpa";
-import { composeNonregNoViolSameTenant } from "./nonregNoViolSameTenant";
-import { composeNonregViolPosthstpaNewTenant } from "./nonregViolPosthstpaNewTenant";
 import { composeNonregEndLegalViolPosthstpaOvercharge } from "./nonregEndLegalViolPosthstpaOvercharge";
 import { composeNonregEndPrefrentViolPosthstpaOvercharge } from "./nonregEndPrefrentViolPosthstpaOvercharge";
 import { composeNonregEndPrefrentViolPosthstpaOverchargeNewTenant } from "./nonregEndPrefrentViolPosthstpaOverchargeNewTenant";
@@ -40,9 +36,6 @@ import { composeNonregEndPrehstpa } from "./nonregEndPrehstpa";
 import { composeNonregMiddlePosthstpa } from "./nonregMiddlePosthstpa";
 import { composeNonregMiddlePrehstpa } from "./nonregMiddlePrehstpa";
 import { composeNonregMiddleViolPrehstpaOvercharge } from "./nonregMiddleViolPrehstpaOvercharge";
-import { composeNonregViolPosthstpaOvercharge } from "./nonregViolPosthstpaOvercharge";
-import { composeNonregViolPrehstpaNewTenant } from "./nonregViolPrehstpaNewTenant";
-import { composeNonregViolPrehstpaSameTenant } from "./nonregViolPrehstpaSameTenant";
 import { composeRevokePrefNoViolPosthstpa } from "./revokePrefNoViolPosthstpa";
 import { composeRevokePrefViolPosthstpa } from "./revokePrefViolPosthstpa";
 import type { TimelineComposer } from "./types";
@@ -58,13 +51,8 @@ export const timelineComposers: Record<TimelineFindingType, TimelineComposer> =
     destab__no_viol__hrvd__prev_overcharge__prehstpa:
       composeDestabNoViolHrvdPrevOverchargePrehstpa,
     destab__viol__posthstpa: composeDestabViolPosthstpa,
-    nonreg__viol__prehstpa__new_tenant: composeNonregViolPrehstpaNewTenant,
-    nonreg__viol__prehstpa__same_tenant: composeNonregViolPrehstpaSameTenant,
-    nonreg__no_viol__same_tenant: composeNonregNoViolSameTenant,
     increase__viol__prehstpa: composeIncreaseViolPrehstpa,
     increase__no_viol__prehstpa: composeIncreaseNoViolPrehstpa,
-    nonreg__viol__posthstpa__new_tenant: composeNonregViolPosthstpaNewTenant,
-    nonreg__viol__posthstpa__overcharge: composeNonregViolPosthstpaOvercharge,
     nonreg_middle__viol__prehstpa__overcharge:
       composeNonregMiddleViolPrehstpaOvercharge,
     nonreg_middle__viol__posthstpa__overcharge:
@@ -85,14 +73,12 @@ export const timelineComposers: Record<TimelineFindingType, TimelineComposer> =
       composeNonregEndPrefrentViolPosthstpaOverchargeNewTenant,
     nonreg_end_legal__viol__posthstpa__overcharge:
       composeNonregEndLegalViolPosthstpaOvercharge,
-    nonreg__no_viol__posthstpa: composeNonregNoViolPosthstpa,
     increase_legal__viol__posthstpa: composeIncreaseLegalViolPosthstpa,
     increase_pref__viol__posthstpa: composeIncreasePrefViolPosthstpa,
     increase_pref__no_viol__posthstpa: composeIncreasePrefNoViolPosthstpa,
     revoke_pref__viol__posthstpa: composeRevokePrefViolPosthstpa,
     revoke_pref__no_viol__posthstpa: composeRevokePrefNoViolPosthstpa,
     pref_421a__viol: composePref421aViol,
-    missing_reg: composeMissingReg,
     temp_exemption: composeTempExemption,
     still_stab: composeStillStab,
     destab__sub_rehab__posthstpa: composeDestabSubRehabPosthstpa,

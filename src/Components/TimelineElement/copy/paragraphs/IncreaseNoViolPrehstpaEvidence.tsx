@@ -22,7 +22,7 @@ const ExplanationEvidenceIntro = () => (
   </p>
 );
 
-const VacancyLongevityPossibleStep = () => (
+export const VacancyLongevityPossibleStep = () => (
   <li>
     <Trans id="timeline.copy.increase_no_viol_prehstpa.vacancy_longevity_possible">
       One explanation could be if the landlord used a <VacancyBonusLink /> and a{" "}
@@ -31,7 +31,7 @@ const VacancyLongevityPossibleStep = () => (
   </li>
 );
 
-const BonusWithLongevityBullet = ({
+export const BonusWithLongevityBullet = ({
   findingYear,
   previousTenancyYears,
   vacancyLongevityBonusPct,
@@ -60,7 +60,7 @@ const BonusWithLongevityBullet = ({
   );
 };
 
-const BonusVacancyOnlyBullets = ({
+export const BonusVacancyOnlyBullets = ({
   findingYear,
   previousTenancyYears,
   vacancyLongevityBonusPct,

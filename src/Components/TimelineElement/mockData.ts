@@ -120,38 +120,6 @@ export const mockTimelineElements: TimelineItem[] = [
     data: {},
   },
   {
-    type: "nonreg__viol__prehstpa__new_tenant",
-    year: 2000,
-    pills: ["violation", "missing_registration"],
-    data: {
-      program: "421a",
-    },
-  },
-  {
-    type: "nonreg__viol__prehstpa__same_tenant",
-    year: 2000,
-    pills: ["violation", "missing_registration"],
-    data: {
-      previous_year: 1999,
-      current_year: PRESENT_YEAR,
-      legal_rent: 1100,
-      current_rent: 2800,
-      max_rent: 2100,
-    },
-  },
-  {
-    type: "nonreg__no_viol__same_tenant",
-    year: 2000,
-    pills: ["missing_registration", "currently_stabilized"],
-    data: {
-      previous_year: 1999,
-      current_year: PRESENT_YEAR,
-      legal_rent: 1100,
-      current_rent: 2000,
-      max_rent: 2100,
-    },
-  },
-  {
     type: "increase__viol__prehstpa",
     year: 2000,
     pills: ["violation"],
@@ -159,9 +127,14 @@ export const mockTimelineElements: TimelineItem[] = [
       previous_year: 1999,
       previous_rent: 1100,
       legal_rent: 1500,
-      vacancy_amount: 220,
-      longevity_amount: 66,
       max_rent: 1386,
+      lease_term: "1-year",
+      unexplained_amount: 114,
+      vacancy_amount: 220,
+      previous_tenancy_years: 8,
+      vacancy_longevity_bonus_pct: 26,
+      rent_after_bonus: 1386,
+      longevity_amount: 66,
       iai_amount: 5000,
     },
   },
@@ -180,39 +153,6 @@ export const mockTimelineElements: TimelineItem[] = [
       vacancy_longevity_bonus_pct: 26,
       rent_after_bonus: 1300,
       longevity_amount: 66,
-    },
-  },
-  {
-    type: "nonreg__viol__posthstpa__new_tenant",
-    year: 2021,
-    pills: ["violation", "missing_registration"],
-    data: {
-      program: "j51",
-    },
-  },
-  {
-    type: "nonreg__viol__posthstpa__overcharge",
-    year: 2021,
-    pills: ["violation", "missing_registration"],
-    data: {
-      previous_year: 2020,
-      current_year: PRESENT_YEAR,
-      legal_rent: 1800,
-      current_rent: 3200,
-      max_rent: 2500,
-      program: "421a",
-    },
-  },
-  {
-    type: "nonreg__no_viol__posthstpa",
-    year: 2021,
-    pills: ["missing_registration", "currently_stabilized"],
-    data: {
-      previous_year: 2020,
-      current_year: PRESENT_YEAR,
-      legal_rent: 1800,
-      current_rent: 2400,
-      max_rent: 2500,
     },
   },
   {
@@ -290,13 +230,6 @@ export const mockTimelineElements: TimelineItem[] = [
       legal_rent: 3000,
       pref_rent: 2500,
     },
-  },
-  {
-    type: "missing_reg",
-    year: 2000,
-    end_year: 2004,
-    pills: ["missing_registration"],
-    data: {},
   },
   {
     type: "temp_exemption",
@@ -611,12 +544,10 @@ const LONGEVITY_OPTIONAL_TYPES: TimelineFindingType[] = [
 
 const PROGRAM_OPTIONAL_TYPES: TimelineFindingType[] = [
   "destab__viol__posthstpa",
-  "nonreg__viol__prehstpa__new_tenant",
-  "nonreg__viol__posthstpa__new_tenant",
-  "nonreg__viol__posthstpa__overcharge",
 ];
 
 const IAI_NOTED_VARIANT_TYPES: TimelineFindingType[] = [
+  "increase__viol__prehstpa",
   "increase_legal__viol__posthstpa",
   "increase_pref__viol__posthstpa",
 ];
@@ -633,6 +564,7 @@ export function getCatalogMockTimelineItem(
     | "vacancy_confirmed"
     | "vacancy_not_confirmed"
     | "longevity_absent"
+    | "no_bonus"
 ): TimelineItem {
   const base = mockTimelineElements.find((item) => item.type === type);
   if (base == null) {
@@ -657,13 +589,26 @@ export function getCatalogMockTimelineItem(
       type === "destab__no_viol__prehstpa" ||
       type === "destab__no_viol__prev_overcharge__prehstpa" ||
       type === "destab__no_viol__hrvd__prev_overcharge__prehstpa" ||
-      type === "increase__no_viol__prehstpa")
+      type === "increase__no_viol__prehstpa" ||
+      type === "increase__viol__prehstpa")
   ) {
     data.longevity_amount = null;
     data.previous_tenancy_years = 2;
     data.vacancy_longevity_bonus_pct = 20;
     data.rent_after_bonus =
-      type === "increase__no_viol__prehstpa" ? 1300 : 1440;
+      type === "increase__no_viol__prehstpa"
+        ? 1300
+        : type === "increase__viol__prehstpa"
+          ? 1320
+          : 1440;
+  }
+
+  if (variantId === "no_bonus" && type === "increase__viol__prehstpa") {
+    delete data.vacancy_amount;
+    delete data.longevity_amount;
+    delete data.previous_tenancy_years;
+    delete data.vacancy_longevity_bonus_pct;
+    delete data.rent_after_bonus;
   }
 
   if (PROGRAM_OPTIONAL_TYPES.includes(type) && data.program == null) {
