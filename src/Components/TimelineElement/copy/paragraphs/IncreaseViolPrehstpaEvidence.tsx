@@ -78,8 +78,7 @@ export const IncreaseViolPrehstpaEvidence = ({
   iaiNotedOnDocument,
   ...fields
 }: IncreaseViolPrehstpaEvidenceProps) => {
-  const includeLongevity =
-    tenancyAllowsBonus && longevityAmount != null;
+  const includeLongevity = tenancyAllowsBonus && longevityAmount != null;
   const bonusFieldProps = {
     findingYear: fields.findingYear,
     previousTenancyYears: fields.previousTenancyYears!,

@@ -599,8 +599,8 @@ export function getCatalogMockTimelineItem(
       type === "increase__no_viol__prehstpa"
         ? 1300
         : type === "increase__viol__prehstpa"
-          ? 1320
-          : 1440;
+        ? 1320
+        : 1440;
   }
 
   if (variantId === "no_bonus" && type === "increase__viol__prehstpa") {
