@@ -21,7 +21,7 @@ describe("historyResumePath", () => {
     ).toBe("/en/analyze/report");
   });
 
-  it("maps SAMPLE_DATA_PREVIEW with scenario id to sample preview route", () => {
+  it("maps SAMPLE_DATA_PREVIEW with scenario id to catalog deep link", () => {
     expect(
       historyResumePath("en", {
         last_step_reached: "SAMPLE_DATA_PREVIEW",

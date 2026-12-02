@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  IMPLEMENTED_SAMPLE_FINDING_TYPES,
   IMPLEMENTED_SAMPLE_TIMELINE_SLUGS,
   isSampleDataFlowEnabled,
 } from "./sampleDataFlow";
@@ -26,5 +27,11 @@ describe("IMPLEMENTED_SAMPLE_TIMELINE_SLUGS", () => {
     expect(
       IMPLEMENTED_SAMPLE_TIMELINE_SLUGS.has("destab__viol__prehstpa")
     ).toBe(true);
+  });
+});
+
+describe("IMPLEMENTED_SAMPLE_FINDING_TYPES", () => {
+  it("includes HRVD", () => {
+    expect(IMPLEMENTED_SAMPLE_FINDING_TYPES.has("HRVD")).toBe(true);
   });
 });

@@ -5,7 +5,6 @@ import { getProgressValue, type ProgressValue } from "./analysisFlow";
 
 export const SAMPLE_DATA_FLOW_STEP_IDS = [
   "sample-data-choose",
-  "sample-data-preview",
   "findings-overview",
   "findings-review",
   "report",
@@ -23,11 +22,6 @@ export const SAMPLE_DATA_FLOW_STEPS: readonly SampleDataFlowStep[] = [
   {
     stepId: "sample-data-choose",
     title: msg`Choose sample scenario`,
-    showStepNumber: true,
-  },
-  {
-    stepId: "sample-data-preview",
-    title: msg`Preview sample data`,
     showStepNumber: true,
   },
   {

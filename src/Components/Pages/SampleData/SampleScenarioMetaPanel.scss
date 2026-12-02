@@ -1,0 +1,21 @@
+.sample-scenario-meta-panel {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+
+  &__row {
+    display: grid;
+    gap: 0.25rem;
+
+    dt {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+  }
+}

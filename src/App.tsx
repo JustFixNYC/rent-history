@@ -30,7 +30,6 @@ import AboutPage from "./Components/Pages/AboutPage/AboutPage";
 import DevPage from "./Components/Pages/DevPage/DevPage";
 import ResumePage from "./Components/Pages/ResumePage/ResumePage";
 import SampleDataCatalogPage from "./Components/Pages/SampleData/SampleDataCatalogPage";
-import SampleDataPreviewPage from "./Components/Pages/SampleData/SampleDataPreviewPage";
 import { SampleDataFlowGate } from "./Components/Pages/SampleData/SampleDataFlowGate";
 import { analyzeLoginPath } from "./routes/analyzeRoutes";
 
@@ -70,7 +69,7 @@ const analyzeRoutes = (
         path="sample-data/:scenarioId"
         element={
           <SampleDataFlowGate>
-            <SampleDataPreviewPage />
+            <SampleDataCatalogPage />
           </SampleDataFlowGate>
         }
       />

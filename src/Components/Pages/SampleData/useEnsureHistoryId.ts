@@ -57,7 +57,7 @@ export function useEnsureHistoryId(): UseEnsureHistoryIdResult {
         const history = await createRhHistoryMutation.mutateAsync(
           otpSession.accessToken
         );
-        if (cancelled) return;
+        // Commit success even if StrictMode remounted (mirrors useScannerHistoryCreate).
         setRhHistoryId(history.id);
         setHistoryIdState(history.id);
         setPhase("ready");
