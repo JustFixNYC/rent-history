@@ -8,11 +8,14 @@ import type { TimelineItem } from "../../TimelineElement/types";
 
 export type ReportTimelineSectionProps = {
   items?: TimelineItem[];
+  timelineLoading?: boolean;
 };
 
 export const ReportTimelineSection = ({
-  items = mockTimelineElements,
+  items,
+  timelineLoading = false,
 }: ReportTimelineSectionProps) => {
+  const timelineItems = items ?? (timelineLoading ? [] : mockTimelineElements);
   return (
     <section
       className="report-page__band report-page__band--timeline"
@@ -31,8 +34,13 @@ export const ReportTimelineSection = ({
         />
       </div>
       <div className="report-page__timeline-body">
+        {timelineLoading ? (
+          <p className="report-page__timeline-loading">
+            <Trans>Loading timeline…</Trans>
+          </p>
+        ) : null}
         <ol className="timeline">
-          {items.map((item, index) => (
+          {timelineItems.map((item, index) => (
             <li key={`${item.type}-${item.year}-${index}`}>
               <TimelineElement {...mapTimelineItemToProps(item)} />
             </li>

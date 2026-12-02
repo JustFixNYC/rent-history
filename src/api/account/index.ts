@@ -55,6 +55,9 @@ export type {
   RhScanReviewResponse,
   RhQueueDelta,
   RhReviewQueue,
+  RhReportContentResponse,
+  RhReportPropertyAddress,
+  RhTimelineItem,
   RhRunAnalysisRequestRequest,
   RhRunAnalysisResponse,
   ReportPdfLocale,
@@ -89,6 +92,7 @@ export {
   useRunRhAnalysis,
   useValidateRhFinding,
 } from "./hooks/findingsReview";
+export { useRhReportContent } from "./hooks/reportContent";
 export {
   combineRhHistoryPages,
   confirmRhHistoryAddress,
@@ -102,6 +106,7 @@ export {
   downloadRhHistoryReportPdf,
   emailRhHistoryReportPdf,
   getRhFindingsState,
+  getRhHistoryReportContent,
   getRhHistoryAnalysisPages,
   getRhHistoryScanReview,
   postRhHistoryRunAnalysis,

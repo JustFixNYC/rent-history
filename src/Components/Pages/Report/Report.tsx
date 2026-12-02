@@ -1,20 +1,25 @@
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
+import { useNavigate } from "react-router-dom";
 
 import type { ReportPdfLocale } from "../../../api/account";
+import { useRhReportContent } from "../../../api/account/hooks/reportContent";
 import {
   getRhAuthSession,
   getRhHistoryId,
 } from "../../../session/rhSessionStorage";
 import type { ReportEmailFormOutcome } from "./ReportEmailForm";
 import { ReportEmailModal } from "./ReportEmailModal";
+import { formatReportAddressFromApi } from "./formatReportAddressFromApi";
+import { reportContentRedirectStep } from "./reportContentRedirect";
 import { ReportHeroSection } from "./ReportHeroSection";
 import { ReportInlineDisclaimer } from "./ReportInlineDisclaimer";
 import { ReportNextStepsSection } from "./ReportNextStepsSection";
 import { ReportTakeawaysSection } from "./ReportTakeawaysSection";
 import { ReportTimelineSection } from "./ReportTimelineSection";
+import { rhTimelineItemsToTimelineItems } from "./toTimelineItems";
 import "./Report.scss";
 
 const toReportPdfLocale = (locale: string): ReportPdfLocale =>
@@ -22,6 +27,7 @@ const toReportPdfLocale = (locale: string): ReportPdfLocale =>
 
 const Report: React.FC = () => {
   const { i18n, _ } = useLingui();
+  const navigate = useNavigate();
   const session = getRhAuthSession();
   const historyId = getRhHistoryId();
   const accessToken = session?.accessToken;
@@ -33,6 +39,42 @@ const Report: React.FC = () => {
   const [emailStatusTone, setEmailStatusTone] = useState<"success" | "error">(
     "success"
   );
+
+  const reportContentQuery = useRhReportContent({
+    accessToken,
+    historyId: historyId ?? undefined,
+    enabled: Boolean(accessToken && historyId),
+  });
+
+  const redirectPath = useMemo(
+    () =>
+      reportContentQuery.isError
+        ? reportContentRedirectStep(i18n.locale, reportContentQuery.error)
+        : null,
+    [i18n.locale, reportContentQuery.error, reportContentQuery.isError]
+  );
+
+  useEffect(() => {
+    if (redirectPath) {
+      navigate(redirectPath, { replace: true });
+    }
+  }, [navigate, redirectPath]);
+
+  const heroAddress = useMemo(() => {
+    if (!reportContentQuery.isSuccess) {
+      return undefined;
+    }
+    return formatReportAddressFromApi(reportContentQuery.data.property_address);
+  }, [reportContentQuery.data, reportContentQuery.isSuccess]);
+
+  const timelineItems = useMemo(() => {
+    if (!reportContentQuery.isSuccess) {
+      return undefined;
+    }
+    return rhTimelineItemsToTimelineItems(
+      reportContentQuery.data.timeline_items
+    );
+  }, [reportContentQuery.data, reportContentQuery.isSuccess]);
 
   const onEmailOutcome = (outcome: ReportEmailFormOutcome) => {
     switch (outcome.type) {
@@ -86,7 +128,12 @@ const Report: React.FC = () => {
     );
   }
 
+  if (redirectPath) {
+    return null;
+  }
+
   const pdfLocale = toReportPdfLocale(i18n.locale);
+  const contentReady = reportContentQuery.isSuccess;
 
   return (
     <div id="report-page">
@@ -95,13 +142,25 @@ const Report: React.FC = () => {
           setEmailStatusMessage(null);
           setEmailModalOpen(true);
         }}
+        emailDisabled={!contentReady}
+        address={heroAddress}
+        addressLoading={reportContentQuery.isLoading}
         emailStatusMessage={emailStatusMessage}
         emailStatusTone={emailStatusTone}
       />
       <ReportTakeawaysSection />
       <ReportInlineDisclaimer />
-      <ReportTimelineSection />
+      <ReportTimelineSection
+        items={timelineItems}
+        timelineLoading={reportContentQuery.isLoading}
+      />
       <ReportNextStepsSection />
+
+      {reportContentQuery.isError && !redirectPath ? (
+        <p className="report-page__error" role="alert">
+          <Trans>Unable to load your report. Please try again.</Trans>
+        </p>
+      ) : null}
 
       <ReportEmailModal
         isOpen={emailModalOpen}

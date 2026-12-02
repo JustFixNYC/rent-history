@@ -3,13 +3,16 @@ import { Trans } from "@lingui/react/macro";
 import { AnalysisFlowProgress } from "../../AnalysisFlowProgress/AnalysisFlowProgress";
 
 import { ReportEmailPdfButton } from "./ReportEmailPdfButton";
-import { useReportAddressLines } from "./useReportAddressLines";
+import type { ReportAddressLines } from "./formatReportAddressLines";
 
 export type ReportHeroSectionProps = {
   onEmailClick?: () => void;
   emailDisabled?: boolean;
   emailStatusMessage?: string | null;
   emailStatusTone?: "success" | "error";
+  /** When undefined, show address loading placeholder. */
+  address?: ReportAddressLines | null;
+  addressLoading?: boolean;
 };
 
 const ReportAddressPlaceholder = () => (
@@ -37,8 +40,10 @@ export const ReportHeroSection = ({
   emailDisabled = false,
   emailStatusMessage = null,
   emailStatusTone = "success",
+  address = null,
+  addressLoading = false,
 }: ReportHeroSectionProps) => {
-  const address = useReportAddressLines();
+  const showAddress = !addressLoading && address;
 
   return (
     <section
@@ -49,7 +54,7 @@ export const ReportHeroSection = ({
       <h2 id="report-page-title" className="report-page__title">
         <Trans>Your Rent History Report</Trans>
       </h2>
-      {address ? (
+      {showAddress ? (
         <div className="report-page__address" data-testid="report-address">
           {address.street ? (
             <p className="report-page__address-line">{address.street}</p>

@@ -5,6 +5,7 @@ import {
   deleteAllRhScannedPages,
   deleteRhScannedPages,
   getRhFindingsState,
+  getRhHistoryReportContent,
   getRhHistoryAnalysisPages,
   getRhHistoryScanReview,
   confirmRhHistoryAddress,
@@ -812,6 +813,48 @@ describe("validateRhFinding", () => {
       status: 400,
       errorCode: "validation_error",
     });
+  });
+});
+
+describe("getRhHistoryReportContent", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  });
+
+  it("GETs report-content with Bearer and history_id query param", async () => {
+    vi.stubEnv("VITE_AUTH_PROVIDER_BASE_URL", "https://auth.example.org");
+
+    const responseBody = {
+      property_address: {
+        street_address: "123 Main St",
+        city_state_zip: "Manhattan New York 10001",
+        apartment: "4B",
+      },
+      timeline_items: [
+        {
+          type: "destab__viol__prehstpa",
+          year: 2006,
+          pills: ["violation", "destabilized"],
+          data: { previous_year: 2005 },
+        },
+      ],
+    };
+
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(jsonResponse(responseBody, { status: 200 }));
+
+    const result = await getRhHistoryReportContent("access-token", historyId);
+
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    const request = getMockedFetchRequest(fetchSpy);
+    expect(request.url).toBe(
+      `https://auth.example.org/rh/history/report-content?history_id=${historyId}`
+    );
+    expect(request.method).toBe("GET");
+    expect(request.headers.get("Authorization")).toBe("Bearer access-token");
+    expect(result).toEqual(responseBody);
   });
 });
 

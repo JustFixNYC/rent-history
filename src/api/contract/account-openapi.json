@@ -261,6 +261,15 @@
         },
         "type": "object"
       },
+      "PillsEnum": {
+        "description": "* `destabilized` - destabilized\n* `missing_registration` - missing_registration\n* `violation` - violation",
+        "enum": [
+          "destabilized",
+          "missing_registration",
+          "violation"
+        ],
+        "type": "string"
+      },
       "ReportEmailStepStatusEnum": {
         "description": "* `succeeded` - Succeeded\n* `failed` - Failed\n* `not_attempted` - Not attempted",
         "enum": [
@@ -292,9 +301,8 @@
         "properties": {
           "end_year": {
             "description": "The last registration year of the rent history covered by this page.",
-            "format": "int64",
-            "maximum": 9223372036854775807,
-            "minimum": -9223372036854775808,
+            "maximum": 2147483647,
+            "minimum": -2147483648,
             "nullable": true,
             "type": "integer"
           },
@@ -305,9 +313,8 @@
           },
           "start_year": {
             "description": "The first registration year of the rent history covered by this page.",
-            "format": "int64",
-            "maximum": 9223372036854775807,
-            "minimum": -9223372036854775808,
+            "maximum": 2147483647,
+            "minimum": -2147483648,
             "nullable": true,
             "type": "integer"
           }
@@ -461,6 +468,14 @@
             "nullable": true,
             "type": "string"
           },
+          "curr_tenant_has_succession": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "curr_tenant_is_last_tenant": {
+            "nullable": true,
+            "type": "boolean"
+          },
           "gets_vacancy_increase": {
             "nullable": true,
             "type": "boolean"
@@ -549,6 +564,14 @@
           "apt_stat": {
             "nullable": true,
             "type": "string"
+          },
+          "curr_tenant_has_succession": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "curr_tenant_is_last_tenant": {
+            "nullable": true,
+            "type": "boolean"
           },
           "gets_vacancy_increase": {
             "nullable": true,
@@ -760,13 +783,6 @@
             "readOnly": true,
             "type": "string"
           },
-          "current_rent": {
-            "description": "User response for the total current monthly rent for the apartment.",
-            "format": "double",
-            "nullable": true,
-            "readOnly": true,
-            "type": "number"
-          },
           "id": {
             "description": "ID for a rent history record.",
             "format": "uuid",
@@ -786,12 +802,6 @@
             ],
             "readOnly": true
           },
-          "lives_in_apt": {
-            "description": "Whether the user currently lives in the apartment on this rent history.",
-            "nullable": true,
-            "readOnly": true,
-            "type": "boolean"
-          },
           "updated_at": {
             "format": "date-time",
             "readOnly": true,
@@ -802,10 +812,8 @@
           "address",
           "apartment",
           "created_at",
-          "current_rent",
           "id",
           "last_step_reached",
-          "lives_in_apt",
           "updated_at"
         ],
         "type": "object"
@@ -1181,9 +1189,8 @@
           },
           "end_year": {
             "description": "The last registration year of the rent history covered by this page.",
-            "format": "int64",
-            "maximum": 9223372036854775807,
-            "minimum": -9223372036854775808,
+            "maximum": 2147483647,
+            "minimum": -2147483648,
             "nullable": true,
             "type": "integer"
           },
@@ -1253,9 +1260,8 @@
           },
           "start_year": {
             "description": "The first registration year of the rent history covered by this page.",
-            "format": "int64",
-            "maximum": 9223372036854775807,
-            "minimum": -9223372036854775808,
+            "maximum": 2147483647,
+            "minimum": -2147483648,
             "nullable": true,
             "type": "integer"
           },
@@ -1367,9 +1373,8 @@
         "properties": {
           "end_year": {
             "description": "The last registration year of the rent history covered by this page.",
-            "format": "int64",
-            "maximum": 9223372036854775807,
-            "minimum": -9223372036854775808,
+            "maximum": 2147483647,
+            "minimum": -2147483648,
             "nullable": true,
             "type": "integer"
           },
@@ -1412,9 +1417,8 @@
           },
           "start_year": {
             "description": "The first registration year of the rent history covered by this page.",
-            "format": "int64",
-            "maximum": 9223372036854775807,
-            "minimum": -9223372036854775808,
+            "maximum": 2147483647,
+            "minimum": -2147483648,
             "nullable": true,
             "type": "integer"
           }
@@ -1476,6 +1480,43 @@
           "ordered_ids",
           "removed"
         ],
+        "type": "object"
+      },
+      "RhReportContentResponse": {
+        "description": "GET /rh/history/report-content success payload.",
+        "properties": {
+          "property_address": {
+            "$ref": "#/components/schemas/RhReportPropertyAddress"
+          },
+          "timeline_items": {
+            "items": {
+              "$ref": "#/components/schemas/RhTimelineItem"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "property_address",
+          "timeline_items"
+        ],
+        "type": "object"
+      },
+      "RhReportPropertyAddress": {
+        "description": "Property address lines for the report hero.",
+        "properties": {
+          "apartment": {
+            "nullable": true,
+            "type": "string"
+          },
+          "city_state_zip": {
+            "nullable": true,
+            "type": "string"
+          },
+          "street_address": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
         "type": "object"
       },
       "RhReviewQueue": {
@@ -1813,6 +1854,38 @@
         },
         "type": "object"
       },
+      "RhTimelineItem": {
+        "description": "One report timeline element (subset of catalog timeline-item.schema.json).",
+        "properties": {
+          "data": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "end_year": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "pills": {
+            "items": {
+              "$ref": "#/components/schemas/PillsEnum"
+            },
+            "type": "array"
+          },
+          "type": {
+            "$ref": "#/components/schemas/TypeEnum"
+          },
+          "year": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "pills",
+          "type",
+          "year"
+        ],
+        "type": "object"
+      },
       "RhValidateFindingAnswersRequest": {
         "description": "Validate-finding answers payload (shape A).",
         "properties": {
@@ -1879,6 +1952,13 @@
         "enum": [
           "desktop",
           "mobile"
+        ],
+        "type": "string"
+      },
+      "TypeEnum": {
+        "description": "* `destab__viol__prehstpa` - destab__viol__prehstpa",
+        "enum": [
+          "destab__viol__prehstpa"
         ],
         "type": "string"
       }
@@ -2061,6 +2141,61 @@
         ]
       }
     },
+    "/rh/history/apartment-info": {
+      "post": {
+        "description": "Persists `lives_in_apt` and optionally `current_rent` on an owned RhHistory. When `lives_in_apt` is false, clears rent fields and sets `last_step_reached` to DOCUMENT_SCAN. When true with `current_rent`, sets `current_rent_date` and advances to DOCUMENT_SCAN. When true without `current_rent`, advances to APARTMENT_INFO.",
+        "operationId": "history_apartment_info_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RhHistorySetApartmentInfoRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhHistorySetApartmentInfoResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Validation error."
+          },
+          "401": {
+            "description": "Missing or invalid access token."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "No RhProfile or matching RhHistory."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "all"
+            ]
+          }
+        ],
+        "summary": "Set apartment info on a RhHistory",
+        "tags": [
+          "Rent History"
+        ]
+      }
+    },
     "/rh/history/combine-pages": {
       "post": {
         "description": "Merges all pages for the given history (deduplicated by start_year/end_year, document-ordered), validates a contiguous reg_year sequence, applies pipeline transforms, sets is_421a_rh / is_j51_rh, and stores the result on data_initial and data_current (deep copy; same row shape). Does not return the merged table.",
@@ -2183,61 +2318,6 @@
           }
         ],
         "summary": "Confirm address and look up NYCDB building info",
-        "tags": [
-          "Rent History"
-        ]
-      }
-    },
-    "/rh/history/apartment-info": {
-      "post": {
-        "description": "Persists `lives_in_apt` and optionally `current_rent` on an owned RhHistory. When `lives_in_apt` is false, clears rent fields and sets `last_step_reached` to DOCUMENT_SCAN. When true with `current_rent`, sets `current_rent_date` and advances to DOCUMENT_SCAN. When true without `current_rent`, advances to APARTMENT_INFO.",
-        "operationId": "history_apartment_info_create",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RhHistorySetApartmentInfoRequestRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RhHistorySetApartmentInfoResponse"
-                }
-              }
-            },
-            "description": ""
-          },
-          "400": {
-            "description": "Validation error."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RhApiErrorResponse"
-                }
-              }
-            },
-            "description": "No RhProfile or matching RhHistory."
-          }
-        },
-        "security": [
-          {
-            "oauth2": [
-              "all"
-            ]
-          }
-        ],
-        "summary": "Set apartment info on a RhHistory",
         "tags": [
           "Rent History"
         ]
@@ -2599,6 +2679,70 @@
         ]
       }
     },
+    "/rh/history/report-content": {
+      "get": {
+        "description": "Computes timeline_items on read from data_current and history metadata. Requires combine-pages, completed findings analysis, and an empty findings review queue.",
+        "operationId": "history_report_content_retrieve",
+        "parameters": [
+          {
+            "description": "UUID of the RhHistory whose report timeline should be returned.",
+            "in": "query",
+            "name": "history_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhReportContentResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "Validation failed, combine-pages not completed, analysis not run, or findings review queue has pending items."
+          },
+          "401": {
+            "description": "Missing or invalid access token."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "RhProfile or RhHistory not found."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "all"
+            ]
+          }
+        ],
+        "summary": "Get report timeline items for a history",
+        "tags": [
+          "Rent History"
+        ]
+      }
+    },
     "/rh/history/report-email": {
       "post": {
         "description": "Renders HTML to PDF, stores it in S3 (same as POST /rh/history/report-pdf), persists recipient emails on RhHistory, and sends the PDF via email.",
@@ -2817,7 +2961,7 @@
     },
     "/rh/history/run-analysis": {
       "post": {
-        "description": "Runs mock analysis on existing data_current (from combine-pages), populates findings_initial and findings_current, and returns the review queue.",
+        "description": "Runs analysis on existing data_current (from combine-pages), populates findings_initial and findings_current, and returns the review queue.",
         "operationId": "history_run_analysis_create",
         "requestBody": {
           "content": {
@@ -3052,7 +3196,7 @@
     },
     "/rh/history/validate-finding": {
       "post": {
-        "description": "Patches data_current from shape-A answers, re-runs mock analysis with result attachment, reconciles findings_current, and marks the finding validated.",
+        "description": "Patches data_current from shape-A answers, re-runs analysis with result attachment, reconciles findings_current, and marks the finding validated.",
         "operationId": "history_validate_finding_create",
         "requestBody": {
           "content": {

@@ -64,6 +64,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/rh/history/apartment-info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Set apartment info on a RhHistory
+         * @description Persists `lives_in_apt` and optionally `current_rent` on an owned RhHistory. When `lives_in_apt` is false, clears rent fields and sets `last_step_reached` to DOCUMENT_SCAN. When true with `current_rent`, sets `current_rent_date` and advances to DOCUMENT_SCAN. When true without `current_rent`, advances to APARTMENT_INFO.
+         */
+        post: operations["history_apartment_info_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/rh/history/combine-pages": {
         parameters: {
             query?: never;
@@ -98,26 +118,6 @@ export interface paths {
          * @description Updates address, apartment, bbl, and bin on an existing RhHistory, queries NYCDB for building unit counts and active program flags, sets last_step_reached to ADDRESS_CONFIRMATION, and returns the resolved values.
          */
         post: operations["history_confirm_address_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/rh/history/apartment-info": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Set apartment info on a RhHistory
-         * @description Persists `lives_in_apt` and optionally `current_rent` on an owned RhHistory. When `lives_in_apt` is false, clears rent fields and sets `last_step_reached` to DOCUMENT_SCAN. When true with `current_rent`, sets `current_rent_date` and advances to DOCUMENT_SCAN. When true without `current_rent`, advances to APARTMENT_INFO.
-         */
-        post: operations["history_apartment_info_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -228,6 +228,26 @@ export interface paths {
         patch: operations["history_page_partial_update"];
         trace?: never;
     };
+    "/rh/history/report-content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get report timeline items for a history
+         * @description Computes timeline_items on read from data_current and history metadata. Requires combine-pages, completed findings analysis, and an empty findings review queue.
+         */
+        get: operations["history_report_content_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/rh/history/report-email": {
         parameters: {
             query?: never;
@@ -283,7 +303,7 @@ export interface paths {
         put?: never;
         /**
          * Run findings analysis on combined history data
-         * @description Runs mock analysis on existing data_current (from combine-pages), populates findings_initial and findings_current, and returns the review queue.
+         * @description Runs analysis on existing data_current (from combine-pages), populates findings_initial and findings_current, and returns the review queue.
          */
         post: operations["history_run_analysis_create"];
         delete?: never;
@@ -343,7 +363,7 @@ export interface paths {
         put?: never;
         /**
          * Validate a finding and re-run analysis
-         * @description Patches data_current from shape-A answers, re-runs mock analysis with result attachment, reconciles findings_current, and marks the finding validated.
+         * @description Patches data_current from shape-A answers, re-runs analysis with result attachment, reconciles findings_current, and marks the finding validated.
          */
         post: operations["history_validate_finding_create"];
         delete?: never;
@@ -576,6 +596,13 @@ export interface components {
             start_year?: number | null;
         };
         /**
+         * @description * `destabilized` - destabilized
+         *     * `missing_registration` - missing_registration
+         *     * `violation` - violation
+         * @enum {string}
+         */
+        PillsEnum: "destabilized" | "missing_registration" | "violation";
+        /**
          * @description * `succeeded` - Succeeded
          *     * `failed` - Failed
          *     * `not_attempted` - Not attempted
@@ -597,17 +624,11 @@ export interface components {
         ResultEnum: "no_violation" | "potential_violation" | "dismissed";
         /** @description Pages used in analysis (keep=True), for GET /rh/history/analysis-pages. */
         RhAnalysisPage: {
-            /**
-             * Format: int64
-             * @description The last registration year of the rent history covered by this page.
-             */
+            /** @description The last registration year of the rent history covered by this page. */
             end_year?: number | null;
             /** @description S3 object key: profile_id/history_id/filename.jpg.Note that filename 'pageN' only refers to order the page was scanned and is not used for anything. Unique for lambda create/PATCH lookup by s3_key after the early create write. */
             s3_key: string;
-            /**
-             * Format: int64
-             * @description The first registration year of the rent history covered by this page.
-             */
+            /** @description The first registration year of the rent history covered by this page. */
             start_year?: number | null;
         };
         RhAnalysisPagesResponse: {
@@ -659,6 +680,8 @@ export interface components {
          */
         RhFindingAnswerRowRequest: {
             apt_stat?: string | null;
+            curr_tenant_has_succession?: boolean | null;
+            curr_tenant_is_last_tenant?: boolean | null;
             gets_vacancy_increase?: boolean | null;
             /** @description Rent scalar: integer, number, or non-empty string (e.g. EXEMPT). */
             legal_rent?: (number | string) | null;
@@ -680,6 +703,8 @@ export interface components {
         /** @description One element of ``finding.data.rows`` (slim wire shape). */
         RhFindingRow: {
             apt_stat?: string | null;
+            curr_tenant_has_succession?: boolean | null;
+            curr_tenant_is_last_tenant?: boolean | null;
             gets_vacancy_increase?: boolean | null;
             /** @description Rent scalar: integer, number, or non-empty string (e.g. EXEMPT). */
             legal_rent?: (number | string) | null;
@@ -743,11 +768,6 @@ export interface components {
             /** Format: date-time */
             readonly created_at: string;
             /**
-             * Format: double
-             * @description User response for the total current monthly rent for the apartment.
-             */
-            readonly current_rent: number | null;
-            /**
              * Format: uuid
              * @description ID for a rent history record.
              */
@@ -764,8 +784,6 @@ export interface components {
              *     * `REPORT_GENERATION` - Report Generation
              */
             readonly last_step_reached: (components["schemas"]["LastStepReachedEnum"] | components["schemas"]["NullEnum"]) | null;
-            /** @description Whether the user currently lives in the apartment on this rent history. */
-            readonly lives_in_apt: boolean | null;
             /** Format: date-time */
             readonly updated_at: string;
         };
@@ -882,10 +900,7 @@ export interface components {
             /** Format: date-time */
             readonly created_at: string;
             readonly data: components["schemas"]["RhStandardizedTableRow"][];
-            /**
-             * Format: int64
-             * @description The last registration year of the rent history covered by this page.
-             */
+            /** @description The last registration year of the rent history covered by this page. */
             end_year?: number | null;
             /** @description Error message from the scan image extraction pipeline for this page. */
             error?: string | null;
@@ -920,10 +935,7 @@ export interface components {
             quality_issue_reason?: string | null;
             /** @description S3 object key: profile_id/history_id/filename.jpg.Note that filename 'pageN' only refers to order the page was scanned and is not used for anything. Unique for lambda create/PATCH lookup by s3_key after the early create write. */
             s3_key: string;
-            /**
-             * Format: int64
-             * @description The first registration year of the rent history covered by this page.
-             */
+            /** @description The first registration year of the rent history covered by this page. */
             start_year?: number | null;
             /** Format: date-time */
             readonly updated_at: string;
@@ -949,10 +961,7 @@ export interface components {
         };
         /** @description Subset of RhPage fields returned by scan-review on HTTP 200 ready. */
         RhPageSummary: {
-            /**
-             * Format: int64
-             * @description The last registration year of the rent history covered by this page.
-             */
+            /** @description The last registration year of the rent history covered by this page. */
             end_year?: number | null;
             /** @description Error message from the scan image extraction pipeline for this page. */
             error?: string | null;
@@ -974,10 +983,7 @@ export interface components {
             quality_issue_reason?: string | null;
             /** @description S3 object key: profile_id/history_id/filename.jpg.Note that filename 'pageN' only refers to order the page was scanned and is not used for anything. Unique for lambda create/PATCH lookup by s3_key after the early create write. */
             s3_key: string;
-            /**
-             * Format: int64
-             * @description The first registration year of the rent history covered by this page.
-             */
+            /** @description The first registration year of the rent history covered by this page. */
             start_year?: number | null;
         };
         RhProfile: {
@@ -991,6 +997,17 @@ export interface components {
             current_index_hint?: number | null;
             ordered_ids: string[];
             removed: string[];
+        };
+        /** @description GET /rh/history/report-content success payload. */
+        RhReportContentResponse: {
+            property_address: components["schemas"]["RhReportPropertyAddress"];
+            timeline_items: components["schemas"]["RhTimelineItem"][];
+        };
+        /** @description Property address lines for the report hero. */
+        RhReportPropertyAddress: {
+            apartment?: string | null;
+            city_state_zip?: string | null;
+            street_address?: string | null;
         };
         /** @description Ordered finding ids for review navigation. */
         RhReviewQueue: {
@@ -1094,6 +1111,16 @@ export interface components {
             reg_year?: number | null;
             sub_lines?: string[];
         };
+        /** @description One report timeline element (subset of catalog timeline-item.schema.json). */
+        RhTimelineItem: {
+            data: {
+                [key: string]: unknown;
+            };
+            end_year?: number | null;
+            pills: components["schemas"]["PillsEnum"][];
+            type: components["schemas"]["TypeEnum"];
+            year: number;
+        };
         /** @description Validate-finding answers payload (shape A). */
         RhValidateFindingAnswersRequest: {
             rows: components["schemas"]["RhFindingAnswerRowRequest"][];
@@ -1123,6 +1150,11 @@ export interface components {
          * @enum {string}
          */
         SourceEnum: "desktop" | "mobile";
+        /**
+         * @description * `destab__viol__prehstpa` - destab__viol__prehstpa
+         * @enum {string}
+         */
+        TypeEnum: "destab__viol__prehstpa";
     };
     responses: never;
     parameters: never;
@@ -1249,6 +1281,52 @@ export interface operations {
             };
         };
     };
+    history_apartment_info_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RhHistorySetApartmentInfoRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhHistorySetApartmentInfoResponse"];
+                };
+            };
+            /** @description Validation error. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Missing or invalid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No RhProfile or matching RhHistory. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+        };
+    };
     history_combine_pages_create: {
         parameters: {
             query?: never;
@@ -1344,52 +1422,6 @@ export interface operations {
             };
             /** @description NYCDB is not configured or unavailable. */
             503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RhApiErrorResponse"];
-                };
-            };
-        };
-    };
-    history_apartment_info_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RhHistorySetApartmentInfoRequestRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RhHistorySetApartmentInfoResponse"];
-                };
-            };
-            /** @description Validation error. */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Missing or invalid access token. */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description No RhProfile or matching RhHistory. */
-            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1678,6 +1710,53 @@ export interface operations {
                 content?: never;
             };
             /** @description RhPage not found for s3_key. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+        };
+    };
+    history_report_content_retrieve: {
+        parameters: {
+            query: {
+                /** @description UUID of the RhHistory whose report timeline should be returned. */
+                history_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhReportContentResponse"];
+                };
+            };
+            /** @description Validation failed, combine-pages not completed, analysis not run, or findings review queue has pending items. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+            /** @description Missing or invalid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description RhProfile or RhHistory not found. */
             404: {
                 headers: {
                     [name: string]: unknown;

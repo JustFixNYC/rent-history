@@ -181,6 +181,13 @@ export type RhFindingAnswerRowRequest = Schemas["RhFindingAnswerRowRequest"];
 /** `GET /rh/history/findings-state` response. */
 export type RhFindingsStateResponse = Schemas["RhFindingsStateResponse"];
 
+/** `GET /rh/history/report-content` response. */
+export type RhReportContentResponse = Schemas["RhReportContentResponse"];
+
+export type RhReportPropertyAddress = Schemas["RhReportPropertyAddress"];
+
+export type RhTimelineItem = Schemas["RhTimelineItem"];
+
 /** One item from `GET /rh/histories`. */
 export type RhHistoryList = Schemas["RhHistoryList"];
 

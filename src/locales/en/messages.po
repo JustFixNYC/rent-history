@@ -579,7 +579,7 @@ msgid "findings.NONREGISTRATION_POSTHSTPA.intro.title"
 msgstr "Apartment missing registration"
 
 #. placeholder {0}: address.unit
-#: src/Components/Pages/Report/ReportHeroSection.tsx:59
+#: src/Components/Pages/Report/ReportHeroSection.tsx:64
 msgid "Apt {0}"
 msgstr "Apt {0}"
 
@@ -1483,6 +1483,10 @@ msgstr "Loading scan previews…"
 msgid "Loading scanner…"
 msgstr "Loading scanner…"
 
+#: src/Components/Pages/Report/ReportTimelineSection.tsx:39
+msgid "Loading timeline…"
+msgstr "Loading timeline…"
+
 #: src/Components/Pages/AccountPage/AccountPage.tsx:235
 msgid "Loading your rent histories…"
 msgstr "Loading your rent histories…"
@@ -1669,7 +1673,7 @@ msgstr "No large rent increases or suspicious deregulations found."
 msgid "No rent history pages are available yet."
 msgstr "No rent history pages are available yet."
 
-#: src/Components/Pages/Report/Report.tsx:80
+#: src/Components/Pages/Report/Report.tsx:122
 msgid "No rent history session was found. Complete the upload flow first, then return to this page."
 msgstr "No rent history session was found. Complete the upload flow first, then return to this page."
 
@@ -1694,13 +1698,13 @@ msgid "timeline.copy.nonreg_middle.vacancy_longevity_possible"
 msgstr "One possible explanation could be if the landlord used a <0/> and a <1/> once, or multiple times to increase the rent during the years of missing registration."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:85
-msgid "timeline.copy.nonreg_end.vacancy_longevity_same_tenant"
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseViolPrehstpaEvidence.tsx:25
+msgid "timeline.copy.increase_viol_prehstpa.vacancy_longevity_possible"
 msgstr "One possible explanation could be if the landlord used a <0/> and a <1/> to increase the rent:"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/IncreaseViolPrehstpaEvidence.tsx:25
-msgid "timeline.copy.increase_viol_prehstpa.vacancy_longevity_possible"
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:85
+msgid "timeline.copy.nonreg_end.vacancy_longevity_same_tenant"
 msgstr "One possible explanation could be if the landlord used a <0/> and a <1/> to increase the rent:"
 
 #. js-lingui-explicit-id
@@ -1878,7 +1882,7 @@ msgstr "Please enter your monthly rent."
 msgid "Please select Yes or No."
 msgstr "Please select Yes or No."
 
-#: src/Components/Pages/Report/Report.tsx:69
+#: src/Components/Pages/Report/Report.tsx:111
 msgid "Please sign in to generate your report."
 msgstr "Please sign in to generate your report."
 
@@ -2900,7 +2904,7 @@ msgstr "This tool was created by JustFix, in collaboration with leading rent his
 #~ msgid "Timed out waiting for scans to finish processing. Use Restart scanning or try again later."
 #~ msgstr "Timed out waiting for scans to finish processing. Use Restart scanning or try again later."
 
-#: src/Components/Pages/Report/ReportTimelineSection.tsx:26
+#: src/Components/Pages/Report/ReportTimelineSection.tsx:29
 msgid "Timeline of events"
 msgstr "Timeline of events"
 
@@ -2971,6 +2975,10 @@ msgstr "Unable to load scan review"
 #: src/Components/Pages/Scanner/Scanner.tsx:223
 msgid "Unable to load the scanner. Please refresh the page and try again."
 msgstr "Unable to load the scanner. Please refresh the page and try again."
+
+#: src/Components/Pages/Report/Report.tsx:161
+msgid "Unable to load your report. Please try again."
+msgstr "Unable to load your report. Please try again."
 
 #: src/Components/Pages/Scanner/Scanner.tsx:415
 #: src/Components/Pages/Scanner/Scanner.tsx:443
@@ -3082,7 +3090,7 @@ msgstr "Verify"
 #~ msgid "View map of rent-stabilized buildings"
 #~ msgstr "View map of rent-stabilized buildings"
 
-#: src/Components/Pages/Report/ReportTimelineSection.tsx:30
+#: src/Components/Pages/Report/ReportTimelineSection.tsx:33
 msgid "View rent history"
 msgstr "View rent history"
 
@@ -3457,7 +3465,7 @@ msgstr "Your apartment only includes data up to {dataEndYear}."
 msgid "Your code expired. Request a new code."
 msgstr "Your code expired. Request a new code."
 
-#: src/Components/Pages/Report/ReportHeroSection.tsx:21
+#: src/Components/Pages/Report/ReportHeroSection.tsx:24
 msgid "Your confirmed address will appear here."
 msgstr "Your confirmed address will appear here."
 
@@ -3497,7 +3505,7 @@ msgstr "Your rent history notes “HIGH RENT VACANCY” as the reason the apartm
 msgid "timeline.copy.outdated.rh_ends_at_year"
 msgstr "Your rent history only includes data up to {yearLastRegistered}."
 
-#: src/Components/Pages/Report/ReportHeroSection.tsx:50
+#: src/Components/Pages/Report/ReportHeroSection.tsx:55
 msgid "Your Rent History Report"
 msgstr "Your Rent History Report"
 
@@ -3522,7 +3530,7 @@ msgstr "Your report PDF was generated, but we could not send the email. Please t
 #~ msgid "Your report was emailed successfully. You can also download it above."
 #~ msgstr "Your report was emailed successfully. You can also download it above."
 
-#: src/Components/Pages/Report/Report.tsx:44
+#: src/Components/Pages/Report/Report.tsx:86
 msgid "Your report was emailed successfully. You can email it again from this page if needed."
 msgstr "Your report was emailed successfully. You can email it again from this page if needed."
 
