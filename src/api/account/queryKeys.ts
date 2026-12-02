@@ -15,4 +15,7 @@ export const accountQueryKeys = {
     [...accountRoot, "report-content", historyId] as const,
   profile: () => [...accountRoot, "profile"] as const,
   histories: () => [...accountRoot, "histories"] as const,
+  sampleScenarios: () => [...accountRoot, "sample-scenarios"] as const,
+  sampleScenarioDetail: (scenarioId: string) =>
+    [...accountRoot, "sample-scenario", scenarioId] as const,
 };

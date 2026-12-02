@@ -29,6 +29,9 @@ import FindingsOverviewPage from "./Components/Pages/FindingsOverview/FindingsOv
 import AboutPage from "./Components/Pages/AboutPage/AboutPage";
 import DevPage from "./Components/Pages/DevPage/DevPage";
 import ResumePage from "./Components/Pages/ResumePage/ResumePage";
+import SampleDataCatalogPage from "./Components/Pages/SampleData/SampleDataCatalogPage";
+import SampleDataPreviewPage from "./Components/Pages/SampleData/SampleDataPreviewPage";
+import { SampleDataFlowGate } from "./Components/Pages/SampleData/SampleDataFlowGate";
 import { analyzeLoginPath } from "./routes/analyzeRoutes";
 
 const RequireOtpToken = () => {
@@ -55,6 +58,22 @@ const analyzeRoutes = (
       <Route path="findings-overview" element={<FindingsOverviewPage />} />
       <Route path="report" element={<Report />} />
       <Route path="findings-review" element={<FindingsReviewPage />} />
+      <Route
+        path="sample-data"
+        element={
+          <SampleDataFlowGate>
+            <SampleDataCatalogPage />
+          </SampleDataFlowGate>
+        }
+      />
+      <Route
+        path="sample-data/:scenarioId"
+        element={
+          <SampleDataFlowGate>
+            <SampleDataPreviewPage />
+          </SampleDataFlowGate>
+        }
+      />
     </Route>
   </>
 );

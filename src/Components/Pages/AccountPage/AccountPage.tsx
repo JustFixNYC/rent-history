@@ -19,6 +19,8 @@ import {
   getRhAuthSession,
   switchRhHistory,
 } from "../../../session/rhSessionStorage";
+import { isSampleDataFlowEnabled } from "../../../config/sampleDataFlow";
+import { sampleDataPath } from "../SampleData/sampleDataRoutes";
 import { analyzeLoginPath, analyzePath } from "../../../routes/analyzeRoutes";
 import { historyResumePath } from "../../../utils/historyResumePath";
 import { useIsDesktop } from "../../../utils/useIsDesktop";
@@ -109,13 +111,23 @@ const AccountPage: React.FC = () => {
     navigate(analyzePath(locale, "confirm-address"));
   };
 
+  const onReviewWithSampleData = () => {
+    clearRhFlowSession();
+    navigate(sampleDataPath(locale));
+  };
+
   const onCardAction = (history: RhHistoryList) => {
     switchRhHistory(history.id);
     if (isCompletedHistory(history)) {
       navigate(analyzePath(locale, "report"));
       return;
     }
-    navigate(historyResumePath(locale, history.last_step_reached));
+    navigate(
+      historyResumePath(locale, {
+        last_step_reached: history.last_step_reached,
+        sample_scenario_id: history.sample_scenario_id,
+      })
+    );
   };
 
   const onConfirmDelete = () => {
@@ -230,6 +242,16 @@ const AccountPage: React.FC = () => {
             size="large"
           />
 
+          {isSampleDataFlowEnabled() ? (
+            <Button
+              className="account-page__sample-data"
+              labelText={_(msg`Review with sample data`)}
+              onClick={onReviewWithSampleData}
+              variant="secondary"
+              size="large"
+            />
+          ) : null}
+
           {isLoading ? (
             <p className="account-page__status">
               <Trans>Loading your rent histories…</Trans>
@@ -268,6 +290,14 @@ const AccountPage: React.FC = () => {
                           <Trans>In progress</Trans>
                         )}
                       </Pill>
+                      {history.sample_scenario_id ? (
+                        <Pill
+                          color="black"
+                          className="account-page__sample-pill"
+                        >
+                          <Trans>Sample</Trans>
+                        </Pill>
+                      ) : null}
                       <LinkStyledButton
                         onClick={() => setHistoryPendingDelete(history)}
                       >

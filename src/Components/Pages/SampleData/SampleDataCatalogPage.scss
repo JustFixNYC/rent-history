@@ -1,0 +1,31 @@
+.sample-data-catalog-page {
+  &__list {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  &__card {
+    padding: 1rem;
+    border: 1px solid var(--jf-color-gray-200, #e5e5e5);
+    border-radius: 0.5rem;
+
+    h2 {
+      margin: 0 0 0.5rem;
+    }
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+  }
+
+  &__findings-hint {
+    font-size: 0.875rem;
+    color: var(--jf-color-gray-700, #4a4a4a);
+  }
+}

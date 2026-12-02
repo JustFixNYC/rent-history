@@ -1,7 +1,13 @@
 import type { RhHistoryList } from "../api/account";
+import { sampleDataPath } from "../Components/Pages/SampleData/sampleDataRoutes";
 import { analyzePath } from "../routes/analyzeRoutes";
 
 type LastStepReached = NonNullable<RhHistoryList["last_step_reached"]>;
+
+export type HistoryResumeInput = Pick<
+  RhHistoryList,
+  "last_step_reached" | "sample_scenario_id"
+>;
 
 /**
  * Sub-path (without locale prefix) a user returns to when resuming an
@@ -26,10 +32,18 @@ const DEFAULT_RESUME_SUBPATH = "confirm-address";
  */
 export function historyResumePath(
   locale: string,
-  lastStepReached: RhHistoryList["last_step_reached"]
+  history: HistoryResumeInput
 ): string {
+  if (
+    history.sample_scenario_id &&
+    history.last_step_reached === "SAMPLE_DATA_PREVIEW"
+  ) {
+    return sampleDataPath(locale, history.sample_scenario_id);
+  }
+
   const subpath =
-    (lastStepReached && RESUME_SUBPATH_BY_STEP[lastStepReached]) ??
+    (history.last_step_reached &&
+      RESUME_SUBPATH_BY_STEP[history.last_step_reached]) ??
     DEFAULT_RESUME_SUBPATH;
   return analyzePath(locale, subpath);
 }

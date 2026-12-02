@@ -58,8 +58,14 @@ export type {
   RhReportContentResponse,
   RhReportPropertyAddress,
   RhTimelineItem,
+  RhApplySampleScenarioRequest,
+  RhApplySampleScenarioResponse,
   RhRunAnalysisRequestRequest,
   RhRunAnalysisResponse,
+  RhSampleScenarioDetail,
+  RhSampleScenarioListResponse,
+  RhSampleScenarioSummary,
+  RhStandardizedTableRow,
   ReportPdfLocale,
   RhProfile,
   RhScanPresignRequest,
@@ -94,6 +100,11 @@ export {
 } from "./hooks/findingsReview";
 export { useRhReportContent } from "./hooks/reportContent";
 export {
+  useApplyRhSampleScenario,
+  useRhSampleScenarioDetail,
+  useRhSampleScenarios,
+} from "./hooks/sampleData";
+export {
   combineRhHistoryPages,
   confirmRhHistoryAddress,
   setRhHistoryApartmentInfo,
@@ -109,6 +120,9 @@ export {
   getRhHistoryReportContent,
   getRhHistoryAnalysisPages,
   getRhHistoryScanReview,
+  applyRhSampleScenario,
+  getRhSampleScenarioDetail,
+  listRhSampleScenarios,
   postRhHistoryRunAnalysis,
   postRhHistoryScanPresign,
   sendRhMagicLinkSms,

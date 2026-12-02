@@ -84,6 +84,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/rh/history/apply-sample-scenario": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Apply a sample scenario to an owned history
+         * @description Loads canonical rows onto RhHistory, applies static address/NYCDB fields, and advances last_step_reached to SAMPLE_DATA_PREVIEW. Rejected when analysis has already run. Responds with 404 when RH_ENABLE_SAMPLE_DATA is not enabled.
+         */
+        post: operations["history_apply_sample_scenario_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/rh/history/combine-pages": {
         parameters: {
             query?: never;
@@ -306,6 +326,46 @@ export interface paths {
          * @description Runs analysis on existing data_current (from combine-pages), populates findings_initial and findings_current, and returns the review queue.
          */
         post: operations["history_run_analysis_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rh/history/sample-scenarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List canonical sample scenarios
+         * @description Returns catalog metadata for dev sample-data analyze flows. Responds with 404 when RH_ENABLE_SAMPLE_DATA is not enabled.
+         */
+        get: operations["history_sample_scenarios_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rh/history/sample-scenarios/{scenario_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a sample scenario with frozen rows
+         * @description Returns catalog summary fields plus scenario rows, meta, and address defaults for preview. Responds with 404 when RH_ENABLE_SAMPLE_DATA is not enabled.
+         */
+        get: operations["history_sample_scenarios_retrieve_2"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -543,6 +603,7 @@ export interface components {
         /**
          * @description * `ADDRESS_CONFIRMATION` - Address Confirmation
          *     * `APARTMENT_INFO` - Apartment Info
+         *     * `SAMPLE_DATA_PREVIEW` - Sample Data Preview
          *     * `DOCUMENT_SCAN` - Document Scan
          *     * `SCAN_REVIEW` - Scan Review
          *     * `FINDINGS_OVERVIEW` - Findings Overview
@@ -550,7 +611,7 @@ export interface components {
          *     * `REPORT_GENERATION` - Report Generation
          * @enum {string}
          */
-        LastStepReachedEnum: "ADDRESS_CONFIRMATION" | "APARTMENT_INFO" | "DOCUMENT_SCAN" | "SCAN_REVIEW" | "FINDINGS_OVERVIEW" | "FINDINGS_REVIEW" | "REPORT_GENERATION";
+        LastStepReachedEnum: "ADDRESS_CONFIRMATION" | "APARTMENT_INFO" | "SAMPLE_DATA_PREVIEW" | "DOCUMENT_SCAN" | "SCAN_REVIEW" | "FINDINGS_OVERVIEW" | "FINDINGS_REVIEW" | "REPORT_GENERATION";
         /** @enum {unknown} */
         NullEnum: null;
         /**
@@ -624,11 +685,17 @@ export interface components {
         ResultEnum: "no_violation" | "potential_violation" | "dismissed";
         /** @description Pages used in analysis (keep=True), for GET /rh/history/analysis-pages. */
         RhAnalysisPage: {
-            /** @description The last registration year of the rent history covered by this page. */
+            /**
+             * Format: int64
+             * @description The last registration year of the rent history covered by this page.
+             */
             end_year?: number | null;
             /** @description S3 object key: profile_id/history_id/filename.jpg.Note that filename 'pageN' only refers to order the page was scanned and is not used for anything. Unique for lambda create/PATCH lookup by s3_key after the early create write. */
             s3_key: string;
-            /** @description The first registration year of the rent history covered by this page. */
+            /**
+             * Format: int64
+             * @description The first registration year of the rent history covered by this page.
+             */
             start_year?: number | null;
         };
         RhAnalysisPagesResponse: {
@@ -639,6 +706,18 @@ export interface components {
             details?: unknown;
             error: string;
             error_code: components["schemas"]["ErrorCodeEnum"];
+        };
+        RhApplySampleScenarioRequestRequest: {
+            /** Format: uuid */
+            history_id: string;
+            scenario_id: string;
+        };
+        RhApplySampleScenarioResponse: {
+            address: string | null;
+            apartment: string | null;
+            row_count: number;
+            scenario_id: string;
+            status: string;
         };
         RhDeleteAllScannedPagesResponse: {
             deleted_pages: number;
@@ -777,6 +856,7 @@ export interface components {
              *
              *     * `ADDRESS_CONFIRMATION` - Address Confirmation
              *     * `APARTMENT_INFO` - Apartment Info
+             *     * `SAMPLE_DATA_PREVIEW` - Sample Data Preview
              *     * `DOCUMENT_SCAN` - Document Scan
              *     * `SCAN_REVIEW` - Scan Review
              *     * `FINDINGS_OVERVIEW` - Findings Overview
@@ -784,6 +864,8 @@ export interface components {
              *     * `REPORT_GENERATION` - Report Generation
              */
             readonly last_step_reached: (components["schemas"]["LastStepReachedEnum"] | components["schemas"]["NullEnum"]) | null;
+            /** @description Catalog id when this history was populated from a dev sample scenario; null for normal scan-driven histories. */
+            readonly sample_scenario_id: string | null;
             /** Format: date-time */
             readonly updated_at: string;
         };
@@ -877,6 +959,7 @@ export interface components {
             last_step_reached: components["schemas"]["LastStepReachedEnum"];
             profile: components["schemas"]["RhProfile"];
             refresh_token: string;
+            sample_scenario_id?: string | null;
             scope: string;
             token_type: string;
         };
@@ -900,7 +983,10 @@ export interface components {
             /** Format: date-time */
             readonly created_at: string;
             readonly data: components["schemas"]["RhStandardizedTableRow"][];
-            /** @description The last registration year of the rent history covered by this page. */
+            /**
+             * Format: int64
+             * @description The last registration year of the rent history covered by this page.
+             */
             end_year?: number | null;
             /** @description Error message from the scan image extraction pipeline for this page. */
             error?: string | null;
@@ -935,7 +1021,10 @@ export interface components {
             quality_issue_reason?: string | null;
             /** @description S3 object key: profile_id/history_id/filename.jpg.Note that filename 'pageN' only refers to order the page was scanned and is not used for anything. Unique for lambda create/PATCH lookup by s3_key after the early create write. */
             s3_key: string;
-            /** @description The first registration year of the rent history covered by this page. */
+            /**
+             * Format: int64
+             * @description The first registration year of the rent history covered by this page.
+             */
             start_year?: number | null;
             /** Format: date-time */
             readonly updated_at: string;
@@ -961,7 +1050,10 @@ export interface components {
         };
         /** @description Subset of RhPage fields returned by scan-review on HTTP 200 ready. */
         RhPageSummary: {
-            /** @description The last registration year of the rent history covered by this page. */
+            /**
+             * Format: int64
+             * @description The last registration year of the rent history covered by this page.
+             */
             end_year?: number | null;
             /** @description Error message from the scan image extraction pipeline for this page. */
             error?: string | null;
@@ -983,7 +1075,10 @@ export interface components {
             quality_issue_reason?: string | null;
             /** @description S3 object key: profile_id/history_id/filename.jpg.Note that filename 'pageN' only refers to order the page was scanned and is not used for anything. Unique for lambda create/PATCH lookup by s3_key after the early create write. */
             s3_key: string;
-            /** @description The first registration year of the rent history covered by this page. */
+            /**
+             * Format: int64
+             * @description The first registration year of the rent history covered by this page.
+             */
             start_year?: number | null;
         };
         RhProfile: {
@@ -1026,6 +1121,42 @@ export interface components {
         RhRunAnalysisResponse: {
             findings_current: components["schemas"]["RhFinding"][];
             review_queue: components["schemas"]["RhReviewQueue"];
+        };
+        RhSampleScenarioDetail: {
+            defaults: components["schemas"]["RhSampleScenarioDisplayDefaults"];
+            description: string;
+            expected_finding_types: string[];
+            expected_timeline_slugs: string[];
+            id: string;
+            label: string;
+            meta: components["schemas"]["RhSampleScenarioMeta"];
+            review_notes: string;
+            rows: components["schemas"]["RhStandardizedTableRow"][];
+        };
+        RhSampleScenarioDisplayDefaults: {
+            address: string;
+            apartment: string;
+            bbl: string;
+            bin: string;
+        };
+        RhSampleScenarioListResponse: {
+            scenarios: components["schemas"]["RhSampleScenarioSummary"][];
+        };
+        RhSampleScenarioMeta: {
+            /** Format: double */
+            current_rent: number | null;
+            is_421a_rh: boolean | null;
+            is_j51_rh: boolean | null;
+            lives_in_apt: boolean;
+            present_year?: number | null;
+        };
+        RhSampleScenarioSummary: {
+            description: string;
+            expected_finding_types: string[];
+            expected_timeline_slugs: string[];
+            id: string;
+            label: string;
+            review_notes: string;
         };
         /** @description POST /rh/history/scan-presign body. */
         RhScanPresignRequestRequest: {
@@ -1317,6 +1448,54 @@ export interface operations {
                 content?: never;
             };
             /** @description No RhProfile or matching RhHistory. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+        };
+    };
+    history_apply_sample_scenario_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RhApplySampleScenarioRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApplySampleScenarioResponse"];
+                };
+            };
+            /** @description Validation error or analysis already run. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+            /** @description Missing or invalid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description RhProfile/RhHistory not found or feature disabled. */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -2004,6 +2183,74 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["RhApiErrorResponse"];
                 };
+            };
+        };
+    };
+    history_sample_scenarios_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhSampleScenarioListResponse"];
+                };
+            };
+            /** @description Missing or invalid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sample data feature disabled. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    history_sample_scenarios_retrieve_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scenario_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhSampleScenarioDetail"];
+                };
+            };
+            /** @description Missing or invalid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sample data feature disabled. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

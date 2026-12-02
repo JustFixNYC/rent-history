@@ -92,10 +92,11 @@
         "type": "string"
       },
       "LastStepReachedEnum": {
-        "description": "* `ADDRESS_CONFIRMATION` - Address Confirmation\n* `APARTMENT_INFO` - Apartment Info\n* `DOCUMENT_SCAN` - Document Scan\n* `SCAN_REVIEW` - Scan Review\n* `FINDINGS_OVERVIEW` - Findings Overview\n* `FINDINGS_REVIEW` - Findings Review\n* `REPORT_GENERATION` - Report Generation",
+        "description": "* `ADDRESS_CONFIRMATION` - Address Confirmation\n* `APARTMENT_INFO` - Apartment Info\n* `SAMPLE_DATA_PREVIEW` - Sample Data Preview\n* `DOCUMENT_SCAN` - Document Scan\n* `SCAN_REVIEW` - Scan Review\n* `FINDINGS_OVERVIEW` - Findings Overview\n* `FINDINGS_REVIEW` - Findings Review\n* `REPORT_GENERATION` - Report Generation",
         "enum": [
           "ADDRESS_CONFIRMATION",
           "APARTMENT_INFO",
+          "SAMPLE_DATA_PREVIEW",
           "DOCUMENT_SCAN",
           "SCAN_REVIEW",
           "FINDINGS_OVERVIEW",
@@ -301,8 +302,9 @@
         "properties": {
           "end_year": {
             "description": "The last registration year of the rent history covered by this page.",
-            "maximum": 2147483647,
-            "minimum": -2147483648,
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
             "nullable": true,
             "type": "integer"
           },
@@ -313,8 +315,9 @@
           },
           "start_year": {
             "description": "The first registration year of the rent history covered by this page.",
-            "maximum": 2147483647,
-            "minimum": -2147483648,
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
             "nullable": true,
             "type": "integer"
           }
@@ -354,6 +357,53 @@
         "required": [
           "error",
           "error_code"
+        ],
+        "type": "object"
+      },
+      "RhApplySampleScenarioRequestRequest": {
+        "properties": {
+          "history_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "scenario_id": {
+            "maxLength": 64,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "history_id",
+          "scenario_id"
+        ],
+        "type": "object"
+      },
+      "RhApplySampleScenarioResponse": {
+        "properties": {
+          "address": {
+            "nullable": true,
+            "type": "string"
+          },
+          "apartment": {
+            "nullable": true,
+            "type": "string"
+          },
+          "row_count": {
+            "type": "integer"
+          },
+          "scenario_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "apartment",
+          "row_count",
+          "scenario_id",
+          "status"
         ],
         "type": "object"
       },
@@ -790,7 +840,7 @@
             "type": "string"
           },
           "last_step_reached": {
-            "description": "The last step reached by the user in the rent history analysis process, where they will return to when resuming in-progress analysis.\n\n* `ADDRESS_CONFIRMATION` - Address Confirmation\n* `APARTMENT_INFO` - Apartment Info\n* `DOCUMENT_SCAN` - Document Scan\n* `SCAN_REVIEW` - Scan Review\n* `FINDINGS_OVERVIEW` - Findings Overview\n* `FINDINGS_REVIEW` - Findings Review\n* `REPORT_GENERATION` - Report Generation",
+            "description": "The last step reached by the user in the rent history analysis process, where they will return to when resuming in-progress analysis.\n\n* `ADDRESS_CONFIRMATION` - Address Confirmation\n* `APARTMENT_INFO` - Apartment Info\n* `SAMPLE_DATA_PREVIEW` - Sample Data Preview\n* `DOCUMENT_SCAN` - Document Scan\n* `SCAN_REVIEW` - Scan Review\n* `FINDINGS_OVERVIEW` - Findings Overview\n* `FINDINGS_REVIEW` - Findings Review\n* `REPORT_GENERATION` - Report Generation",
             "nullable": true,
             "oneOf": [
               {
@@ -801,6 +851,12 @@
               }
             ],
             "readOnly": true
+          },
+          "sample_scenario_id": {
+            "description": "Catalog id when this history was populated from a dev sample scenario; null for normal scan-driven histories.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
           },
           "updated_at": {
             "format": "date-time",
@@ -814,6 +870,7 @@
           "created_at",
           "id",
           "last_step_reached",
+          "sample_scenario_id",
           "updated_at"
         ],
         "type": "object"
@@ -1111,6 +1168,10 @@
           "refresh_token": {
             "type": "string"
           },
+          "sample_scenario_id": {
+            "nullable": true,
+            "type": "string"
+          },
           "scope": {
             "type": "string"
           },
@@ -1189,8 +1250,9 @@
           },
           "end_year": {
             "description": "The last registration year of the rent history covered by this page.",
-            "maximum": 2147483647,
-            "minimum": -2147483648,
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
             "nullable": true,
             "type": "integer"
           },
@@ -1260,8 +1322,9 @@
           },
           "start_year": {
             "description": "The first registration year of the rent history covered by this page.",
-            "maximum": 2147483647,
-            "minimum": -2147483648,
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
             "nullable": true,
             "type": "integer"
           },
@@ -1373,8 +1436,9 @@
         "properties": {
           "end_year": {
             "description": "The last registration year of the rent history covered by this page.",
-            "maximum": 2147483647,
-            "minimum": -2147483648,
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
             "nullable": true,
             "type": "integer"
           },
@@ -1417,8 +1481,9 @@
           },
           "start_year": {
             "description": "The first registration year of the rent history covered by this page.",
-            "maximum": 2147483647,
-            "minimum": -2147483648,
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
             "nullable": true,
             "type": "integer"
           }
@@ -1563,6 +1628,163 @@
         "required": [
           "findings_current",
           "review_queue"
+        ],
+        "type": "object"
+      },
+      "RhSampleScenarioDetail": {
+        "properties": {
+          "defaults": {
+            "$ref": "#/components/schemas/RhSampleScenarioDisplayDefaults"
+          },
+          "description": {
+            "type": "string"
+          },
+          "expected_finding_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "expected_timeline_slugs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/RhSampleScenarioMeta"
+          },
+          "review_notes": {
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RhStandardizedTableRow"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "defaults",
+          "description",
+          "expected_finding_types",
+          "expected_timeline_slugs",
+          "id",
+          "label",
+          "meta",
+          "review_notes",
+          "rows"
+        ],
+        "type": "object"
+      },
+      "RhSampleScenarioDisplayDefaults": {
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "apartment": {
+            "type": "string"
+          },
+          "bbl": {
+            "type": "string"
+          },
+          "bin": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "apartment",
+          "bbl",
+          "bin"
+        ],
+        "type": "object"
+      },
+      "RhSampleScenarioListResponse": {
+        "properties": {
+          "scenarios": {
+            "items": {
+              "$ref": "#/components/schemas/RhSampleScenarioSummary"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "scenarios"
+        ],
+        "type": "object"
+      },
+      "RhSampleScenarioMeta": {
+        "properties": {
+          "current_rent": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "is_421a_rh": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "is_j51_rh": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "lives_in_apt": {
+            "type": "boolean"
+          },
+          "present_year": {
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "current_rent",
+          "is_421a_rh",
+          "is_j51_rh",
+          "lives_in_apt"
+        ],
+        "type": "object"
+      },
+      "RhSampleScenarioSummary": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "expected_finding_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "expected_timeline_slugs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "review_notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "description",
+          "expected_finding_types",
+          "expected_timeline_slugs",
+          "id",
+          "label",
+          "review_notes"
         ],
         "type": "object"
       },
@@ -2193,6 +2415,68 @@
         "summary": "Set apartment info on a RhHistory",
         "tags": [
           "Rent History"
+        ]
+      }
+    },
+    "/rh/history/apply-sample-scenario": {
+      "post": {
+        "description": "Loads canonical rows onto RhHistory, applies static address/NYCDB fields, and advances last_step_reached to SAMPLE_DATA_PREVIEW. Rejected when analysis has already run. Responds with 404 when RH_ENABLE_SAMPLE_DATA is not enabled.",
+        "operationId": "history_apply_sample_scenario_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RhApplySampleScenarioRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApplySampleScenarioResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "Validation error or analysis already run."
+          },
+          "401": {
+            "description": "Missing or invalid access token."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "RhProfile/RhHistory not found or feature disabled."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "all"
+            ]
+          }
+        ],
+        "summary": "Apply a sample scenario to an owned history",
+        "tags": [
+          "Rent History (dev)"
         ]
       }
     },
@@ -3028,6 +3312,86 @@
         "summary": "Run findings analysis on combined history data",
         "tags": [
           "Rent History"
+        ]
+      }
+    },
+    "/rh/history/sample-scenarios": {
+      "get": {
+        "description": "Returns catalog metadata for dev sample-data analyze flows. Responds with 404 when RH_ENABLE_SAMPLE_DATA is not enabled.",
+        "operationId": "history_sample_scenarios_retrieve",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhSampleScenarioListResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "description": "Missing or invalid access token."
+          },
+          "404": {
+            "description": "Sample data feature disabled."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "all"
+            ]
+          }
+        ],
+        "summary": "List canonical sample scenarios",
+        "tags": [
+          "Rent History (dev)"
+        ]
+      }
+    },
+    "/rh/history/sample-scenarios/{scenario_id}": {
+      "get": {
+        "description": "Returns catalog summary fields plus scenario rows, meta, and address defaults for preview. Responds with 404 when RH_ENABLE_SAMPLE_DATA is not enabled.",
+        "operationId": "history_sample_scenarios_retrieve_2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "scenario_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhSampleScenarioDetail"
+                }
+              }
+            },
+            "description": ""
+          },
+          "401": {
+            "description": "Missing or invalid access token."
+          },
+          "404": {
+            "description": "Sample data feature disabled."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "all"
+            ]
+          }
+        ],
+        "summary": "Get a sample scenario with frozen rows",
+        "tags": [
+          "Rent History (dev)"
         ]
       }
     },
