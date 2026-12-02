@@ -10,6 +10,15 @@ The post-OTP routes are protected and require a valid session token produced by 
 - `VITE_RH_OAUTH_CLIENT_ID` - OAuth client id used for OTP token exchange
 - `VITE_RH_OAUTH_CLIENT_SECRET` - optional secret for confidential clients
 
+## Sample data analyze flow (dev / staging)
+
+Optional parallel path: catalog → frozen row preview → real `run-analysis` → findings → report. **Off by default.**
+
+- `VITE_RH_ENABLE_SAMPLE_DATA` - set to `true` to expose `/{locale}/analyze/sample-data` and the Account “Review with sample data” entry. When unset or not `true`, those routes render as unavailable (same as a prod build without the feature).
+- Backend must also set `RH_ENABLE_SAMPLE_DATA=true` on `auth-provider` or sample API calls return **404**.
+
+Staging verification: eight-step checklist at `../cursor-workspaces/rent-history-analyzer/plans/sample-data-flow/manual-qa-staging.md` (rent-history-analyzer hub).
+
 ## API contract tracking
 
 - Runtime contract endpoint is `GET /rh/schema` from `auth-provider`.
