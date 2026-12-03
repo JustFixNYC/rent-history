@@ -45,8 +45,15 @@
         },
         "type": "object"
       },
+      "CodeEnum": {
+        "description": "* `possible_missing_last_page` - possible_missing_last_page",
+        "enum": [
+          "possible_missing_last_page"
+        ],
+        "type": "string"
+      },
       "ErrorCodeEnum": {
-        "description": "* `otp_expired` - OTP expired\n* `otp_invalid` - OTP invalid\n* `otp_locked` - OTP locked\n* `magic_link_expired` - Magic link expired\n* `magic_link_invalid` - Magic link invalid\n* `profile_not_found` - Profile not found\n* `history_not_found` - History not found\n* `rh_profile_not_found` - RH profile not found\n* `rh_history_not_found` - RH history not found\n* `history_profile_mismatch` - History does not belong to profile\n* `invalid_phone_number` - Invalid phone number\n* `validation_error` - Validation error\n* `invalid_client` - Invalid OAuth client\n* `unauthorized_client` - Unauthorized OAuth client\n* `nycdb_not_configured` - NYCDB not configured\n* `nycdb_query_failed` - NYCDB query failed\n* `combine_pages_failed` - Combine pages failed\n* `analysis_already_run` - Analysis already run\n* `finding_not_found` - Finding not found\n* `findings_not_initialized` - Findings not initialized\n* `storage_not_configured` - Storage not configured\n* `storage_read_failed` - Storage read failed\n* `storage_write_failed` - Storage write failed\n* `pages_sync_error` - Pages out of sync with scans\n* `pdf_generation_failed` - PDF generation failed\n* `report_pdf_not_found` - Report PDF not found\n* `email_send_failed` - Email send failed\n* `s3_key_access_denied` - S3 key access denied\n* `rh_page_not_found` - RH page not found",
+        "description": "* `otp_expired` - OTP expired\n* `otp_invalid` - OTP invalid\n* `otp_locked` - OTP locked\n* `magic_link_expired` - Magic link expired\n* `magic_link_invalid` - Magic link invalid\n* `profile_not_found` - Profile not found\n* `history_not_found` - History not found\n* `rh_profile_not_found` - RH profile not found\n* `rh_history_not_found` - RH history not found\n* `history_profile_mismatch` - History does not belong to profile\n* `invalid_phone_number` - Invalid phone number\n* `validation_error` - Validation error\n* `invalid_client` - Invalid OAuth client\n* `unauthorized_client` - Unauthorized OAuth client\n* `nycdb_not_configured` - NYCDB not configured\n* `nycdb_query_failed` - NYCDB query failed\n* `finding_not_found` - Finding not found\n* `findings_not_initialized` - Findings not initialized\n* `storage_not_configured` - Storage not configured\n* `storage_read_failed` - Storage read failed\n* `storage_write_failed` - Storage write failed\n* `pages_sync_error` - Pages out of sync with scans\n* `pdf_generation_failed` - PDF generation failed\n* `report_pdf_not_found` - Report PDF not found\n* `email_send_failed` - Email send failed\n* `s3_key_access_denied` - S3 key access denied\n* `rh_page_not_found` - RH page not found\n* `presign_not_found` - Presign row not found for upload ack\n* `combine_pages_failed` - combine_pages_failed\n* `analysis_already_run` - analysis_already_run",
         "enum": [
           "otp_expired",
           "otp_invalid",
@@ -64,8 +71,6 @@
           "unauthorized_client",
           "nycdb_not_configured",
           "nycdb_query_failed",
-          "combine_pages_failed",
-          "analysis_already_run",
           "finding_not_found",
           "findings_not_initialized",
           "storage_not_configured",
@@ -76,7 +81,10 @@
           "report_pdf_not_found",
           "email_send_failed",
           "s3_key_access_denied",
-          "rh_page_not_found"
+          "rh_page_not_found",
+          "presign_not_found",
+          "combine_pages_failed",
+          "analysis_already_run"
         ],
         "type": "string"
       },
@@ -92,14 +100,16 @@
         "type": "string"
       },
       "LastStepReachedEnum": {
-        "description": "* `ADDRESS_CONFIRMATION` - Address Confirmation\n* `APARTMENT_INFO` - Apartment Info\n* `DOCUMENT_SCAN` - Document Scan\n* `SCAN_REVIEW` - Scan Review\n* `FINDINGS_OVERVIEW` - Findings Overview\n* `FINDINGS_REVIEW` - Findings Review\n* `REPORT_GENERATION` - Report Generation",
+        "description": "* `ADDRESS_CONFIRMATION` - Address Confirmation\n* `APARTMENT_INFO` - Apartment Info\n* `DOCUMENT_SCAN` - Document Scan\n* `COMPILING` - Compiling\n* `SCAN_REVIEW` - Scan Review\n* `FINDINGS_OVERVIEW` - Findings Overview\n* `FINDINGS_REVIEW` - Findings Review\n* `REPORT` - Report\n* `REPORT_GENERATION` - REPORT_GENERATION",
         "enum": [
           "ADDRESS_CONFIRMATION",
           "APARTMENT_INFO",
           "DOCUMENT_SCAN",
+          "COMPILING",
           "SCAN_REVIEW",
           "FINDINGS_OVERVIEW",
           "FINDINGS_REVIEW",
+          "REPORT",
           "REPORT_GENERATION"
         ],
         "type": "string"
@@ -184,7 +194,7 @@
         "type": "object"
       },
       "PatchedRhPageUpdateRequestRequest": {
-        "description": "PATCH /rh/history/page \u2014 lookup by s3_key; all other fields optional.",
+        "description": "PATCH /rh/history/page — lookup by s3_key; all other fields optional.",
         "properties": {
           "address": {
             "maxLength": 255,
@@ -241,6 +251,10 @@
             "nullable": true,
             "type": "string"
           },
+          "page_number": {
+            "nullable": true,
+            "type": "integer"
+          },
           "profile_id": {
             "type": "integer"
           },
@@ -260,15 +274,6 @@
           }
         },
         "type": "object"
-      },
-      "PillsEnum": {
-        "description": "* `destabilized` - destabilized\n* `missing_registration` - missing_registration\n* `violation` - violation",
-        "enum": [
-          "destabilized",
-          "missing_registration",
-          "violation"
-        ],
-        "type": "string"
       },
       "ReportEmailStepStatusEnum": {
         "description": "* `succeeded` - Succeeded\n* `failed` - Failed\n* `not_attempted` - Not attempted",
@@ -301,8 +306,9 @@
         "properties": {
           "end_year": {
             "description": "The last registration year of the rent history covered by this page.",
-            "maximum": 2147483647,
-            "minimum": -2147483648,
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
             "nullable": true,
             "type": "integer"
           },
@@ -313,8 +319,9 @@
           },
           "start_year": {
             "description": "The first registration year of the rent history covered by this page.",
-            "maximum": 2147483647,
-            "minimum": -2147483648,
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
             "nullable": true,
             "type": "integer"
           }
@@ -354,6 +361,64 @@
         "required": [
           "error",
           "error_code"
+        ],
+        "type": "object"
+      },
+      "RhConfirmLastRegYearRequestRequest": {
+        "description": "POST /rh/history/confirm-last-reg-year body.",
+        "properties": {
+          "history_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "last_reg_year": {
+            "maximum": 2200,
+            "minimum": 1800,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "history_id",
+          "last_reg_year"
+        ],
+        "type": "object"
+      },
+      "RhConfirmLastRegYearResponse": {
+        "description": "OpenAPI union for POST /rh/history/confirm-last-reg-year success payloads.",
+        "properties": {
+          "declared_last_reg_year": {
+            "type": "integer"
+          },
+          "matched": {
+            "type": "boolean"
+          },
+          "rescan_callout_labels": {
+            "description": "Merged display labels for page errors, missing page slots, and trailing reg-year ranges when declared last reg year exceeds scanned max.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "scan_pipeline_status": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScanPipelineStatusEnum"
+              },
+              {
+                "$ref": "#/components/schemas/NullEnum"
+              }
+            ]
+          },
+          "scanned_max_reg_year": {
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "declared_last_reg_year",
+          "matched",
+          "scanned_max_reg_year"
         ],
         "type": "object"
       },
@@ -413,6 +478,125 @@
         ],
         "type": "object"
       },
+      "RhEarlyValidation": {
+        "properties": {
+          "missing_page_numbers": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "pages_needing_rescan": {
+            "items": {
+              "$ref": "#/components/schemas/RhPageRescanInfo"
+            },
+            "type": "array"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "scanned_max_reg_year": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "warnings": {
+            "items": {
+              "$ref": "#/components/schemas/RhEarlyValidationWarning"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "missing_page_numbers",
+          "pages_needing_rescan",
+          "passed",
+          "scanned_max_reg_year",
+          "warnings"
+        ],
+        "type": "object"
+      },
+      "RhEarlyValidationWarning": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/CodeEnum"
+          },
+          "latest_reg_year": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code",
+          "latest_reg_year"
+        ],
+        "type": "object"
+      },
+      "RhFinalizeScanRequestRequest": {
+        "properties": {
+          "history_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "locale": {
+            "default": "en",
+            "maxLength": 16,
+            "type": "string"
+          },
+          "origin": {
+            "maxLength": 253,
+            "type": "string"
+          }
+        },
+        "required": [
+          "history_id"
+        ],
+        "type": "object"
+      },
+      "RhFinalizeScanResponse": {
+        "properties": {
+          "expected_page_count": {
+            "type": "integer"
+          },
+          "pages_landed_count": {
+            "type": "integer"
+          },
+          "pages_terminal_count": {
+            "type": "integer"
+          },
+          "scan_pipeline_status": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScanPipelineStatusEnum"
+              },
+              {
+                "$ref": "#/components/schemas/NullEnum"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/RhFinalizeScanResponseStatusEnum"
+          },
+          "uploads_observed_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "expected_page_count",
+          "pages_landed_count",
+          "pages_terminal_count",
+          "scan_pipeline_status",
+          "status",
+          "uploads_observed_count"
+        ],
+        "type": "object"
+      },
+      "RhFinalizeScanResponseStatusEnum": {
+        "description": "* `ok` - ok",
+        "enum": [
+          "ok"
+        ],
+        "type": "string"
+      },
       "RhFinding": {
         "description": "MVP finding wire object (7 core keys + optional ``result``).\n\nNever exposes ``form``. Unknown top-level keys are rejected.",
         "properties": {
@@ -462,19 +646,11 @@
         "type": "object"
       },
       "RhFindingAnswerRowRequest": {
-        "description": "One element of validate-finding ``answers.rows`` (shape A).\n\nPresent-only semantics: only keys included in each row are validated here.\nOmitted keys are not checked or coerced; full enforcement remains in\n``apply_finding_patch``. Patchable keys only \u2014 no ``tenants``.",
+        "description": "One element of validate-finding ``answers.rows`` (shape A).\n\nPresent-only semantics: only keys included in each row are validated here.\nOmitted keys are not checked or coerced; full enforcement remains in\n``apply_finding_patch``. Patchable keys only — no ``tenants``.",
         "properties": {
           "apt_stat": {
             "nullable": true,
             "type": "string"
-          },
-          "curr_tenant_has_succession": {
-            "nullable": true,
-            "type": "boolean"
-          },
-          "curr_tenant_is_last_tenant": {
-            "nullable": true,
-            "type": "boolean"
           },
           "gets_vacancy_increase": {
             "nullable": true,
@@ -516,6 +692,14 @@
           "tenancy_start": {
             "nullable": true,
             "type": "integer"
+          },
+          "curr_tenant_has_succession": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "curr_tenant_is_last_tenant": {
+            "nullable": true,
+            "type": "boolean"
           }
         },
         "required": [
@@ -565,14 +749,6 @@
             "nullable": true,
             "type": "string"
           },
-          "curr_tenant_has_succession": {
-            "nullable": true,
-            "type": "boolean"
-          },
-          "curr_tenant_is_last_tenant": {
-            "nullable": true,
-            "type": "boolean"
-          },
           "gets_vacancy_increase": {
             "nullable": true,
             "type": "boolean"
@@ -620,6 +796,14 @@
             },
             "nullable": true,
             "type": "array"
+          },
+          "curr_tenant_has_succession": {
+            "nullable": true,
+            "type": "boolean"
+          },
+          "curr_tenant_is_last_tenant": {
+            "nullable": true,
+            "type": "boolean"
           }
         },
         "required": [
@@ -652,17 +836,6 @@
         "required": [
           "findings_current",
           "review_queue"
-        ],
-        "type": "object"
-      },
-      "RhHistoryCombinePagesOkResponse": {
-        "properties": {
-          "status": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "status"
         ],
         "type": "object"
       },
@@ -783,6 +956,13 @@
             "readOnly": true,
             "type": "string"
           },
+          "current_rent": {
+            "description": "User response for the total current monthly rent for the apartment.",
+            "format": "double",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
           "id": {
             "description": "ID for a rent history record.",
             "format": "uuid",
@@ -790,7 +970,7 @@
             "type": "string"
           },
           "last_step_reached": {
-            "description": "The last step reached by the user in the rent history analysis process, where they will return to when resuming in-progress analysis.\n\n* `ADDRESS_CONFIRMATION` - Address Confirmation\n* `APARTMENT_INFO` - Apartment Info\n* `DOCUMENT_SCAN` - Document Scan\n* `SCAN_REVIEW` - Scan Review\n* `FINDINGS_OVERVIEW` - Findings Overview\n* `FINDINGS_REVIEW` - Findings Review\n* `REPORT_GENERATION` - Report Generation",
+            "description": "The last step reached by the user in the rent history analysis process, where they will return to when resuming in-progress analysis.\n\n* `ADDRESS_CONFIRMATION` - Address Confirmation\n* `APARTMENT_INFO` - Apartment Info\n* `DOCUMENT_SCAN` - Document Scan\n* `COMPILING` - Compiling\n* `SCAN_REVIEW` - Scan Review\n* `FINDINGS_OVERVIEW` - Findings Overview\n* `FINDINGS_REVIEW` - Findings Review\n* `REPORT` - Report",
             "nullable": true,
             "oneOf": [
               {
@@ -802,6 +982,12 @@
             ],
             "readOnly": true
           },
+          "lives_in_apt": {
+            "description": "Whether the user currently lives in the apartment on this rent history.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
           "updated_at": {
             "format": "date-time",
             "readOnly": true,
@@ -812,8 +998,10 @@
           "address",
           "apartment",
           "created_at",
+          "current_rent",
           "id",
           "last_step_reached",
+          "lives_in_apt",
           "updated_at"
         ],
         "type": "object"
@@ -1189,8 +1377,9 @@
           },
           "end_year": {
             "description": "The last registration year of the rent history covered by this page.",
-            "maximum": 2147483647,
-            "minimum": -2147483648,
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
             "nullable": true,
             "type": "integer"
           },
@@ -1232,7 +1421,7 @@
             "type": "boolean"
           },
           "keep": {
-            "description": "True when this page is used in analysis; False when excluded as a duplicate for the same year range; null until combine-pages runs.",
+            "description": "True when this page is used in analysis; False when excluded as a duplicate for the same year range; null until scan pipeline milestone 2.",
             "nullable": true,
             "readOnly": true,
             "type": "boolean"
@@ -1260,8 +1449,9 @@
           },
           "start_year": {
             "description": "The first registration year of the rent history covered by this page.",
-            "maximum": 2147483647,
-            "minimum": -2147483648,
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
             "nullable": true,
             "type": "integer"
           },
@@ -1341,6 +1531,10 @@
             "nullable": true,
             "type": "string"
           },
+          "page_number": {
+            "nullable": true,
+            "type": "integer"
+          },
           "profile_id": {
             "type": "integer"
           },
@@ -1368,66 +1562,24 @@
         ],
         "type": "object"
       },
-      "RhPageSummary": {
-        "description": "Subset of RhPage fields returned by scan-review on HTTP 200 ready.",
+      "RhPageRescanInfo": {
         "properties": {
-          "end_year": {
-            "description": "The last registration year of the rent history covered by this page.",
-            "maximum": 2147483647,
-            "minimum": -2147483648,
-            "nullable": true,
-            "type": "integer"
-          },
-          "error": {
-            "description": "Error message from the scan image extraction pipeline for this page.",
-            "nullable": true,
-            "type": "string"
-          },
-          "extraction_status": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ExtractionStatusEnum"
-              }
-            ],
-            "description": "Scan extraction lifecycle: processing (early stub, still extracting), complete (finished with table data), no_table (finished without a registration table), needs_retake (finished but should be re-scanned), or error (pipeline failed; see error field).\n\n* `processing` - Processing\n* `complete` - Complete\n* `no_table` - No table\n* `needs_retake` - Needs retake\n* `error` - Error"
-          },
           "id": {
-            "readOnly": true,
+            "nullable": true,
             "type": "integer"
           },
-          "is_coverpage": {
-            "description": "Whether the page is the cover page of RH without table data",
-            "nullable": true,
-            "type": "boolean"
-          },
-          "needs_retake": {
-            "readOnly": true,
-            "type": "boolean"
-          },
-          "quality_issue_reason": {
-            "description": "The reason for the quality issue if the page needs to be retaken.Determined by Gemini during extraction call.",
-            "maxLength": 255,
+          "label": {
             "nullable": true,
             "type": "string"
           },
-          "s3_key": {
-            "description": "S3 object key: profile_id/history_id/filename.jpg.Note that filename 'pageN' only refers to order the page was scanned and is not used for anything. Unique for lambda create/PATCH lookup by s3_key after the early create write.",
-            "maxLength": 512,
-            "type": "string"
-          },
-          "start_year": {
-            "description": "The first registration year of the rent history covered by this page.",
-            "maximum": 2147483647,
-            "minimum": -2147483648,
+          "page_number": {
             "nullable": true,
             "type": "integer"
           }
         },
         "required": [
-          "extraction_status",
           "id",
-          "needs_retake",
-          "s3_key"
+          "page_number"
         ],
         "type": "object"
       },
@@ -1482,43 +1634,6 @@
         ],
         "type": "object"
       },
-      "RhReportContentResponse": {
-        "description": "GET /rh/history/report-content success payload.",
-        "properties": {
-          "property_address": {
-            "$ref": "#/components/schemas/RhReportPropertyAddress"
-          },
-          "timeline_items": {
-            "items": {
-              "$ref": "#/components/schemas/RhTimelineItem"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "property_address",
-          "timeline_items"
-        ],
-        "type": "object"
-      },
-      "RhReportPropertyAddress": {
-        "description": "Property address lines for the report hero.",
-        "properties": {
-          "apartment": {
-            "nullable": true,
-            "type": "string"
-          },
-          "city_state_zip": {
-            "nullable": true,
-            "type": "string"
-          },
-          "street_address": {
-            "nullable": true,
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
       "RhReviewQueue": {
         "description": "Ordered finding ids for review navigation.",
         "properties": {
@@ -1534,35 +1649,86 @@
         ],
         "type": "object"
       },
-      "RhRunAnalysisRequestRequest": {
-        "description": "POST run-analysis request body.\n\nAlias of :class:`rh.serializers.RhHistoryIdRequestSerializer` (``history_id`` only).",
+      "RhScanPipelineStatusResponse": {
         "properties": {
-          "history_id": {
-            "format": "uuid",
+          "declared_last_reg_year": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "early_validation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RhEarlyValidation"
+              }
+            ],
+            "nullable": true
+          },
+          "expected_page_count": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "last_step_reached": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LastStepReachedEnum"
+              },
+              {
+                "$ref": "#/components/schemas/NullEnum"
+              }
+            ]
+          },
+          "pages_landed_count": {
+            "type": "integer"
+          },
+          "pages_terminal_count": {
+            "type": "integer"
+          },
+          "processing_complete": {
+            "type": "boolean"
+          },
+          "rescan_callout_labels": {
+            "description": "Merged display labels for reg-year mismatch callout when declared last reg year exceeds scanned max (page errors, missing slots, trailing years).",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "scan_pipeline_status": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScanPipelineStatusEnum"
+              },
+              {
+                "$ref": "#/components/schemas/NullEnum"
+              }
+            ]
+          },
+          "skip_last_reg_year_step": {
+            "description": "When true, the last-reg-year dropdown should be skipped and the callout shown immediately (declared year already exceeds scanned max).",
+            "type": "boolean"
+          },
+          "uploads_observed_count": {
+            "type": "integer"
+          },
+          "user_message_key": {
+            "nullable": true,
             "type": "string"
           }
         },
         "required": [
-          "history_id"
-        ],
-        "type": "object"
-      },
-      "RhRunAnalysisResponse": {
-        "description": "POST run-analysis response.",
-        "properties": {
-          "findings_current": {
-            "items": {
-              "$ref": "#/components/schemas/RhFinding"
-            },
-            "type": "array"
-          },
-          "review_queue": {
-            "$ref": "#/components/schemas/RhReviewQueue"
-          }
-        },
-        "required": [
-          "findings_current",
-          "review_queue"
+          "declared_last_reg_year",
+          "early_validation",
+          "expected_page_count",
+          "last_step_reached",
+          "pages_landed_count",
+          "pages_terminal_count",
+          "processing_complete",
+          "scan_pipeline_status",
+          "uploads_observed_count",
+          "user_message_key"
         ],
         "type": "object"
       },
@@ -1624,47 +1790,36 @@
         ],
         "type": "object"
       },
-      "RhScanReviewResponse": {
+      "RhScanUploadAckRequestRequest": {
+        "description": "POST /rh/history/scan-upload-ack body.",
         "properties": {
-          "db_count": {
-            "type": "integer"
+          "history_id": {
+            "format": "uuid",
+            "type": "string"
           },
-          "expected_page_count": {
-            "type": "integer"
-          },
-          "missing_year_ranges": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array"
-          },
-          "pages": {
-            "items": {
-              "$ref": "#/components/schemas/RhPageSummary"
-            },
-            "type": "array"
-          },
-          "processing_complete": {
-            "type": "boolean"
-          },
-          "status": {
-            "$ref": "#/components/schemas/RhScanReviewResponseStatusEnum"
+          "s3_key": {
+            "maxLength": 512,
+            "minLength": 1,
+            "type": "string"
           }
         },
         "required": [
-          "db_count",
-          "expected_page_count",
-          "status"
+          "history_id",
+          "s3_key"
         ],
         "type": "object"
       },
-      "RhScanReviewResponseStatusEnum": {
-        "description": "* `pending` - pending\n* `ready` - ready",
-        "enum": [
-          "pending",
-          "ready"
+      "RhScanUploadAckResponse": {
+        "description": "POST /rh/history/scan-upload-ack success payload.",
+        "properties": {
+          "uploads_observed_count": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "uploads_observed_count"
         ],
-        "type": "string"
+        "type": "object"
       },
       "RhSendMagicLinkSmsRequestRequest": {
         "properties": {
@@ -1854,38 +2009,6 @@
         },
         "type": "object"
       },
-      "RhTimelineItem": {
-        "description": "One report timeline element (subset of catalog timeline-item.schema.json).",
-        "properties": {
-          "data": {
-            "additionalProperties": {},
-            "type": "object"
-          },
-          "end_year": {
-            "nullable": true,
-            "type": "integer"
-          },
-          "pills": {
-            "items": {
-              "$ref": "#/components/schemas/PillsEnum"
-            },
-            "type": "array"
-          },
-          "type": {
-            "$ref": "#/components/schemas/TypeEnum"
-          },
-          "year": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "data",
-          "pills",
-          "type",
-          "year"
-        ],
-        "type": "object"
-      },
       "RhValidateFindingAnswersRequest": {
         "description": "Validate-finding answers payload (shape A).",
         "properties": {
@@ -1947,6 +2070,19 @@
         ],
         "type": "string"
       },
+      "ScanPipelineStatusEnum": {
+        "description": "* `awaiting_uploads` - Awaiting uploads\n* `stubs_ready` - Stubs ready\n* `needs_rescan` - Needs rescan\n* `processing_terminal` - Processing terminal\n* `running_analysis` - Running analysis\n* `complete` - Complete\n* `failed` - Failed",
+        "enum": [
+          "awaiting_uploads",
+          "stubs_ready",
+          "needs_rescan",
+          "processing_terminal",
+          "running_analysis",
+          "complete",
+          "failed"
+        ],
+        "type": "string"
+      },
       "SourceEnum": {
         "description": "* `desktop` - desktop\n* `mobile` - mobile",
         "enum": [
@@ -1954,6 +2090,232 @@
           "mobile"
         ],
         "type": "string"
+      },
+      "PillsEnum": {
+        "description": "* `destabilized` - destabilized\n* `missing_registration` - missing_registration\n* `violation` - violation",
+        "enum": [
+          "destabilized",
+          "missing_registration",
+          "violation"
+        ],
+        "type": "string"
+      },
+      "RhHistoryCombinePagesOkResponse": {
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "RhPageSummary": {
+        "description": "Subset of RhPage fields returned by scan-review on HTTP 200 ready.",
+        "properties": {
+          "end_year": {
+            "description": "The last registration year of the rent history covered by this page.",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "nullable": true,
+            "type": "integer"
+          },
+          "error": {
+            "description": "Error message from the scan image extraction pipeline for this page.",
+            "nullable": true,
+            "type": "string"
+          },
+          "extraction_status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExtractionStatusEnum"
+              }
+            ],
+            "description": "Scan extraction lifecycle: processing (early stub, still extracting), complete (finished with table data), no_table (finished without a registration table), needs_retake (finished but should be re-scanned), or error (pipeline failed; see error field).\n\n* `processing` - Processing\n* `complete` - Complete\n* `no_table` - No table\n* `needs_retake` - Needs retake\n* `error` - Error"
+          },
+          "id": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "is_coverpage": {
+            "description": "Whether the page is the cover page of RH without table data",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "needs_retake": {
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "quality_issue_reason": {
+            "description": "The reason for the quality issue if the page needs to be retaken.Determined by Gemini during extraction call.",
+            "maxLength": 255,
+            "nullable": true,
+            "type": "string"
+          },
+          "s3_key": {
+            "description": "S3 object key: profile_id/history_id/filename.jpg.Note that filename 'pageN' only refers to order the page was scanned and is not used for anything. Unique for lambda create/PATCH lookup by s3_key after the early create write.",
+            "maxLength": 512,
+            "type": "string"
+          },
+          "start_year": {
+            "description": "The first registration year of the rent history covered by this page.",
+            "maximum": 2147483647,
+            "minimum": -2147483648,
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "extraction_status",
+          "id",
+          "needs_retake",
+          "s3_key"
+        ],
+        "type": "object"
+      },
+      "RhReportContentResponse": {
+        "description": "GET /rh/history/report-content success payload.",
+        "properties": {
+          "property_address": {
+            "$ref": "#/components/schemas/RhReportPropertyAddress"
+          },
+          "timeline_items": {
+            "items": {
+              "$ref": "#/components/schemas/RhTimelineItem"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "property_address",
+          "timeline_items"
+        ],
+        "type": "object"
+      },
+      "RhReportPropertyAddress": {
+        "description": "Property address lines for the report hero.",
+        "properties": {
+          "apartment": {
+            "nullable": true,
+            "type": "string"
+          },
+          "city_state_zip": {
+            "nullable": true,
+            "type": "string"
+          },
+          "street_address": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "RhRunAnalysisRequestRequest": {
+        "description": "POST run-analysis request body.\n\nAlias of :class:`rh.serializers.RhHistoryIdRequestSerializer` (``history_id`` only).",
+        "properties": {
+          "history_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "history_id"
+        ],
+        "type": "object"
+      },
+      "RhRunAnalysisResponse": {
+        "description": "POST run-analysis response.",
+        "properties": {
+          "findings_current": {
+            "items": {
+              "$ref": "#/components/schemas/RhFinding"
+            },
+            "type": "array"
+          },
+          "review_queue": {
+            "$ref": "#/components/schemas/RhReviewQueue"
+          }
+        },
+        "required": [
+          "findings_current",
+          "review_queue"
+        ],
+        "type": "object"
+      },
+      "RhScanReviewResponse": {
+        "properties": {
+          "db_count": {
+            "type": "integer"
+          },
+          "expected_page_count": {
+            "type": "integer"
+          },
+          "missing_year_ranges": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/RhPageSummary"
+            },
+            "type": "array"
+          },
+          "processing_complete": {
+            "type": "boolean"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RhScanReviewResponseStatusEnum"
+          }
+        },
+        "required": [
+          "db_count",
+          "expected_page_count",
+          "status"
+        ],
+        "type": "object"
+      },
+      "RhScanReviewResponseStatusEnum": {
+        "description": "* `pending` - pending\n* `ready` - ready",
+        "enum": [
+          "pending",
+          "ready"
+        ],
+        "type": "string"
+      },
+      "RhTimelineItem": {
+        "description": "One report timeline element (subset of catalog timeline-item.schema.json).",
+        "properties": {
+          "data": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "end_year": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "pills": {
+            "items": {
+              "$ref": "#/components/schemas/PillsEnum"
+            },
+            "type": "array"
+          },
+          "type": {
+            "$ref": "#/components/schemas/TypeEnum"
+          },
+          "year": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "pills",
+          "type",
+          "year"
+        ],
+        "type": "object"
       },
       "TypeEnum": {
         "description": "* `destab__viol__prehstpa` - destab__viol__prehstpa",
@@ -2141,123 +2503,6 @@
         ]
       }
     },
-    "/rh/history/apartment-info": {
-      "post": {
-        "description": "Persists `lives_in_apt` and optionally `current_rent` on an owned RhHistory. When `lives_in_apt` is false, clears rent fields and sets `last_step_reached` to DOCUMENT_SCAN. When true with `current_rent`, sets `current_rent_date` and advances to DOCUMENT_SCAN. When true without `current_rent`, advances to APARTMENT_INFO.",
-        "operationId": "history_apartment_info_create",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RhHistorySetApartmentInfoRequestRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RhHistorySetApartmentInfoResponse"
-                }
-              }
-            },
-            "description": ""
-          },
-          "400": {
-            "description": "Validation error."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RhApiErrorResponse"
-                }
-              }
-            },
-            "description": "No RhProfile or matching RhHistory."
-          }
-        },
-        "security": [
-          {
-            "oauth2": [
-              "all"
-            ]
-          }
-        ],
-        "summary": "Set apartment info on a RhHistory",
-        "tags": [
-          "Rent History"
-        ]
-      }
-    },
-    "/rh/history/combine-pages": {
-      "post": {
-        "description": "Merges all pages for the given history (deduplicated by start_year/end_year, document-ordered), validates a contiguous reg_year sequence, applies pipeline transforms, sets is_421a_rh / is_j51_rh, and stores the result on data_initial and data_current (deep copy; same row shape). Does not return the merged table.",
-        "operationId": "history_combine_pages_create",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RhHistoryIdRequestRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RhHistoryCombinePagesOkResponse"
-                }
-              }
-            },
-            "description": "Combine completed and history updated."
-          },
-          "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RhApiErrorResponse"
-                }
-              }
-            },
-            "description": "Validation failed (e.g. non-contiguous reg_year)."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RhApiErrorResponse"
-                }
-              }
-            },
-            "description": "RhProfile or RhHistory not found."
-          }
-        },
-        "security": [
-          {
-            "oauth2": [
-              "all"
-            ]
-          }
-        ],
-        "summary": "Combine RhPages into RhHistory.data_initial",
-        "tags": [
-          "Rent History"
-        ]
-      }
-    },
     "/rh/history/confirm-address": {
       "post": {
         "description": "Updates address, apartment, bbl, and bin on an existing RhHistory, queries NYCDB for building unit counts and active program flags, sets last_step_reached to ADDRESS_CONFIRMATION, and returns the resolved values.",
@@ -2318,6 +2563,123 @@
           }
         ],
         "summary": "Confirm address and look up NYCDB building info",
+        "tags": [
+          "Rent History"
+        ]
+      }
+    },
+    "/rh/history/confirm-last-reg-year": {
+      "post": {
+        "description": "Persists the user-declared last registration year for N-only footer scans. When the declared year matches the scanned maximum and coverage passes, re-advances the scan pipeline. Otherwise returns reg_year ranges for scan-review mismatch callouts without advancing the pipeline.",
+        "operationId": "history_confirm_last_reg_year_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RhConfirmLastRegYearRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhConfirmLastRegYearResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "Validation error, including last_reg_year below scanned_max_reg_year."
+          },
+          "401": {
+            "description": "Missing or invalid access token."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "RhProfile or RhHistory not found."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "all"
+            ]
+          }
+        ],
+        "summary": "Confirm declared last registration year after stale-page warning",
+        "tags": [
+          "Rent History"
+        ]
+      }
+    },
+    "/rh/history/apartment-info": {
+      "post": {
+        "description": "Persists `lives_in_apt` and optionally `current_rent` on an owned RhHistory. When `lives_in_apt` is false, clears rent fields and sets `last_step_reached` to DOCUMENT_SCAN. When true with `current_rent`, sets `current_rent_date` and advances to DOCUMENT_SCAN. When true without `current_rent`, advances to APARTMENT_INFO.",
+        "operationId": "history_apartment_info_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RhHistorySetApartmentInfoRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhHistorySetApartmentInfoResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Validation error."
+          },
+          "401": {
+            "description": "Missing or invalid access token."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "No RhProfile or matching RhHistory."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "all"
+            ]
+          }
+        ],
+        "summary": "Set apartment info on a RhHistory",
         "tags": [
           "Rent History"
         ]
@@ -2488,9 +2850,71 @@
         ]
       }
     },
+    "/rh/history/finalize-scan": {
+      "post": {
+        "description": "Derives expected_page_count from successful upload acks, sets scan_finalized_at, moves last_step_reached to COMPILING, resets prior analysis artifacts on re-finalize, and runs maybe_advance_scan_pipeline catch-up in the same request.",
+        "operationId": "history_finalize_scan_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RhFinalizeScanRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhFinalizeScanResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "Validation error or no successful uploads yet."
+          },
+          "401": {
+            "description": "Missing or invalid access token."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "RhProfile or RhHistory not found."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "all"
+            ]
+          }
+        ],
+        "summary": "Finalize a scan session",
+        "tags": [
+          "Rent History"
+        ]
+      }
+    },
     "/rh/history/findings-state": {
       "get": {
-        "description": "Returns persisted findings_current and a freshly derived review_queue for resuming findings review. Read-only \u2014 does not mutate history state.",
+        "description": "Returns persisted findings_current and a freshly derived review_queue for resuming findings review. Read-only — does not mutate history state.",
         "operationId": "history_findings_state_retrieve",
         "parameters": [
           {
@@ -2523,7 +2947,7 @@
                 }
               }
             },
-            "description": "Validation failed, combine-pages not completed, or analysis not run."
+            "description": "Validation failed, scan pipeline data not ready, or analysis not run."
           },
           "401": {
             "description": "Missing or invalid access token."
@@ -2679,70 +3103,6 @@
         ]
       }
     },
-    "/rh/history/report-content": {
-      "get": {
-        "description": "Computes timeline_items on read from data_current and history metadata. Requires combine-pages, completed findings analysis, and an empty findings review queue.",
-        "operationId": "history_report_content_retrieve",
-        "parameters": [
-          {
-            "description": "UUID of the RhHistory whose report timeline should be returned.",
-            "in": "query",
-            "name": "history_id",
-            "required": true,
-            "schema": {
-              "format": "uuid",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RhReportContentResponse"
-                }
-              }
-            },
-            "description": ""
-          },
-          "400": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RhApiErrorResponse"
-                }
-              }
-            },
-            "description": "Validation failed, combine-pages not completed, analysis not run, or findings review queue has pending items."
-          },
-          "401": {
-            "description": "Missing or invalid access token."
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RhApiErrorResponse"
-                }
-              }
-            },
-            "description": "RhProfile or RhHistory not found."
-          }
-        },
-        "security": [
-          {
-            "oauth2": [
-              "all"
-            ]
-          }
-        ],
-        "summary": "Get report timeline items for a history",
-        "tags": [
-          "Rent History"
-        ]
-      }
-    },
     "/rh/history/report-email": {
       "post": {
         "description": "Renders HTML to PDF, stores it in S3 (same as POST /rh/history/report-pdf), persists recipient emails on RhHistory, and sends the PDF via email.",
@@ -2886,7 +3246,7 @@
         ]
       },
       "post": {
-        "description": "Renders HTML (and optional CSS) to PDF, uploads to S3 under `{profile_pk}/reports/{history_id}.pdf`, and updates RhHistory report metadata and `last_step_reached` to REPORT_GENERATION.",
+        "description": "Renders HTML (and optional CSS) to PDF, uploads to S3 under `{profile_pk}/reports/{history_id}.pdf`, and updates RhHistory report metadata (does not change `last_step_reached`).",
         "operationId": "history_report_pdf_create",
         "requestBody": {
           "content": {
@@ -2959,26 +3319,28 @@
         ]
       }
     },
-    "/rh/history/run-analysis": {
-      "post": {
-        "description": "Runs analysis on existing data_current (from combine-pages), populates findings_initial and findings_current, and returns the review queue.",
-        "operationId": "history_run_analysis_create",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RhRunAnalysisRequestRequest"
-              }
+    "/rh/history/scan-pipeline-status": {
+      "get": {
+        "description": "Returns pipeline phase, page counts, early validation snapshot, and last_step_reached for the compiling waiting screen.",
+        "operationId": "history_scan_pipeline_status_retrieve",
+        "parameters": [
+          {
+            "description": "UUID of the RhHistory to poll.",
+            "in": "query",
+            "name": "history_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
             }
-          },
-          "required": true
-        },
+          }
+        ],
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RhRunAnalysisResponse"
+                  "$ref": "#/components/schemas/RhScanPipelineStatusResponse"
                 }
               }
             },
@@ -2992,7 +3354,7 @@
                 }
               }
             },
-            "description": "Validation failed or combine-pages not completed."
+            "description": "Missing or invalid history_id."
           },
           "401": {
             "description": "Missing or invalid access token."
@@ -3006,16 +3368,6 @@
               }
             },
             "description": "RhProfile or RhHistory not found."
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RhApiErrorResponse"
-                }
-              }
-            },
-            "description": "Analysis has already been run for this history."
           }
         },
         "security": [
@@ -3025,7 +3377,7 @@
             ]
           }
         ],
-        "summary": "Run findings analysis on combined history data",
+        "summary": "Poll scan pipeline status for a RhHistory",
         "tags": [
           "Rent History"
         ]
@@ -3113,49 +3465,30 @@
         ]
       }
     },
-    "/rh/history/scan-review": {
-      "get": {
-        "description": "DB-only poll comparing RhPage row count to client `expected_page_count`. HTTP 200 `status`: `pending` while fewer pages exist than expected (unless `accept_partial=true`), or `ready` after dedupe and gap detection. HTTP 400 when `accept_partial=true` and no pages exist yet.",
-        "operationId": "history_scan_review_retrieve",
-        "parameters": [
-          {
-            "description": "When true, skip the pending gate and return ready with partial data.",
-            "in": "query",
-            "name": "accept_partial",
-            "schema": {
-              "type": "boolean"
+    "/rh/history/scan-upload-ack": {
+      "post": {
+        "description": "Records a successful S3 upload for a presigned scan key and returns the updated uploads_observed_count. Idempotent: duplicate acks for the same key return the current count unchanged.",
+        "operationId": "history_scan_upload_ack_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RhScanUploadAckRequestRequest"
+              }
             }
           },
-          {
-            "description": "Number of pages the client uploaded (minimum 1); may exceed post-dedup survivor count.",
-            "in": "query",
-            "name": "expected_page_count",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "description": "UUID of the RhHistory to check.",
-            "in": "query",
-            "name": "history_id",
-            "required": true,
-            "schema": {
-              "format": "uuid",
-              "type": "string"
-            }
-          }
-        ],
+          "required": true
+        },
         "responses": {
           "200": {
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RhScanReviewResponse"
+                  "$ref": "#/components/schemas/RhScanUploadAckResponse"
                 }
               }
             },
-            "description": "Scan review poll succeeded (pending or ready)."
+            "description": ""
           },
           "400": {
             "content": {
@@ -3165,7 +3498,7 @@
                 }
               }
             },
-            "description": "Invalid query params or accept_partial with no processed pages."
+            "description": "Validation error or presign_not_found when no presign row exists."
           },
           "401": {
             "description": "Missing or invalid access token."
@@ -3188,7 +3521,7 @@
             ]
           }
         ],
-        "summary": "Scan review poll for a RhHistory",
+        "summary": "Acknowledge a successful scan upload",
         "tags": [
           "Rent History"
         ]
@@ -3196,7 +3529,7 @@
     },
     "/rh/history/validate-finding": {
       "post": {
-        "description": "Patches data_current from shape-A answers, re-runs analysis with result attachment, reconciles findings_current, and marks the finding validated.",
+        "description": "Patches data_current from shape-A answers, re-runs mock analysis with result attachment, reconciles findings_current, and marks the finding validated.",
         "operationId": "history_validate_finding_create",
         "requestBody": {
           "content": {
@@ -3227,7 +3560,7 @@
                 }
               }
             },
-            "description": "Validation failed, combine-pages not completed, or analysis not run."
+            "description": "Validation failed, scan pipeline data not ready, or analysis not run."
           },
           "401": {
             "description": "Missing or invalid access token."
@@ -3258,7 +3591,7 @@
     },
     "/rh/login/send-magic-link-sms": {
       "post": {
-        "description": "Internal issuer for history-scoped resume links: creates a single-use magic link for the given RhHistory and sends it to the profile phone number. Authenticate with OAuth bearer (resource owner) or the static `RH_API_TOKEN` bearer for server-side triggers. No step gate \u2014 any owned history qualifies.",
+        "description": "Internal issuer for history-scoped resume links: creates a single-use magic link for the given RhHistory and sends it to the profile phone number. Authenticate with OAuth bearer (resource owner) or the static `RH_API_TOKEN` bearer for server-side triggers. No step gate — any owned history qualifies.",
         "operationId": "login_send_magic_link_sms_create",
         "requestBody": {
           "content": {
@@ -3323,7 +3656,7 @@
     },
     "/rh/login/start": {
       "post": {
-        "description": "Composite login step: upserts the RhProfile for the phone number and issues/sends an OTP via SMS. Returns `profile`, `created`, `otp` delivery status, and `has_viewable_report`. The `source` param (`desktop` or `mobile`, default `mobile`) controls OTP delivery: on `desktop` OTP delivery is skipped (`otp.status` is `skipped`) **only when `has_viewable_report` is false**; when `has_viewable_report` is true (and always on `mobile`) an OTP is issued/sent (`sent` or `pending` with optional `message`). `has_viewable_report` is true when the profile has any RhHistory at or beyond `REPORT_GENERATION`. Phone numbers are normalized to E.164 (US). Optional `otp_domain` (SPA hostname) and the `Origin` header are used to embed a domain-bound OTP in SMS for autofill; both are validated against the CORS allowlist, with `RH_OTP_SMS_DOMAIN` as fallback.",
+        "description": "Composite login step: upserts the RhProfile for the phone number and issues/sends an OTP via SMS. Returns `profile`, `created`, `otp` delivery status, and `has_viewable_report`. The `source` param (`desktop` or `mobile`, default `mobile`) controls OTP delivery: on `desktop` OTP delivery is skipped (`otp.status` is `skipped`) **only when `has_viewable_report` is false**; when `has_viewable_report` is true (and always on `mobile`) an OTP is issued/sent (`sent` or `pending` with optional `message`). `has_viewable_report` is true when the profile has any RhHistory at or beyond `REPORT`. Phone numbers are normalized to E.164 (US). Optional `otp_domain` (SPA hostname) and the `Origin` header are used to embed a domain-bound OTP in SMS for autofill; both are validated against the CORS allowlist, with `RH_OTP_SMS_DOMAIN` as fallback.",
         "operationId": "login_start_create",
         "requestBody": {
           "content": {
@@ -3526,6 +3859,285 @@
         "summary": "Exchange an OTP for OAuth tokens",
         "tags": [
           "OTP"
+        ]
+      }
+    },
+    "/rh/history/combine-pages": {
+      "post": {
+        "description": "Merges all pages for the given history (deduplicated by start_year/end_year, document-ordered), validates a contiguous reg_year sequence, applies pipeline transforms, sets is_421a_rh / is_j51_rh, and stores the result on data_initial and data_current (deep copy; same row shape). Does not return the merged table.",
+        "operationId": "history_combine_pages_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RhHistoryIdRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhHistoryCombinePagesOkResponse"
+                }
+              }
+            },
+            "description": "Combine completed and history updated."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "Validation failed (e.g. non-contiguous reg_year)."
+          },
+          "401": {
+            "description": "Missing or invalid access token."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "RhProfile or RhHistory not found."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "all"
+            ]
+          }
+        ],
+        "summary": "Combine RhPages into RhHistory.data_initial",
+        "tags": [
+          "Rent History"
+        ]
+      }
+    },
+    "/rh/history/report-content": {
+      "get": {
+        "description": "Computes timeline_items on read from data_current and history metadata. Requires combine-pages, completed findings analysis, and an empty findings review queue.",
+        "operationId": "history_report_content_retrieve",
+        "parameters": [
+          {
+            "description": "UUID of the RhHistory whose report timeline should be returned.",
+            "in": "query",
+            "name": "history_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhReportContentResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "Validation failed, combine-pages not completed, analysis not run, or findings review queue has pending items."
+          },
+          "401": {
+            "description": "Missing or invalid access token."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "RhProfile or RhHistory not found."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "all"
+            ]
+          }
+        ],
+        "summary": "Get report timeline items for a history",
+        "tags": [
+          "Rent History"
+        ]
+      }
+    },
+    "/rh/history/run-analysis": {
+      "post": {
+        "description": "Runs analysis on existing data_current (from combine-pages), populates findings_initial and findings_current, and returns the review queue.",
+        "operationId": "history_run_analysis_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RhRunAnalysisRequestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhRunAnalysisResponse"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "Validation failed or combine-pages not completed."
+          },
+          "401": {
+            "description": "Missing or invalid access token."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "RhProfile or RhHistory not found."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "Analysis has already been run for this history."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "all"
+            ]
+          }
+        ],
+        "summary": "Run findings analysis on combined history data",
+        "tags": [
+          "Rent History"
+        ]
+      }
+    },
+    "/rh/history/scan-review": {
+      "get": {
+        "description": "DB-only poll comparing RhPage row count to client `expected_page_count`. HTTP 200 `status`: `pending` while fewer pages exist than expected (unless `accept_partial=true`), or `ready` after dedupe and gap detection. HTTP 400 when `accept_partial=true` and no pages exist yet.",
+        "operationId": "history_scan_review_retrieve",
+        "parameters": [
+          {
+            "description": "When true, skip the pending gate and return ready with partial data.",
+            "in": "query",
+            "name": "accept_partial",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Number of pages the client uploaded (minimum 1); may exceed post-dedup survivor count.",
+            "in": "query",
+            "name": "expected_page_count",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "UUID of the RhHistory to check.",
+            "in": "query",
+            "name": "history_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhScanReviewResponse"
+                }
+              }
+            },
+            "description": "Scan review poll succeeded (pending or ready)."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "Invalid query params or accept_partial with no processed pages."
+          },
+          "401": {
+            "description": "Missing or invalid access token."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RhApiErrorResponse"
+                }
+              }
+            },
+            "description": "RhProfile or RhHistory not found."
+          }
+        },
+        "security": [
+          {
+            "oauth2": [
+              "all"
+            ]
+          }
+        ],
+        "summary": "Scan review poll for a RhHistory",
+        "tags": [
+          "Rent History"
         ]
       }
     }

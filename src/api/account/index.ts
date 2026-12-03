@@ -29,9 +29,13 @@ export type {
   RhFindingRow,
   RhFindingStatusEnum,
   RhFindingsStateResponse,
-  RhHistoryCombinePagesResponse,
+  RhFinalizeScanRequest,
+  RhFinalizeScanResponse,
+  RhScanPipelineStatusResponse,
   RhHistoryConfirmAddressRequest,
   RhHistoryConfirmAddressResponse,
+  RhConfirmLastRegYearRequest,
+  RhConfirmLastRegYearResponse,
   RhHistorySetApartmentInfoRequest,
   RhHistorySetApartmentInfoResponse,
   RhHistoryDeleteResponse,
@@ -52,6 +56,8 @@ export type {
   RhOtpTokenResponse,
   RhSendMagicLinkSmsResponse,
   RhPageSummary,
+  RhPageRescanInfo,
+  RhEarlyValidation,
   RhScanReviewResponse,
   RhQueueDelta,
   RhReviewQueue,
@@ -65,6 +71,8 @@ export type {
   RhScanPresignRequest,
   RhScanPresignResponse,
   RhScanPresignUrlEntry,
+  RhScanUploadAckRequest,
+  RhScanUploadAckResponse,
   RhValidateFindingAnswersRequest,
   RhValidateFindingRequestRequest,
   RhValidateFindingResponse,
@@ -87,29 +95,42 @@ export { useCreateRhHistory } from "./hooks/history";
 export { useHistoryAnalysisPages } from "./hooks/analysisPages";
 export { useDeleteRhHistory, useRhHistories } from "./hooks/histories";
 export { useConfirmRhHistoryAddress } from "./hooks/confirmAddress";
+export { useConfirmRhHistoryLastRegYear } from "./hooks/confirmLastRegYear";
 export {
   useRhFindingsState,
-  useRunRhAnalysis,
   useValidateRhFinding,
 } from "./hooks/findingsReview";
 export { useRhReportContent } from "./hooks/reportContent";
 export {
-  combineRhHistoryPages,
+  useScanPipelineBootstrap,
+  useScanPipelineStatus,
+} from "./hooks/scanPipelineStatus";
+export {
+  useScannerBootstrapRestore,
+  useScanReviewBootstrapRestore,
+} from "./hooks/scanPipelineBootstrapRestore";
+export {
+  shouldBootstrapCompiling,
+  type ScanPipelineStatus,
+} from "./hooks/scanPipelineUtils";
+export {
   confirmRhHistoryAddress,
+  confirmRhHistoryLastRegYear,
   setRhHistoryApartmentInfo,
+  ackRhHistoryScanUpload,
   createRhHistory,
   createRhHistoryReportPdf,
   deleteRhHistory,
   deleteAllRhScannedPages,
   deleteRhScannedPages,
+  finalizeRhHistoryScan,
   listRhHistories,
   downloadRhHistoryReportPdf,
   emailRhHistoryReportPdf,
   getRhFindingsState,
   getRhHistoryReportContent,
   getRhHistoryAnalysisPages,
-  getRhHistoryScanReview,
-  postRhHistoryRunAnalysis,
+  getRhHistoryScanPipelineStatus,
   postRhHistoryScanPresign,
   sendRhMagicLinkSms,
   startRhLogin,
