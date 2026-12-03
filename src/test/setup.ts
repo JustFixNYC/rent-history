@@ -1,5 +1,6 @@
 import "@testing-library/jest-dom/vitest";
-import { beforeEach } from "vitest";
+import { afterEach, beforeEach } from "vitest";
+import { clearRhSessionDocument } from "../session/rhSessionStorage";
 
 // Capture jsdom constructors once; reread window.Event after corruption fails.
 const domEvent = window.Event;
@@ -44,6 +45,10 @@ patchDispatchEventForForeignEvents();
 
 beforeEach(() => {
   syncDomEventGlobals();
+});
+
+afterEach(() => {
+  clearRhSessionDocument();
 });
 
 Object.defineProperty(window, "scrollTo", {
