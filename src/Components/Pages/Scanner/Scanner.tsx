@@ -14,6 +14,7 @@ import { AnalysisFlowProgress } from "../../AnalysisFlowProgress/AnalysisFlowPro
 import { BootstrapPipelineErrorCallout } from "../../scanFlow/BootstrapPipelineErrorCallout";
 import { historyResumePath } from "../../../utils/historyResumePath";
 import { analyzePath } from "../../../routes/analyzeRoutes";
+import { useScrollToTopWhen } from "../../../scroll";
 import { CameraAccessScreen } from "./CameraAccessScreen";
 import { PreScanScreen } from "./PreScanScreen";
 import { ScannerInProgressScreen } from "./ScannerInProgressScreen";
@@ -80,6 +81,7 @@ const Scanner: React.FC = () => {
     enabled: postCompileReturn && Boolean(historyId),
   });
 
+  useScrollToTopWhen(phase);
   const [flowError, setFlowError] = useState<string | null>(null);
   const [isSkipOrRescanModalOpen, setIsSkipOrRescanModalOpen] = useState(false);
   const [isPostCompileRescanning, setIsPostCompileRescanning] = useState(false);
