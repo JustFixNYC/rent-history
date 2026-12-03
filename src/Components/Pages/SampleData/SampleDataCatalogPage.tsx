@@ -1,7 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { msg } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react";
-import { Trans } from "@lingui/react/macro";
 import { useNavigate, useParams } from "react-router-dom";
 import { Button, SelectButton } from "@justfixnyc/component-library";
 
@@ -35,6 +32,13 @@ import { SampleScenarioCatalogPreview } from "./SampleScenarioCatalogPreview";
 
 import "./SampleDataCatalogPage.scss";
 
+/** Dev-only catalog UI: plain English copy; do not wrap in Lingui. */
+
+const DISABLED_OPTION_LABELS = {
+  noFixture: "No sample fixture yet",
+  uiNotReady: "Report or review UI not ready",
+} as const;
+
 const disabledReasonTitle = (
   state: TypeOptionState,
   labels: {
@@ -43,16 +47,15 @@ const disabledReasonTitle = (
   }
 ): string | undefined => {
   if (state.kind === "enabled") return undefined;
-  return state.reason === "no_fixture"
-    ? labels.noFixture
-    : labels.uiNotReady;
+  return state.reason === "no_fixture" ? labels.noFixture : labels.uiNotReady;
 };
 
 const SampleDataCatalogPage = () => {
-  const { i18n, _ } = useLingui();
   const navigate = useNavigate();
-  const { scenarioId: routeScenarioId } = useParams<{ scenarioId?: string }>();
-  const locale = i18n.locale;
+  const { locale, scenarioId: routeScenarioId } = useParams<{
+    locale: string;
+    scenarioId?: string;
+  }>();
   const accessToken = getRhAuthSession()?.accessToken;
 
   const {
@@ -86,12 +89,10 @@ const SampleDataCatalogPage = () => {
   const runAnalysisError =
     runAnalysis.isError && isAccountApiError(runAnalysis.error)
       ? runAnalysis.error.errorCode === "analysis_already_run"
-        ? _(
-            msg`This history already ran analysis—start a new sample session from Account.`
-          )
+        ? "This history already ran analysis—start a new sample session from Account."
         : runAnalysis.error.message
       : runAnalysis.isError
-      ? _(msg`Unable to run analysis. Please try again.`)
+      ? "Unable to run analysis. Please try again."
       : null;
 
   useEffect(() => {
@@ -114,14 +115,6 @@ const SampleDataCatalogPage = () => {
     setVariantScenarioId(selection.variantScenarioId ?? "");
     setAppliedScenarioId(routeScenarioId);
   }, [routeScenarioId, scenarios]);
-
-  const disabledLabels = useMemo(
-    () => ({
-      noFixture: _(msg`No sample fixture yet`),
-      uiNotReady: _(msg`Report or review UI not ready`),
-    }),
-    [_]
-  );
 
   const matchingScenarios = useMemo(
     () =>
@@ -174,7 +167,7 @@ const SampleDataCatalogPage = () => {
   };
 
   const handleRunAnalysis = () => {
-    if (!accessToken || !historyId) return;
+    if (!accessToken || !historyId || !locale) return;
 
     runAnalysis.mutate(
       { accessToken, historyId },
@@ -187,6 +180,7 @@ const SampleDataCatalogPage = () => {
   };
 
   const syncAppliedScenarioUrl = (scenarioId: string) => {
+    if (!locale) return;
     const path = sampleDataPath(locale, scenarioId);
     if (window.location.pathname !== path) {
       navigate(path, { replace: true });
@@ -227,7 +221,7 @@ const SampleDataCatalogPage = () => {
           setActionError(
             isAccountApiError(retryError)
               ? retryError.message
-              : _(msg`Unable to apply this scenario. Please try again.`)
+              : "Unable to apply this scenario. Please try again."
           );
           return;
         }
@@ -236,9 +230,9 @@ const SampleDataCatalogPage = () => {
       setActionError(
         isAccountApiError(applyError)
           ? applyError.status === 404
-            ? _(msg`Sample data flow is not enabled on this server.`)
+            ? "Sample data flow is not enabled on this server."
             : applyError.message
-          : _(msg`Unable to apply this scenario. Please try again.`)
+          : "Unable to apply this scenario. Please try again."
       );
     } finally {
       setApplyingScenarioId(null);
@@ -250,44 +244,36 @@ const SampleDataCatalogPage = () => {
       <section className="postscan-body">
         <SampleDataFlowProgress stepId="sample-data-choose" />
 
-        {historyPhase === "creating" ? (
-          <p>
-            <Trans>Preparing your session…</Trans>
-          </p>
-        ) : null}
+        {historyPhase === "creating" ? <p>Preparing your session…</p> : null}
 
         {historyError ? <p role="alert">{historyError}</p> : null}
 
         {sampleDisabledOnServer ? (
-          <p role="alert">
-            <Trans>Sample data flow is not enabled on this server.</Trans>
-          </p>
+          <p role="alert">Sample data flow is not enabled on this server.</p>
         ) : null}
 
         {isLoading && historyPhase === "ready" ? (
-          <p>
-            <Trans>Loading sample scenarios…</Trans>
-          </p>
+          <p>Loading sample scenarios…</p>
         ) : null}
 
         {actionError ? <p role="alert">{actionError}</p> : null}
 
-        {scenarios.length > 0 && historyPhase === "ready" && !sampleDisabledOnServer ? (
+        {scenarios.length > 0 &&
+        historyPhase === "ready" &&
+        !sampleDisabledOnServer ? (
           <div className="sample-data-catalog-page__picker">
             <fieldset className="sample-data-catalog-page__mode">
-              <legend>
-                <Trans>Filter by</Trans>
-              </legend>
+              <legend>Filter by</legend>
               <div
                 className="sample-data-catalog-page__mode-toggle"
                 role="radiogroup"
-                aria-label={_(msg`Sample data filter category`)}
+                aria-label="Sample data filter category"
               >
                 <SelectButton
                   id="sample-data-catalog-mode-timeline"
                   name="sample-data-catalog-mode"
                   className="sample-data-catalog-page__mode-option"
-                  labelText={_(msg`Timeline element type`)}
+                  labelText="Timeline element type"
                   value="timeline"
                   checked={selectionMode === "timeline"}
                   onChange={() => handleModeChange("timeline")}
@@ -296,7 +282,7 @@ const SampleDataCatalogPage = () => {
                   id="sample-data-catalog-mode-finding"
                   name="sample-data-catalog-mode"
                   className="sample-data-catalog-page__mode-option"
-                  labelText={_(msg`Finding type`)}
+                  labelText="Finding type"
                   value="finding"
                   checked={selectionMode === "finding"}
                   onChange={() => handleModeChange("finding")}
@@ -306,11 +292,9 @@ const SampleDataCatalogPage = () => {
 
             <div className="sample-data-catalog-page__type-select">
               <label htmlFor="sample-data-catalog-type-slug">
-                {selectionMode === "timeline" ? (
-                  <Trans>Timeline element type</Trans>
-                ) : (
-                  <Trans>Finding type</Trans>
-                )}
+                {selectionMode === "timeline"
+                  ? "Timeline element type"
+                  : "Finding type"}
               </label>
               <select
                 id="sample-data-catalog-type-slug"
@@ -318,9 +302,7 @@ const SampleDataCatalogPage = () => {
                 value={selectedSlug}
                 onChange={(event) => handleSlugChange(event.target.value)}
               >
-                <option value="">
-                  {_(msg`Select a type…`)}
-                </option>
+                <option value="">Select a type…</option>
                 {slugOptions.map((slug) => {
                   const state =
                     selectionMode === "timeline"
@@ -332,7 +314,7 @@ const SampleDataCatalogPage = () => {
                       key={slug}
                       value={slug}
                       disabled={disabled}
-                      title={disabledReasonTitle(state, disabledLabels)}
+                      title={disabledReasonTitle(state, DISABLED_OPTION_LABELS)}
                     >
                       {slug}
                     </option>
@@ -340,16 +322,14 @@ const SampleDataCatalogPage = () => {
                 })}
               </select>
               <p className="sample-data-catalog-page__select-hint">
-                <Trans>
-                  Unavailable types are disabled (no fixture or UI not ready).
-                </Trans>
+                Unavailable types are disabled (no fixture or UI not ready).
               </p>
             </div>
 
             {matchingScenarios.length > 1 ? (
               <div className="sample-data-catalog-page__type-select">
                 <label htmlFor="sample-data-catalog-scenario-variant">
-                  <Trans>Scenario variant</Trans>
+                  Scenario variant
                 </label>
                 <select
                   id="sample-data-catalog-scenario-variant"
@@ -360,9 +340,7 @@ const SampleDataCatalogPage = () => {
                     setAppliedScenarioId(null);
                   }}
                 >
-                  <option value="">
-                    {_(msg`Select a scenario…`)}
-                  </option>
+                  <option value="">Select a scenario…</option>
                   {matchingScenarios.map((scenario) => (
                     <option key={scenario.id} value={scenario.id}>
                       {scenario.label}
@@ -385,9 +363,7 @@ const SampleDataCatalogPage = () => {
             ) : null}
 
             {resolvedScenarioId && previewLoading ? (
-              <p>
-                <Trans>Loading preview…</Trans>
-              </p>
+              <p>Loading preview…</p>
             ) : null}
 
             {previewDetail ? (
@@ -396,7 +372,7 @@ const SampleDataCatalogPage = () => {
 
             <div className="sample-data-catalog-page__actions">
               <Button
-                labelText={_(msg`Use this scenario`)}
+                labelText="Use this scenario"
                 onClick={() => {
                   if (resolvedScenarioId) {
                     void handleSelectScenario(resolvedScenarioId);
@@ -411,7 +387,7 @@ const SampleDataCatalogPage = () => {
                 size="small"
               />
               <Button
-                labelText={_(msg`Run analysis`)}
+                labelText="Run analysis"
                 onClick={handleRunAnalysis}
                 disabled={
                   !historyId ||
@@ -424,10 +400,7 @@ const SampleDataCatalogPage = () => {
             </div>
 
             {runAnalysisError ? (
-              <p
-                role="alert"
-                className="sample-data-catalog-page__error"
-              >
+              <p role="alert" className="sample-data-catalog-page__error">
                 {runAnalysisError}
               </p>
             ) : null}
@@ -438,9 +411,7 @@ const SampleDataCatalogPage = () => {
         !sampleDisabledOnServer &&
         !isLoading &&
         scenarios.length === 0 ? (
-          <p>
-            <Trans>No sample scenarios are available.</Trans>
-          </p>
+          <p>No sample scenarios are available.</p>
         ) : null}
       </section>
     </div>

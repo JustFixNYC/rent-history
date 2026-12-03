@@ -1,5 +1,3 @@
-import { Trans } from "@lingui/react/macro";
-
 import type { RhSampleScenarioDetail } from "../../../api/account";
 
 import { SampleRowsPreview } from "./SampleRowsPreview";
@@ -17,13 +15,16 @@ export const SampleScenarioCatalogPreview = ({
   <div className="sample-scenario-catalog-preview">
     <div className="sample-scenario-catalog-preview__meta">
       <h3 className="sample-scenario-catalog-preview__heading">
-        <Trans>Session answers and rent</Trans>
+        Session answers and rent
       </h3>
-      <SampleScenarioMetaPanel defaults={scenario.defaults} meta={scenario.meta} />
+      <SampleScenarioMetaPanel
+        defaults={scenario.defaults}
+        meta={scenario.meta}
+      />
     </div>
     <div className="sample-scenario-catalog-preview__table">
       <h3 className="sample-scenario-catalog-preview__heading">
-        <Trans>Registration years</Trans>
+        Registration years
       </h3>
       <SampleRowsPreview rows={scenario.rows} />
     </div>

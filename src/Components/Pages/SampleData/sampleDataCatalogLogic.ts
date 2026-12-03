@@ -8,11 +8,11 @@ import { timelineComposers } from "../../TimelineElement/copy/compose/registry";
 
 export type SampleCatalogSelectionMode = "timeline" | "finding";
 
-export const ALL_SAMPLE_TIMELINE_TYPE_SLUGS = Object.keys(
-  timelineComposers
-).sort();
+export const ALL_SAMPLE_TIMELINE_TYPE_SLUGS =
+  Object.keys(timelineComposers).sort();
 
-export const ALL_SAMPLE_FINDING_TYPE_SLUGS = Object.keys(FINDING_MODULES).sort();
+export const ALL_SAMPLE_FINDING_TYPE_SLUGS =
+  Object.keys(FINDING_MODULES).sort();
 
 export type TypeOptionState =
   | { kind: "enabled" }
@@ -98,8 +98,7 @@ export function resolveCatalogSelectionFromScenarioId(
   for (const slug of scenario.expected_timeline_slugs) {
     if (getTimelineTypeOptionState(scenarios, slug).kind === "enabled") {
       const matches = scenariosWithTimelineSlug(scenarios, slug);
-      const variantScenarioId =
-        matches.length > 1 ? scenarioId : undefined;
+      const variantScenarioId = matches.length > 1 ? scenarioId : undefined;
       return { mode: "timeline", selectedSlug: slug, variantScenarioId };
     }
   }
@@ -107,8 +106,7 @@ export function resolveCatalogSelectionFromScenarioId(
   for (const findingType of scenario.expected_finding_types) {
     if (getFindingTypeOptionState(scenarios, findingType).kind === "enabled") {
       const matches = scenariosWithFindingType(scenarios, findingType);
-      const variantScenarioId =
-        matches.length > 1 ? scenarioId : undefined;
+      const variantScenarioId = matches.length > 1 ? scenarioId : undefined;
       return { mode: "finding", selectedSlug: findingType, variantScenarioId };
     }
   }
@@ -125,7 +123,9 @@ export function resolveScenariosForSelection(
     return [];
   }
   if (mode === "timeline") {
-    if (getTimelineTypeOptionState(scenarios, selectedSlug).kind !== "enabled") {
+    if (
+      getTimelineTypeOptionState(scenarios, selectedSlug).kind !== "enabled"
+    ) {
       return [];
     }
     return scenariosWithTimelineSlug(scenarios, selectedSlug);

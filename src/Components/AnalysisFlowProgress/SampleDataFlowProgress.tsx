@@ -1,5 +1,3 @@
-import { useLingui } from "@lingui/react";
-import { Trans } from "@lingui/react/macro";
 import classNames from "classnames";
 import { ProgressBar } from "@justfixnyc/component-library";
 
@@ -20,7 +18,6 @@ export const SampleDataFlowProgress = ({
   stepId,
   className,
 }: SampleDataFlowProgressProps) => {
-  const { _ } = useLingui();
   const step = getSampleDataFlowStep(stepId);
   const stepIndex = SAMPLE_DATA_FLOW_STEPS.findIndex(
     (entry) => entry.stepId === stepId
@@ -28,16 +25,9 @@ export const SampleDataFlowProgress = ({
   const stepNumber = stepIndex + 1;
   const { value, max } = getSampleDataFlowProgress(stepId);
 
-  const titleText = _(step.title);
   const label = (
     <h1 className="analysis-flow-progress__title">
-      {step.showStepNumber ? (
-        <Trans>
-          Step {stepNumber}: {titleText}
-        </Trans>
-      ) : (
-        titleText
-      )}
+      {step.showStepNumber ? `Step ${stepNumber}: ${step.title}` : step.title}
     </h1>
   );
 

@@ -1,7 +1,5 @@
 import { StrictMode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { I18nProvider } from "@lingui/react";
-import { i18n } from "@lingui/core";
 import { renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -43,17 +41,13 @@ const createWrapper = () => {
   });
   return ({ children }: { children: React.ReactNode }) => (
     <StrictMode>
-      <I18nProvider i18n={i18n}>
-        <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-      </I18nProvider>
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     </StrictMode>
   );
 };
 
 describe("useEnsureHistoryId", () => {
   beforeEach(() => {
-    i18n.load("en", {});
-    i18n.activate("en");
     window.sessionStorage.clear();
     setRhAuthSession(tokenPayload);
     vi.mocked(accountApi.createRhHistory).mockResolvedValue({

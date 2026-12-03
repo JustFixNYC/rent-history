@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { useLingui } from "@lingui/react";
-import { msg } from "@lingui/core/macro";
 
 import { isAccountApiError, useCreateRhHistory } from "../../../api/account";
 import {
@@ -21,7 +19,6 @@ export type UseEnsureHistoryIdResult = {
  * Ensures a flow history id exists (same bootstrap pattern as scanner create).
  */
 export function useEnsureHistoryId(): UseEnsureHistoryIdResult {
-  const { _ } = useLingui();
   const [historyId, setHistoryIdState] = useState<string | null>(() =>
     getRhHistoryId()
   );
@@ -39,9 +36,7 @@ export function useEnsureHistoryId(): UseEnsureHistoryIdResult {
     if (!otpSession) {
       setPhase("error");
       setErrorMessage(
-        _(
-          msg`Your session is missing login data. Go back to login and try again.`
-        )
+        "Your session is missing login data. Go back to login and try again."
       );
       return;
     }
@@ -67,9 +62,7 @@ export function useEnsureHistoryId(): UseEnsureHistoryIdResult {
         setErrorMessage(
           isAccountApiError(error)
             ? error.message
-            : _(
-                msg`Unable to create your rent history record. Please try again.`
-              )
+            : "Unable to create your rent history record. Please try again."
         );
       }
     };

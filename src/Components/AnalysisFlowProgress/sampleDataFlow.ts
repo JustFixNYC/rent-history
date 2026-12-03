@@ -1,6 +1,3 @@
-import { msg } from "@lingui/core/macro";
-import type { MessageDescriptor } from "@lingui/core";
-
 import { getProgressValue, type ProgressValue } from "./analysisFlow";
 
 export const SAMPLE_DATA_FLOW_STEP_IDS = [
@@ -14,29 +11,29 @@ export type SampleDataFlowStepId = (typeof SAMPLE_DATA_FLOW_STEP_IDS)[number];
 
 export type SampleDataFlowStep = {
   stepId: SampleDataFlowStepId;
-  title: MessageDescriptor;
+  title: string;
   showStepNumber: boolean;
 };
 
 export const SAMPLE_DATA_FLOW_STEPS: readonly SampleDataFlowStep[] = [
   {
     stepId: "sample-data-choose",
-    title: msg`Choose sample scenario`,
+    title: "Choose sample scenario",
     showStepNumber: true,
   },
   {
     stepId: "findings-overview",
-    title: msg`What we found`,
+    title: "What we found",
     showStepNumber: true,
   },
   {
     stepId: "findings-review",
-    title: msg`Review`,
+    title: "Review",
     showStepNumber: true,
   },
   {
     stepId: "report",
-    title: msg`Analysis complete`,
+    title: "Analysis complete",
     showStepNumber: false,
   },
 ];

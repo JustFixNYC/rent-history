@@ -23,9 +23,9 @@ const scenarios = [DESTAB_SUMMARY];
 
 describe("sampleDataCatalogLogic", () => {
   it("enables destab timeline slug when fixture and UI exist", () => {
-    expect(getTimelineTypeOptionState(scenarios, "destab__viol__prehstpa")).toEqual(
-      { kind: "enabled" }
-    );
+    expect(
+      getTimelineTypeOptionState(scenarios, "destab__viol__prehstpa")
+    ).toEqual({ kind: "enabled" });
   });
 
   it("disables timeline slug when report UI is not ready", () => {
@@ -72,9 +72,9 @@ describe("sampleDataCatalogLogic", () => {
       scenarios,
       "OVERCHARGE_PREHSTPA"
     );
-    expect(scenariosWithTimelineSlug(scenarios, "destab__viol__prehstpa")).toHaveLength(
-      1
-    );
+    expect(
+      scenariosWithTimelineSlug(scenarios, "destab__viol__prehstpa")
+    ).toHaveLength(1);
     expect(matches[0].id).toBe("destab_viol_prehstpa");
   });
 });

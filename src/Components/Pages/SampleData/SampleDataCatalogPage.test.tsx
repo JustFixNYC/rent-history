@@ -1,5 +1,3 @@
-import { i18n } from "@lingui/core";
-import { I18nProvider } from "@lingui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   cleanup,
@@ -141,29 +139,23 @@ const sampleDetail = {
   ],
 };
 
-const renderCatalog = (initialEntry = "/en/analyze/sample-data") => {
-  i18n.load("en", {});
-  i18n.activate("en");
-
-  return render(
+const renderCatalog = (initialEntry = "/en/analyze/sample-data") =>
+  render(
     <QueryClientProvider client={queryClient}>
-      <I18nProvider i18n={i18n}>
-        <MemoryRouter initialEntries={[initialEntry]}>
-          <Routes>
-            <Route
-              path="/:locale/analyze/sample-data"
-              element={<SampleDataCatalogPage />}
-            />
-            <Route
-              path="/:locale/analyze/sample-data/:scenarioId"
-              element={<SampleDataCatalogPage />}
-            />
-          </Routes>
-        </MemoryRouter>
-      </I18nProvider>
+      <MemoryRouter initialEntries={[initialEntry]}>
+        <Routes>
+          <Route
+            path="/:locale/analyze/sample-data"
+            element={<SampleDataCatalogPage />}
+          />
+          <Route
+            path="/:locale/analyze/sample-data/:scenarioId"
+            element={<SampleDataCatalogPage />}
+          />
+        </Routes>
+      </MemoryRouter>
     </QueryClientProvider>
   );
-};
 
 describe("SampleDataCatalogPage", () => {
   beforeEach(() => {
@@ -218,7 +210,7 @@ describe("SampleDataCatalogPage", () => {
           isLoading: false,
           isError: false,
           error: null,
-        }) as ReturnType<typeof sampleDataHooks.useRhSampleScenarioDetail>
+        } as ReturnType<typeof sampleDataHooks.useRhSampleScenarioDetail>)
     );
 
     const { container } = renderCatalog();
@@ -292,7 +284,9 @@ describe("SampleDataCatalogPage", () => {
     fireEvent.click(screen.getByRole("button", { name: /run analysis/i }));
 
     await waitFor(() => {
-      expect(navigateMock).toHaveBeenCalledWith("/en/analyze/findings-overview");
+      expect(navigateMock).toHaveBeenCalledWith(
+        "/en/analyze/findings-overview"
+      );
     });
   });
 });

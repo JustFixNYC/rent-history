@@ -343,11 +343,9 @@ msgstr ""
 msgid "{0} buildings"
 msgstr ""
 
-#. placeholder {0}: rows.length
-#. placeholder {1}: rows.length === 1 ? "" : "s"
 #: src/Components/Pages/SampleData/SampleRowsPreview.tsx:57
-msgid "{0} registration year{1} — read only preview."
-msgstr ""
+#~ msgid "{0} registration year{1} — read only preview."
+#~ msgstr ""
 
 #. placeholder {0}: history.apartment
 #: src/Components/Pages/AccountPage/AccountPage.tsx:101
@@ -496,20 +494,18 @@ msgid "Additional recipients"
 msgstr ""
 
 #: src/Components/Pages/RentStabilizedMap/RentStabilizedMapPage.tsx:394
-#: src/Components/Pages/SampleData/SampleDataPreviewPage.tsx:98
 msgid "Address"
 msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataPreviewPage.tsx:93
-msgid "Address and rent answers"
-msgstr ""
+#~ msgid "Address and rent answers"
+#~ msgstr ""
 
 #: src/Components/Pages/Scanner/Scanner.tsx:704
 msgid "All scanned pages will be cleared and you'll need to scan all pages again."
 msgstr ""
 
 #: src/Components/AnalysisFlowProgress/analysisFlow.ts:43
-#: src/Components/AnalysisFlowProgress/sampleDataFlow.ts:45
 msgid "Analysis complete"
 msgstr ""
 
@@ -621,8 +617,8 @@ msgid "Apt Stat"
 msgstr "Estado del apt."
 
 #: src/Components/Pages/SampleData/SampleRowsPreview.tsx:35
-msgid "Apt status"
-msgstr ""
+#~ msgid "Apt status"
+#~ msgstr ""
 
 #. placeholder {0}: confirmedAddress.unitNumber.trim()
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:298
@@ -798,12 +794,12 @@ msgid "Check your phone for a resume link."
 msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataPreviewPage.tsx:126
-msgid "Choose another scenario"
-msgstr ""
+#~ msgid "Choose another scenario"
+#~ msgstr ""
 
 #: src/Components/AnalysisFlowProgress/sampleDataFlow.ts:25
-msgid "Choose sample scenario"
-msgstr ""
+#~ msgid "Choose sample scenario"
+#~ msgstr ""
 
 #: src/Components/ConfirmModal/ConfirmModal.tsx:76
 #: src/Components/InfoModal/InfoModal.tsx:60
@@ -865,8 +861,8 @@ msgstr "Continuar"
 #~ msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataPreviewPage.tsx:106
-msgid "Current rent"
-msgstr ""
+#~ msgid "Current rent"
+#~ msgstr ""
 
 #: src/Components/TimelineElement/TimelineElement.tsx:89
 msgid "Currently Rent Stabilized"
@@ -1072,13 +1068,13 @@ msgid "findings.OVERCHARGE_PREFRENT_POSTHSTPA.ocr.heading"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/OVERCHARGE_LEGALRENT_POSTHSTPA/ReviewCopy.tsx:29
-msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.ocr.heading"
+#: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREFRENTREMOVED_POSTHSTPA/ReviewCopy.tsx:31
+msgid "findings.OVERCHARGE_PREFRENTREMOVED_POSTHSTPA.ocr.heading"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREFRENTREMOVED_POSTHSTPA/ReviewCopy.tsx:31
-msgid "findings.OVERCHARGE_PREFRENTREMOVED_POSTHSTPA.ocr.heading"
+#: src/Components/Pages/FindingsReview/findings/OVERCHARGE_LEGALRENT_POSTHSTPA/ReviewCopy.tsx:29
+msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.ocr.heading"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1254,13 +1250,13 @@ msgid "timeline.copy.nonreg_end.explanation.tax"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
-msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
+msgid "timeline.copy.destab_prehstpa_viol.other_tax"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
-msgid "timeline.copy.destab_prehstpa_viol.other_tax"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
+msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1515,8 +1511,8 @@ msgstr "Alquiler regulado legal"
 #~ msgstr ""
 
 #: src/Components/Pages/SampleData/SampleRowsPreview.tsx:38
-msgid "Legal rent"
-msgstr ""
+#~ msgid "Legal rent"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:42
@@ -1524,8 +1520,8 @@ msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.vacancy.heading"
 msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataPreviewPage.tsx:112
-msgid "Lives in apartment"
-msgstr ""
+#~ msgid "Lives in apartment"
+#~ msgstr ""
 
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:191
 #~ msgid "Loading address…"
@@ -1545,12 +1541,12 @@ msgid "Loading map data…"
 msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataPreviewPage.tsx:71
-msgid "Loading preview…"
-msgstr ""
+#~ msgid "Loading preview…"
+#~ msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataCatalogPage.tsx:125
-msgid "Loading sample scenarios…"
-msgstr ""
+#~ msgid "Loading sample scenarios…"
+#~ msgstr ""
 
 #: src/Components/Pages/ReviewEditData/ReviewEditData.tsx:25
 msgid "Loading scan previews…"
@@ -1647,8 +1643,8 @@ msgid "Map showing location of the entered address."
 msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataCatalogPage.tsx:157
-msgid "May surface in review:"
-msgstr ""
+#~ msgid "May surface in review:"
+#~ msgstr ""
 
 #: src/Components/Pages/PageLayout/Header.tsx:61
 msgid "Menu"
@@ -2001,8 +1997,8 @@ msgid "timeline.copy.destab_no_viol_prev_overcharge_prehstpa.prior_violations_he
 msgstr ""
 
 #: src/Components/Pages/SampleData/SampleRowsPreview.tsx:41
-msgid "Pref. rent"
-msgstr ""
+#~ msgid "Pref. rent"
+#~ msgstr ""
 
 #: src/Components/GlossaryLink/glossaryTerms.tsx:108
 msgid "preferential rent"
@@ -2036,12 +2032,12 @@ msgid "Preparing your rent history record…"
 msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataCatalogPage.tsx:111
-msgid "Preparing your session…"
-msgstr ""
+#~ msgid "Preparing your session…"
+#~ msgstr ""
 
 #: src/Components/AnalysisFlowProgress/sampleDataFlow.ts:30
-msgid "Preview sample data"
-msgstr ""
+#~ msgid "Preview sample data"
+#~ msgstr ""
 
 #: src/Components/Pages/PageLayout/Footer.tsx:56
 msgid "Privacy policy"
@@ -2150,7 +2146,6 @@ msgid "Return to this page and tap <0>Start scanning</0>, below."
 msgstr ""
 
 #: src/Components/AnalysisFlowProgress/analysisFlow.ts:40
-#: src/Components/AnalysisFlowProgress/sampleDataFlow.ts:40
 msgid "Review"
 msgstr ""
 
@@ -2183,8 +2178,8 @@ msgstr ""
 #~ msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataPreviewPage.tsx:131
-msgid "Run analysis"
-msgstr ""
+#~ msgid "Run analysis"
+#~ msgstr ""
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:298
 msgid "Sample"
@@ -2193,8 +2188,8 @@ msgstr ""
 #: src/Components/Pages/SampleData/SampleDataCatalogPage.tsx:95
 #: src/Components/Pages/SampleData/SampleDataCatalogPage.tsx:119
 #: src/Components/Pages/SampleData/SampleDataPreviewPage.tsx:77
-msgid "Sample data flow is not enabled on this server."
-msgstr ""
+#~ msgid "Sample data flow is not enabled on this server."
+#~ msgstr ""
 
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:447
 #~ msgid "Save address"
@@ -2396,7 +2391,6 @@ msgstr ""
 #~ msgstr ""
 
 #: src/Components/AnalysisFlowProgress/AnalysisFlowProgress.tsx:42
-#: src/Components/AnalysisFlowProgress/SampleDataFlowProgress.tsx:35
 msgid "Step {stepNumber}: {titleText}"
 msgstr ""
 
@@ -2629,13 +2623,13 @@ msgid "timeline.copy.exempt_starting_year"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
-msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
+msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
-msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
+msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2976,8 +2970,8 @@ msgid "This helps us determine if you are currently being overcharged."
 msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataPreviewPage.tsx:44
-msgid "This history already ran analysis—start a new sample session from Account."
-msgstr ""
+#~ msgid "This history already ran analysis—start a new sample session from Account."
+#~ msgstr ""
 
 #: src/Components/Pages/Report/ReportPDF.tsx:18
 msgid "This is a placeholder report. A full report with your rent history findings will appear here in a future release."
@@ -3079,14 +3073,13 @@ msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataCatalogPage.tsx:86
 #: src/Components/Pages/SampleData/SampleDataCatalogPage.tsx:97
-msgid "Unable to apply this scenario. Please try again."
-msgstr ""
+#~ msgid "Unable to apply this scenario. Please try again."
+#~ msgstr ""
 
 #: src/Components/Pages/Scanner/Scanner.tsx:581
 msgid "Unable to continue. Please try again."
 msgstr ""
 
-#: src/Components/Pages/SampleData/useEnsureHistoryId.ts:71
 #: src/Components/Pages/Scanner/hooks/useScannerHistoryCreate.ts:67
 msgid "Unable to create your rent history record. Please try again."
 msgstr ""
@@ -3112,8 +3105,8 @@ msgid "Unable to load the scanner. Please refresh the page and try again."
 msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataPreviewPage.tsx:83
-msgid "Unable to load this scenario."
-msgstr ""
+#~ msgid "Unable to load this scenario."
+#~ msgstr ""
 
 #: src/Components/Pages/Report/Report.tsx:161
 msgid "Unable to load your report. Please try again."
@@ -3143,8 +3136,8 @@ msgid "Unable to resume"
 msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataPreviewPage.tsx:48
-msgid "Unable to run analysis. Please try again."
-msgstr ""
+#~ msgid "Unable to run analysis. Please try again."
+#~ msgstr ""
 
 #: src/Components/Pages/RentQuestions/RentQuestions.tsx:105
 msgid "Unable to save your answers. Please try again."
@@ -3194,8 +3187,8 @@ msgid "Use our built-in scanner to photograph each page. No app download needed.
 msgstr ""
 
 #: src/Components/Pages/SampleData/SampleDataCatalogPage.tsx:162
-msgid "Use this scenario"
-msgstr ""
+#~ msgid "Use this scenario"
+#~ msgstr ""
 
 #: src/Components/Pages/Scanner/Scanner.tsx:502
 #~ msgid "Use you mobile phone's camera to scan each page of your rent history document. We will digitize the information for you to review before we analyze the contents to identify suspicious rent increases."
@@ -3386,7 +3379,6 @@ msgid "What this means for you"
 msgstr ""
 
 #: src/Components/AnalysisFlowProgress/analysisFlow.ts:37
-#: src/Components/AnalysisFlowProgress/sampleDataFlow.ts:35
 msgid "What we found"
 msgstr "<<<<<<< HEAD"
 
@@ -3427,8 +3419,8 @@ msgid "timeline.copy.allowed_raise.increase"
 msgstr ""
 
 #: src/Components/Pages/SampleData/SampleRowsPreview.tsx:32
-msgid "Year"
-msgstr ""
+#~ msgid "Year"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/PREFRENT_421A/ReviewCopy.tsx:9
@@ -3446,13 +3438,13 @@ msgid "findings.OVERCHARGE_PREFRENT_POSTHSTPA.intro.eyebrow"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/OVERCHARGE_LEGALRENT_POSTHSTPA/ReviewCopy.tsx:8
-msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.intro.eyebrow"
+#: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREFRENTREMOVED_POSTHSTPA/ReviewCopy.tsx:9
+msgid "findings.OVERCHARGE_PREFRENTREMOVED_POSTHSTPA.intro.eyebrow"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREFRENTREMOVED_POSTHSTPA/ReviewCopy.tsx:9
-msgid "findings.OVERCHARGE_PREFRENTREMOVED_POSTHSTPA.intro.eyebrow"
+#: src/Components/Pages/FindingsReview/findings/OVERCHARGE_LEGALRENT_POSTHSTPA/ReviewCopy.tsx:8
+msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.intro.eyebrow"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -3718,7 +3710,6 @@ msgstr ""
 msgid "Your session is missing a rent history record. Please sign in again."
 msgstr ""
 
-#: src/Components/Pages/SampleData/useEnsureHistoryId.ts:43
 #: src/Components/Pages/Scanner/hooks/useScannerHistoryCreate.ts:41
 msgid "Your session is missing login data. Go back to login and try again."
 msgstr ""
