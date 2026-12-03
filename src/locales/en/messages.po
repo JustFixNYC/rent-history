@@ -1229,13 +1229,13 @@ msgid "timeline.copy.nonreg_end.explanation.tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired during the years of missing registration. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
-msgid "timeline.copy.destab_prehstpa_viol.other_tax"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
+msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired in {findingYear}. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
-msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
+msgid "timeline.copy.destab_prehstpa_viol.other_tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired in {findingYear}. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
 #. js-lingui-explicit-id
@@ -2586,13 +2586,13 @@ msgid "timeline.copy.exempt_starting_year"
 msgstr "The apartment was listed as exempt from rent stabilization starting in year {year}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
-msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
+msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
 msgstr "The apartment was listed as exempt starting in {findingYear}, which means it was destabilized."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
-msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
+msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
 msgstr "The apartment was listed as exempt starting in {findingYear}, which means it was destabilized."
 
 #. js-lingui-explicit-id

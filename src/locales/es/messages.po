@@ -1250,13 +1250,13 @@ msgid "timeline.copy.nonreg_end.explanation.tax"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
-msgid "timeline.copy.destab_prehstpa_viol.other_tax"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
+msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
-msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
+msgid "timeline.copy.destab_prehstpa_viol.other_tax"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2623,13 +2623,13 @@ msgid "timeline.copy.exempt_starting_year"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
-msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
+msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
-msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
+msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
 msgstr ""
 
 #. js-lingui-explicit-id
