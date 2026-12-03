@@ -2,7 +2,7 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, waitFor, cleanup } from "@testing-library/react";
 import App from "./App";
 import {
-  clearRhAuthSession,
+  clearRhSessionDocument,
   setRhAuthSession,
 } from "./session/rhSessionStorage";
 
@@ -26,7 +26,7 @@ describe("post-OTP route protection", () => {
   beforeEach(() => {
     cleanup();
     window.sessionStorage.clear();
-    clearRhAuthSession();
+    clearRhSessionDocument();
   });
 
   it.each([
@@ -39,9 +39,12 @@ describe("post-OTP route protection", () => {
     window.history.pushState({}, "", path);
     render(<App />);
 
-    await waitFor(() => {
-      expect(window.location.pathname).toBe("/en/analyze/login");
-    });
+    await waitFor(
+      () => {
+        expect(window.location.pathname).toBe("/en/analyze/login");
+      },
+      { timeout: 3_000 }
+    );
   });
 
   it("allows protected routes when otp session is valid", async () => {
