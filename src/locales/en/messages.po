@@ -22,10 +22,9 @@ msgstr "(123) 456-7890"
 msgid "(optional)"
 msgstr "(optional)"
 
-#. placeholder {0}: pages.length
 #: src/Components/Pages/Scanner/ScanReviewRetakeGroup.tsx:52
-msgid "{0, plural, one {Re-scan this page} other {Re-scan these pages}}"
-msgstr "{0, plural, one {Re-scan this page} other {Re-scan these pages}}"
+#~ msgid "{0, plural, one {Re-scan this page} other {Re-scan these pages}}"
+#~ msgstr "{0, plural, one {Re-scan this page} other {Re-scan these pages}}"
 
 #. placeholder {0}: points.length.toLocaleString()
 #: src/Components/Pages/RentStabilizedMap/RentStabilizedMapPage.tsx:332
@@ -38,12 +37,16 @@ msgid "{address}, Apt {0}"
 msgstr "{address}, Apt {0}"
 
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:56
-msgid "{failedUploadCount, plural, one {# page was not properly captured.} other {# pages were not properly captured.}}"
-msgstr "{failedUploadCount, plural, one {# page was not properly captured.} other {# pages were not properly captured.}}"
+#~ msgid "{failedUploadCount, plural, one {# page was not properly captured.} other {# pages were not properly captured.}}"
+#~ msgstr "{failedUploadCount, plural, one {# page was not properly captured.} other {# pages were not properly captured.}}"
 
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:79
-msgid "{failedUploadCount, plural, one {page} other {pages}}"
-msgstr "{failedUploadCount, plural, one {page} other {pages}}"
+#~ msgid "{failedUploadCount, plural, one {page} other {pages}}"
+#~ msgstr "{failedUploadCount, plural, one {page} other {pages}}"
+
+#: src/Components/Pages/ScanReviewPage/ScanReviewErrorScreen.tsx:65
+msgid "{pageCount, plural, one {Re-scan this page} other {Re-scan these pages}}"
+msgstr "{pageCount, plural, one {Re-scan this page} other {Re-scan these pages}}"
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/CurrentRentRgbComparisonParagraph.tsx:47
@@ -160,6 +163,10 @@ msgstr "A change in ownership doesn’t necessarily erase problems that occurred
 msgid "A DHCR complaint is not anonymous. DHCR serves the complaint on the owner and gives the owner an opportunity to respond."
 msgstr "A DHCR complaint is not anonymous. DHCR serves the complaint on the owner and gives the owner an opportunity to respond."
 
+#: src/Components/Pages/ScanReviewPage/RentHistoryExampleModalContent.tsx:13
+msgid "A DHCR rent registration printout is usually several pages long. Each page should show <0>Page N of M</0> in the bottom left corner, like the examples below."
+msgstr "A DHCR rent registration printout is usually several pages long. Each page should show <0>Page N of M</0> in the bottom left corner, like the examples below."
+
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:115
 msgid "A high current rent may be the result of increases that happened many years ago."
 msgstr "A high current rent may be the result of increases that happened many years ago."
@@ -214,8 +221,8 @@ msgid "Access completed or in-progress reports"
 msgstr "Access completed or in-progress reports"
 
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:100
-msgid "Add missing pages"
-msgstr "Add missing pages"
+#~ msgid "Add missing pages"
+#~ msgstr "Add missing pages"
 
 #: src/Components/Pages/Report/ReportEmailForm.tsx:236
 msgid "Add recipients"
@@ -243,10 +250,10 @@ msgid "All NYC tenants"
 msgstr "All NYC tenants"
 
 #: src/Components/Pages/Scanner/Scanner.tsx:704
-msgid "All scanned pages will be cleared and you'll need to scan all pages again."
-msgstr "All scanned pages will be cleared and you'll need to scan all pages again."
+#~ msgid "All scanned pages will be cleared and you'll need to scan all pages again."
+#~ msgstr "All scanned pages will be cleared and you'll need to scan all pages again."
 
-#: src/Components/AnalysisFlowProgress/analysisFlow.ts:43
+#: src/Components/AnalysisFlowProgress/analysisFlow.ts:49
 msgid "Analysis complete"
 msgstr "Analysis complete"
 
@@ -254,7 +261,7 @@ msgstr "Analysis complete"
 msgid "Analyze a new rent history"
 msgstr "Analyze a new rent history"
 
-#: src/Components/EditableTable/EditableTable.tsx:497
+#: src/Components/EditableTable/EditableTable.tsx:499
 msgid "Analyze my rent history"
 msgstr "Analyze my rent history"
 
@@ -265,6 +272,10 @@ msgstr "Analyze my rent history"
 msgid "Analyze your rent history"
 msgstr "Analyze your rent history"
 
+#: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:45
+msgid "Analyzing rent history"
+msgstr "Analyzing rent history"
+
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:126
 msgid "Analyzing your rent history can help you understand how your rent has changed over time and identify things that may need a closer look."
 msgstr "Analyzing your rent history can help you understand how your rent has changed over time and identify things that may need a closer look."
@@ -272,6 +283,10 @@ msgstr "Analyzing your rent history can help you understand how your rent has ch
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:104
 msgid "Analyzing your rent history can help you understand if your apartment is rent stabilized or should be."
 msgstr "Analyzing your rent history can help you understand if your apartment is rent stabilized or should be."
+
+#: src/Components/Pages/ScanReviewPage/ScanReviewRescanCallout.tsx:47
+msgid "and"
+msgstr "and"
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/TaxExemptionProgramsParagraph.tsx:7
@@ -438,8 +453,8 @@ msgid "findings.HRVD.intro.description"
 msgstr "Before HSTPA, the most common way to destabilize a unit was through <0/> We'll check whether this exemption from rent stabilization can be explained."
 
 #: src/Components/Pages/Scanner/ScanReviewScreen.tsx:79
-msgid "Before we analyze your rent history, let's make sure we have all pages of your rent history."
-msgstr "Before we analyze your rent history, let's make sure we have all pages of your rent history."
+#~ msgid "Before we analyze your rent history, let's make sure we have all pages of your rent history."
+#~ msgstr "Before we analyze your rent history, let's make sure we have all pages of your rent history."
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDecreasedServicesContent.tsx:25
 msgid "Before you file"
@@ -483,7 +498,6 @@ msgstr "Camera access"
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:344
 #: src/Components/Pages/AccountPage/AccountPage.tsx:365
-#: src/Components/Pages/Scanner/Scanner.tsx:716
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -505,6 +519,10 @@ msgstr "Check your eligibility"
 msgid "Check your phone for a resume link."
 msgstr "Check your phone for a resume link."
 
+#: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:36
+msgid "Checking scan quality"
+msgstr "Checking scan quality"
+
 #: src/Components/ConfirmModal/ConfirmModal.tsx:76
 #: src/Components/InfoModal/InfoModal.tsx:60
 #: src/Components/Pages/PageLayout/Header.tsx:56
@@ -516,6 +534,10 @@ msgstr "Close"
 msgid "Close menu"
 msgstr "Close menu"
 
+#: src/Components/Pages/ScanReviewPage/scanReviewScreenState.ts:95
+msgid "Come back later"
+msgstr "Come back later"
+
 #: src/Components/InfoModal/InfoModal.tsx:56
 msgid "Coming soon"
 msgstr "Coming soon"
@@ -523,6 +545,14 @@ msgstr "Coming soon"
 #: src/Components/Pages/AboutPage/AboutPage.tsx:10
 msgid "Coming soon."
 msgstr "Coming soon."
+
+#: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:144
+msgid "Compiling progress"
+msgstr "Compiling progress"
+
+#: src/Components/AnalysisFlowProgress/analysisFlow.ts:37
+msgid "Compiling your rent history"
+msgstr "Compiling your rent history"
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:266
 msgid "Completed"
@@ -532,7 +562,7 @@ msgstr "Completed"
 msgid "Completed {completedOn}"
 msgstr "Completed {completedOn}"
 
-#: src/Components/AnalysisFlowProgress/analysisFlow.ts:25
+#: src/Components/AnalysisFlowProgress/analysisFlow.ts:26
 msgid "Confirm address"
 msgstr "Confirm address"
 
@@ -565,6 +595,7 @@ msgid "Content TBD"
 msgstr "Content TBD"
 
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:253
+#: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:258
 msgid "Continue"
 msgstr "Continue"
 
@@ -647,8 +678,8 @@ msgstr "dismissed finding result copy TK"
 msgid "findings.HRVD.result.dismissed.body"
 msgstr "dismissed finding result copy TK"
 
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:179
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:196
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:182
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:199
 msgid "Do you currently live in the apartment associated with this rent history?"
 msgstr "Do you currently live in the apartment associated with this rent history?"
 
@@ -722,6 +753,14 @@ msgstr "Everyone has the right to live in a safe and habitable environment. This
 msgid "Eviction Free NYC"
 msgstr "Eviction Free NYC"
 
+#: src/Components/Pages/ScanReviewPage/RentHistoryExampleModalContent.tsx:29
+msgid "Example page {pageNumber}"
+msgstr "Example page {pageNumber}"
+
+#: src/Components/Pages/ScanReviewPage/ScanReviewTotalFailureScreen.tsx:89
+msgid "Example rent history"
+msgstr "Example rent history"
+
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:54
 msgid "Exceptions to the yearly rent increase limits"
 msgstr "Exceptions to the yearly rent increase limits"
@@ -740,6 +779,10 @@ msgstr "Expiration of the building's participation in <0/> like j51 and 421a."
 #: src/Components/TimelineElement/copy/paragraphs/PosthstpaChargeJustificationList.tsx:27
 msgid "timeline.copy.posthstpa_charge_justification.tax"
 msgstr "Expiration of your building's participation in <0/> like J51 and 421-a."
+
+#: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:41
+msgid "Extracting data"
+msgstr "Extracting data"
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycDiscriminationContent.tsx:38
 msgid "Fair Housing NYC"
@@ -785,15 +828,23 @@ msgstr "Find out if you’re covered by Good Cause"
 msgid "Find out if you’ve been overcharged on rent"
 msgstr "Find out if you’ve been overcharged on rent"
 
+#: src/Components/Pages/ScanReviewPage/ScanReviewRescanCallout.tsx:107
+msgid "Find the page(s) in your document covering <0>{labelsPhrase}</0> and re-scan in full."
+msgstr "Find the page(s) in your document covering <0>{labelsPhrase}</0> and re-scan in full."
+
+#: src/Components/Pages/ScanReviewPage/ScanReviewRescanCallout.tsx:112
+msgid "Find the page(s) in your document marked <0>{labelsPhrase}</0> at the bottom left corner and re-scan in full."
+msgstr "Find the page(s) in your document marked <0>{labelsPhrase}</0> at the bottom left corner and re-scan in full."
+
 #: src/Components/Pages/FindingsReview/FindingResultModal.tsx:68
 msgid "Finding result navigation"
 msgstr "Finding result navigation"
 
-#: src/Components/Pages/FindingsReview/FindingReviewFlow.tsx:222
+#: src/Components/Pages/FindingsReview/FindingReviewFlow.tsx:229
 msgid "Finding review navigation"
 msgstr "Finding review navigation"
 
-#: src/Components/Pages/Scanner/Scanner.tsx:350
+#: src/Components/Pages/Scanner/hooks/useDocumentScanner.ts:253
 msgid "Finish scanning"
 msgstr "Finish scanning"
 
@@ -878,7 +929,7 @@ msgstr "Generate report"
 msgid "Geosearch is temporarily unavailable. Try again in a moment."
 msgstr "Geosearch is temporarily unavailable. Try again in a moment."
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:48
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:61
 msgid "Get ready to scan your rent history"
 msgstr "Get ready to scan your rent history"
 
@@ -968,16 +1019,16 @@ msgid "Identifying possible rent violations"
 msgstr "Identifying possible rent violations"
 
 #: src/Components/Pages/Scanner/ScanReviewScreen.tsx:85
-msgid "If any pages are missing, you can <0>add a page</0>."
-msgstr "If any pages are missing, you can <0>add a page</0>."
+#~ msgid "If any pages are missing, you can <0>add a page</0>."
+#~ msgstr "If any pages are missing, you can <0>add a page</0>."
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDecreasedServicesContent.tsx:45
 msgid "If DHCR determines that required services have not been maintained, it may issue an order reducing the rent and directing the owner to restore the services. For rent-stabilized apartments, the reduction generally remains in effect until DHCR issues a rent restoration order."
 msgstr "If DHCR determines that required services have not been maintained, it may issue an order reducing the rent and directing the owner to restore the services. For rent-stabilized apartments, the reduction generally remains in effect until DHCR issues a rent restoration order."
 
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:176
-msgid "If it seems like any pages are missing, you can add them now by scanning."
-msgstr "If it seems like any pages are missing, you can add them now by scanning."
+#~ msgid "If it seems like any pages are missing, you can add them now by scanning."
+#~ msgstr "If it seems like any pages are missing, you can add them now by scanning."
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:29
 msgid "If the conversation becomes a negotiation"
@@ -1209,6 +1260,10 @@ msgstr "Large increase in preferential rent"
 msgid "findings.OVERCHARGE_PREHSTPA.intro.title"
 msgstr "Large rent increase"
 
+#: src/Components/Pages/ScanReviewPage/ScanReviewLastRegYearStep.tsx:38
+msgid "Last registration year"
+msgstr "Last registration year"
+
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycDiscriminationContent.tsx:52
 msgid "Lawful source of income"
 msgstr "Lawful source of income"
@@ -1344,7 +1399,7 @@ msgid "Link title"
 msgstr "Link title"
 
 #: src/Components/Pages/FindingsOverview/FindingsOverviewPage.tsx:65
-#: src/Components/Pages/FindingsReview/FindingsReviewPage.tsx:77
+#: src/Components/Pages/FindingsReview/FindingsReviewPage.tsx:80
 msgid "Loading findings…"
 msgstr "Loading findings…"
 
@@ -1360,7 +1415,11 @@ msgstr "Loading map data…"
 msgid "Loading scan previews…"
 msgstr "Loading scan previews…"
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:89
+#: src/Components/Pages/ScanReviewPage/ScanReviewPage.tsx:94
+msgid "Loading scan status…"
+msgstr "Loading scan status…"
+
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:99
 msgid "Loading scanner…"
 msgstr "Loading scanner…"
 
@@ -1427,8 +1486,12 @@ msgid "Major Capital Improvement"
 msgstr "Major Capital Improvement"
 
 #: src/Components/Pages/Scanner/PreScanScreen.tsx:12
-msgid "Make sure the room is well-lit and that the document is fully in frame."
-msgstr "Make sure the room is well-lit and that the document is fully in frame."
+#~ msgid "Make sure the room is well-lit and that the document is fully in frame."
+#~ msgstr "Make sure the room is well-lit and that the document is fully in frame."
+
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:12
+msgid "Make sure the room is well-lit and that the document is fully visible."
+msgstr "Make sure the room is well-lit and that the document is fully visible."
 
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:285
 msgid "Map image"
@@ -1475,10 +1538,10 @@ msgid "Missing registration"
 msgstr "Missing registration"
 
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:130
-msgid "Missing registration years"
-msgstr "Missing registration years"
+#~ msgid "Missing registration years"
+#~ msgstr "Missing registration years"
 
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:254
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:257
 msgid "Monthly rent amount"
 msgstr "Monthly rent amount"
 
@@ -1494,7 +1557,7 @@ msgstr "More ways to learn about your building"
 msgid "Navigation"
 msgstr "Navigation"
 
-#: src/Components/Pages/Scanner/ScanReviewRetakeGroup.tsx:33
+#: src/Components/Pages/ScanReviewPage/ScanReviewRescanCallout.tsx:79
 msgid "Needs re-scan"
 msgstr "Needs re-scan"
 
@@ -1502,12 +1565,12 @@ msgstr "Needs re-scan"
 msgid "New York City has an estimated 800,000 rent-stabilized apartments. Landlords are required to self-report the rent amount of these apartments each year. Because of this, violations often go undetected. We built this tool to make the kind of analysis attorneys use accessible to anyone, for free."
 msgstr "New York City has an estimated 800,000 rent-stabilized apartments. Landlords are required to self-report the rent amount of these apartments each year. Because of this, violations often go undetected. We built this tool to make the kind of analysis attorneys use accessible to anyone, for free."
 
+#: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:185
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:256
 #: src/Components/Pages/FindingsReview/FindingResultModal.tsx:30
-#: src/Components/Pages/FindingsReview/FindingReviewFlow.tsx:199
-#: src/Components/Pages/FindingsReview/FindingReviewFlow.tsx:204
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:164
-#: src/Components/Pages/Scanner/ScanReviewScreen.tsx:152
+#: src/Components/Pages/FindingsReview/FindingReviewFlow.tsx:206
+#: src/Components/Pages/FindingsReview/FindingReviewFlow.tsx:211
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:167
 msgid "Next"
 msgstr "Next"
 
@@ -1536,15 +1599,15 @@ msgid "Next, we will walk through each potential violation to check if there is 
 msgstr "Next, we will walk through each potential violation to check if there is a way they may or may not be explained."
 
 #: src/Components/Pages/Scanner/PreScanScreen.tsx:57
-msgid "Next, you will review your scanned pages and answer a few questions before we start your analysis."
-msgstr "Next, you will review your scanned pages and answer a few questions before we start your analysis."
+#~ msgid "Next, you will review your scanned pages and answer a few questions before we start your analysis."
+#~ msgstr "Next, you will review your scanned pages and answer a few questions before we start your analysis."
 
 #: src/Components/Pages/FindingsOverview/FindingsOverviewPage.tsx:109
 msgid "Next, your report will provide more details"
 msgstr "Next, your report will provide more details"
 
 #: src/Components/Pages/FindingsReview/fields/YesNoField.tsx:33
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:216
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:219
 msgid "No"
 msgstr "No"
 
@@ -1591,6 +1654,10 @@ msgstr "Not sure if you’ve been overcharged?"
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:101
 msgid "Not sure if your apartment is rent stabilized?"
 msgstr "Not sure if your apartment is rent stabilized?"
+
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:70
+msgid "Not sure what a rent history document looks like?"
+msgstr "Not sure what a rent history document looks like?"
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceRentIncreaseLimitsContent.tsx:77
 msgid "Note"
@@ -1671,8 +1738,8 @@ msgid "Page scan preview"
 msgstr "Page scan preview"
 
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:28
-msgid "Page(s) successfully scanned."
-msgstr "Page(s) successfully scanned."
+#~ msgid "Page(s) successfully scanned."
+#~ msgstr "Page(s) successfully scanned."
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:323
 msgid "Permanently delete this rent history?"
@@ -1695,10 +1762,13 @@ msgstr "Phone number (required)"
 msgid "Place each page on a flat surface and flatten any folds or curls as much as possible."
 msgstr "Place each page on a flat surface and flatten any folds or curls as much as possible."
 
-#. placeholder {0}: _( plural(failedUploadCount, { one: "page", other: "pages", }) )
+#: src/Components/Pages/ScanReviewPage/RentHistoryExampleModalContent.tsx:32
+msgid "Placeholder — example rent history image will appear here."
+msgstr "Placeholder — example rent history image will appear here."
+
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:71
-msgid "Please <0>re-scan the missing {0}</0>."
-msgstr "Please <0>re-scan the missing {0}</0>."
+#~ msgid "Please <0>re-scan the missing {0}</0>."
+#~ msgstr "Please <0>re-scan the missing {0}</0>."
 
 #: src/api/account/errors.ts:158
 msgid "Please confirm your phone number and try again."
@@ -1719,7 +1789,7 @@ msgstr "Please enter a valid email address."
 msgid "Please enter a valid phone number."
 msgstr "Please enter a valid phone number."
 
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:62
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:65
 msgid "Please enter a valid rent amount."
 msgstr "Please enter a valid rent amount."
 
@@ -1727,7 +1797,7 @@ msgstr "Please enter a valid rent amount."
 msgid "Please enter all 6 digits."
 msgstr "Please enter all 6 digits."
 
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:240
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:243
 msgid "Please enter the full monthly rent for the entire apartment. This will help us compare what you pay to what is listed in your rent history."
 msgstr "Please enter the full monthly rent for the entire apartment. This will help us compare what you pay to what is listed in your rent history."
 
@@ -1735,17 +1805,25 @@ msgstr "Please enter the full monthly rent for the entire apartment. This will h
 msgid "Please enter your email address."
 msgstr "Please enter your email address."
 
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:58
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:61
 msgid "Please enter your monthly rent."
 msgstr "Please enter your monthly rent."
 
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:117
+#: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:124
+msgid "Please refresh the page or try again in a moment."
+msgstr "Please refresh the page or try again in a moment."
+
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:120
 msgid "Please select Yes or No."
 msgstr "Please select Yes or No."
 
 #: src/Components/Pages/Report/Report.tsx:145
 msgid "Please sign in to generate your report."
 msgstr "Please sign in to generate your report."
+
+#: src/Components/scanFlow/BootstrapPipelineErrorCallout.tsx:33
+msgid "Please try again in a moment."
+msgstr "Please try again in a moment."
 
 #: src/Components/Pages/RentStabilizedMap/RentStabilizedMapPage.tsx:300
 msgid "Points show residential buildings with at least one rent-stabilized unit according to DHCR registration data (latest available year). This map is for reference only and does not determine your legal rent status."
@@ -1789,7 +1867,7 @@ msgstr "Preferential rent offered during initial year of this building's partici
 msgid "timeline.title.revoke_pref_viol_posthstpa"
 msgstr "Preferential rent was not offered when it should have been."
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:84
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:94
 msgid "Preparing your rent history record…"
 msgstr "Preparing your rent history record…"
 
@@ -1802,8 +1880,8 @@ msgid "Privacy policy"
 msgstr "Privacy policy"
 
 #: src/Components/Pages/Scanner/ScanReviewScreen.tsx:116
-msgid "Processing your scanned pages…"
-msgstr "Processing your scanned pages…"
+#~ msgid "Processing your scanned pages…"
+#~ msgstr "Processing your scanned pages…"
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:41
 msgid "Protections for rent stabilized tenants"
@@ -1813,11 +1891,26 @@ msgstr "Protections for rent stabilized tenants"
 msgid "Protections you have if you live in NYCHA housing"
 msgstr "Protections you have if you live in NYCHA housing"
 
-#: src/Components/Pages/Scanner/Scanner.tsx:702
-msgid "Re-scan all pages?"
-msgstr "Re-scan all pages?"
+#: src/Components/Pages/Scanner/SkipOrRescanModal/SkipOrRescanModal.tsx:43
+msgid "Re-scan"
+msgstr "Re-scan"
 
-#: src/Components/Pages/Scanner/Scanner.tsx:162
+#: src/Components/Pages/Scanner/Scanner.tsx:702
+#~ msgid "Re-scan all pages?"
+#~ msgstr "Re-scan all pages?"
+
+#: src/Components/Pages/ScanReviewPage/scanReviewScreenState.ts:74
+#: src/Components/Pages/ScanReviewPage/scanReviewScreenState.ts:83
+#: src/Components/Pages/ScanReviewPage/ScanReviewTotalFailureScreen.tsx:68
+msgid "Re-scan document"
+msgstr "Re-scan document"
+
+#: src/Components/Pages/ScanReviewPage/ScanReviewErrorScreen.tsx:63
+#: src/Components/Pages/ScanReviewPage/ScanReviewRescanCallout.tsx:132
+msgid "Re-scan for these years"
+msgstr "Re-scan for these years"
+
+#: src/Components/Pages/Scanner/hooks/useDocumentScanner.ts:116
 msgid "Re-scan page"
 msgstr "Re-scan page"
 
@@ -1868,6 +1961,10 @@ msgstr "Rent-stabilized buildings in NYC"
 msgid "Rent-stabilized units"
 msgstr "Rent-stabilized units"
 
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:14
+msgid "Repeat for each page. Then tap \"Done\" to continue."
+msgstr "Repeat for each page. Then tap \"Done\" to continue."
+
 #: src/Components/Pages/Report/Report.tsx:170
 msgid "Report"
 msgstr "Report"
@@ -1880,8 +1977,13 @@ msgstr "Report source of income discrimination"
 msgid "Request records using the REC-1 form"
 msgstr "Request records using the REC-1 form"
 
+#: src/Components/Pages/ScanReviewPage/scanReviewScreenState.ts:87
+msgid "Request rent history"
+msgstr "Request rent history"
+
 #: src/Components/Pages/PageLayout/AppNavItems.tsx:29
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsStabilizedLeaseContent.tsx:85
+#: src/Components/Pages/ScanReviewPage/ScanReviewTotalFailureScreen.tsx:75
 msgid "Request your rent history"
 msgstr "Request your rent history"
 
@@ -1901,10 +2003,14 @@ msgstr "Residential Tenants Guide"
 msgid "Residential units"
 msgstr "Residential units"
 
+#: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:184
+msgid "Restart"
+msgstr "Restart"
+
 #: src/Components/Pages/Scanner/Scanner.tsx:710
 #: src/Components/Pages/Scanner/ScanReviewScreen.tsx:150
-msgid "Restart scan"
-msgstr "Restart scan"
+#~ msgid "Restart scan"
+#~ msgstr "Restart scan"
 
 #: src/Components/Pages/PageLayout/Footer.tsx:42
 msgid "Results are based on information found in your rent history and the answers you provide."
@@ -1923,7 +2029,7 @@ msgstr "Retry"
 msgid "Return to this page and tap <0>Start scanning</0>, below."
 msgstr "Return to this page and tap <0>Start scanning</0>, below."
 
-#: src/Components/AnalysisFlowProgress/analysisFlow.ts:40
+#: src/Components/AnalysisFlowProgress/analysisFlow.ts:46
 msgid "Review"
 msgstr "Review"
 
@@ -1931,20 +2037,20 @@ msgstr "Review"
 msgid "Review and edit your rent history"
 msgstr "Review and edit your rent history"
 
-#: src/Components/AnalysisFlowProgress/analysisFlow.ts:34
+#: src/Components/AnalysisFlowProgress/analysisFlow.ts:40
 msgid "Review Scan"
 msgstr "Review Scan"
 
-#: src/Components/Pages/Scanner/Scanner.tsx:166
+#: src/Components/Pages/Scanner/hooks/useDocumentScanner.ts:120
 msgid "Save page"
 msgstr "Save page"
 
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:255
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:164
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:167
 msgid "Saving…"
 msgstr "Saving…"
 
-#: src/Components/AnalysisFlowProgress/analysisFlow.ts:33
+#: src/Components/AnalysisFlowProgress/analysisFlow.ts:34
 msgid "Scan"
 msgstr "Scan"
 
@@ -1952,7 +2058,7 @@ msgstr "Scan"
 msgid "Scan a new rent history"
 msgstr "Scan a new rent history"
 
-#: src/Components/Pages/Scanner/ScanReviewScreen.tsx:153
+#: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:259
 msgid "Scan review navigation"
 msgstr "Scan review navigation"
 
@@ -1964,7 +2070,7 @@ msgstr "Scan the QR code below to get started."
 msgid "Scan your rent history with your phone"
 msgstr "Scan your rent history with your phone"
 
-#: src/Components/Pages/Scanner/Scanner.tsx:334
+#: src/Components/Pages/Scanner/Scanner.tsx:202
 msgid "Scanner is still loading. Please wait a moment and try again."
 msgstr "Scanner is still loading. Please wait a moment and try again."
 
@@ -1983,6 +2089,14 @@ msgstr "Search for a building"
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsResourcesContent.tsx:31
 msgid "Section title"
 msgstr "Section title"
+
+#: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:135
+msgid "Securely compiling your rent history"
+msgstr "Securely compiling your rent history"
+
+#: src/Components/Pages/ScanReviewPage/ScanReviewTotalFailureScreen.tsx:52
+msgid "See an example"
+msgstr "See an example"
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycEvictionProtectionsContent.tsx:63
 msgid "See if you are eligible for a free attorney in housing court"
@@ -2042,13 +2156,33 @@ msgstr "Since there was a change in tenancy from year {year0} to year {year1}, t
 msgid "Site navigation"
 msgstr "Site navigation"
 
+#: src/Components/Pages/Scanner/SkipOrRescanModal/SkipOrRescanModal.tsx:37
+msgid "Skip"
+msgstr "Skip"
+
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:119
+msgid "Skip or Re-scan"
+msgstr "Skip or Re-scan"
+
+#: src/Components/Pages/Scanner/SkipOrRescanModal/SkipOrRescanModal.tsx:29
+msgid "Skip or re-scan?"
+msgstr "Skip or re-scan?"
+
 #: src/Components/Pages/AccountPage/AccountPage.tsx:194
 msgid "SMS delivery is pending. Check your phone shortly."
 msgstr "SMS delivery is pending. Check your phone shortly."
 
+#: src/Components/Pages/ScanReviewPage/scanReviewScreenState.ts:72
+msgid "Some pages could not be read, and we may be missing part of your rent history. Please re-scan your full document."
+msgstr "Some pages could not be read, and we may be missing part of your rent history. Please re-scan your full document."
+
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:171
-msgid "Something missing?"
-msgstr "Something missing?"
+#~ msgid "Something missing?"
+#~ msgstr "Something missing?"
+
+#: src/Components/Pages/ScanReviewPage/scanReviewScreenState.ts:92
+msgid "Something went wrong"
+msgstr "Something went wrong"
 
 #: src/Components/Pages/LoginPage/useRhLoginFlow.ts:103
 msgid "Something went wrong while sending your verification code."
@@ -2088,7 +2222,7 @@ msgid "Start review"
 msgstr "Start review"
 
 #: src/Components/Pages/Scanner/CameraAccessScreen.tsx:86
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:108
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:119
 msgid "Start scanning"
 msgstr "Start scanning"
 
@@ -2101,8 +2235,8 @@ msgid "Step {stepNumber}: {titleText}"
 msgstr "Step {stepNumber}: {titleText}"
 
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:148
-msgid "Still processing pages"
-msgstr "Still processing pages"
+#~ msgid "Still processing pages"
+#~ msgstr "Still processing pages"
 
 #: src/Components/FlowNav/FlowNav.tsx:34
 msgid "Submit"
@@ -2284,6 +2418,10 @@ msgstr "The landlord could have increased the rent by {vacancyFormatted} through
 msgid "timeline.copy.vacancy_longevity_bonus.vacancy_only"
 msgstr "The landlord could have increased the rent by {vacancyFormatted} through the use of a <0/>."
 
+#: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:200
+msgid "The last registration year we found on your document is <0>{scannedMaxRegYear}</0>. Tell us the last year shown so we can check whether anything is missing."
+msgstr "The last registration year we found on your document is <0>{scannedMaxRegYear}</0>. Tell us the last year shown so we can check whether anything is missing."
+
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/RentInYearParagraph.tsx:31
 msgid "timeline.copy.rent_in_year.legal"
@@ -2459,7 +2597,7 @@ msgstr "This ensures that housing remains affordable and equitable for all resid
 msgid "timeline.copy.substantial_rehab_possible"
 msgstr "This exemption could be illegal. One way that this could have happened legally is if the landlord can prove a <0/> was done to the apartment or building."
 
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:185
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:188
 msgid "This helps us determine if you are currently being overcharged."
 msgstr "This helps us determine if you are currently being overcharged."
 
@@ -2474,6 +2612,10 @@ msgstr "This link has expired."
 #: src/api/account/errors.ts:189
 msgid "This link is invalid or already used."
 msgstr "This link is invalid or already used."
+
+#: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:138
+msgid "This may take up to 30 seconds."
+msgstr "This may take up to 30 seconds."
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:326
 msgid "This rent history, completed on {deleteDate}, will be permanently deleted. This can't be undone."
@@ -2491,7 +2633,7 @@ msgstr "This resume link is missing required information."
 msgid "This tool was created by JustFix, in collaboration with leading rent history experts."
 msgstr "This tool was created by JustFix, in collaboration with leading rent history experts."
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:70
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:80
 msgid "Tips for a successful scan"
 msgstr "Tips for a successful scan"
 
@@ -2525,15 +2667,32 @@ msgstr "TODO: NYCHA section intro copy pending design/legal review."
 msgid "Too many invalid attempts. Request a new code."
 msgstr "Too many invalid attempts. Request a new code."
 
+#: src/Components/scanFlow/BootstrapPipelineErrorCallout.tsx:36
+msgid "Try again"
+msgstr "Try again"
+
+#: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:210
+msgid "Unable to confirm your last registration year. Please try again."
+msgstr "Unable to confirm your last registration year. Please try again."
+
 #: src/Components/Pages/Scanner/Scanner.tsx:581
-msgid "Unable to continue. Please try again."
-msgstr "Unable to continue. Please try again."
+#~ msgid "Unable to continue. Please try again."
+#~ msgstr "Unable to continue. Please try again."
 
 #: src/Components/Pages/Scanner/hooks/useScannerHistoryCreate.ts:67
 msgid "Unable to create your rent history record. Please try again."
 msgstr "Unable to create your rent history record. Please try again."
 
-#: src/Components/Pages/FindingsReview/FindingsReviewPage.tsx:82
+#: src/Components/Pages/Scanner/Scanner.tsx:140
+msgid "Unable to finalize scan. Please try again."
+msgstr "Unable to finalize scan. Please try again."
+
+#: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:120
+#: src/Components/scanFlow/BootstrapPipelineErrorCallout.tsx:29
+msgid "Unable to load compile status"
+msgstr "Unable to load compile status"
+
+#: src/Components/Pages/FindingsReview/FindingsReviewPage.tsx:85
 msgid "Unable to load findings state."
 msgstr "Unable to load findings state."
 
@@ -2546,29 +2705,28 @@ msgid "Unable to load scan previews."
 msgstr "Unable to load scan previews."
 
 #: src/Components/Pages/Scanner/ScanReviewScreen.tsx:101
-msgid "Unable to load scan review"
-msgstr "Unable to load scan review"
+#~ msgid "Unable to load scan review"
+#~ msgstr "Unable to load scan review"
 
-#: src/Components/Pages/Scanner/Scanner.tsx:223
+#: src/Components/Pages/Scanner/hooks/useDocumentScanner.ts:172
 msgid "Unable to load the scanner. Please refresh the page and try again."
 msgstr "Unable to load the scanner. Please refresh the page and try again."
 
-#: src/Components/Pages/Scanner/Scanner.tsx:415
-#: src/Components/Pages/Scanner/Scanner.tsx:443
-#: src/Components/Pages/Scanner/Scanner.tsx:486
-#: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:41
+#: src/Components/Pages/Scanner/Scanner.tsx:235
+#: src/Components/Pages/Scanner/Scanner.tsx:265
+#: src/Components/Pages/Scanner/Scanner.tsx:293
 msgid "Unable to open the scanner. Please try again."
 msgstr "Unable to open the scanner. Please try again."
 
 #: src/Components/Pages/Scanner/Scanner.tsx:540
-msgid "Unable to re-scan pages. Please try again."
-msgstr "Unable to re-scan pages. Please try again."
+#~ msgid "Unable to re-scan pages. Please try again."
+#~ msgstr "Unable to re-scan pages. Please try again."
 
 #: src/Components/Pages/LoginPage/useRhLoginFlow.ts:152
 msgid "Unable to resend code right now. Please try again."
 msgstr "Unable to resend code right now. Please try again."
 
-#: src/Components/Pages/Scanner/Scanner.tsx:494
+#: src/Components/Pages/Scanner/Scanner.tsx:335
 msgid "Unable to restart scanning. Please try again."
 msgstr "Unable to restart scanning. Please try again."
 
@@ -2576,7 +2734,7 @@ msgstr "Unable to restart scanning. Please try again."
 msgid "Unable to resume"
 msgstr "Unable to resume"
 
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:105
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:108
 msgid "Unable to save your answers. Please try again."
 msgstr "Unable to save your answers. Please try again."
 
@@ -2620,7 +2778,7 @@ msgid "Unlock NYC"
 msgstr "Unlock NYC"
 
 #. placeholder {0}: currentFinding.type
-#: src/Components/Pages/FindingsReview/FindingsReviewPage.tsx:97
+#: src/Components/Pages/FindingsReview/FindingsReviewPage.tsx:100
 msgid "Unsupported finding type: {0}"
 msgstr "Unsupported finding type: {0}"
 
@@ -2662,7 +2820,7 @@ msgstr "Verify"
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:252
 #: src/Components/Pages/FindingsOverview/FindingsOverviewPage.tsx:141
-#: src/Components/Pages/FindingsReview/FindingReviewFlow.tsx:203
+#: src/Components/Pages/FindingsReview/FindingReviewFlow.tsx:210
 msgid "View report"
 msgstr "View report"
 
@@ -2671,8 +2829,8 @@ msgid "Visit JustFix"
 msgstr "Visit JustFix"
 
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:152
-msgid "We are still processing some of your scanned pages. You can continue with the pages we have so far, or wait for processing to finish."
-msgstr "We are still processing some of your scanned pages. You can continue with the pages we have so far, or wait for processing to finish."
+#~ msgid "We are still processing some of your scanned pages. You can continue with the pages we have so far, or wait for processing to finish."
+#~ msgstr "We are still processing some of your scanned pages. You can continue with the pages we have so far, or wait for processing to finish."
 
 #: src/Components/Pages/RentStabilizedMap/RentStabilizedMapPage.tsx:261
 msgid "We could not find a building ID for that address. Try another search."
@@ -2685,6 +2843,10 @@ msgstr "We could not find an account for this phone number."
 #: src/Components/Pages/Report/ReportEmailForm.tsx:149
 msgid "We could not generate your report PDF. Please try again."
 msgstr "We could not generate your report PDF. Please try again."
+
+#: src/Components/Pages/ScanReviewPage/scanReviewScreenState.ts:93
+msgid "We couldn't finish processing your scans. Please come back later and try again from your account."
+msgstr "We couldn't finish processing your scans. Please come back later and try again from your account."
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:239
 msgid "We couldn't load your rent histories. Please try again later."
@@ -2699,12 +2861,20 @@ msgid "We generate a detailed report that explains what we found and what it cou
 msgstr "We generate a detailed report that explains what we found and what it could mean, including what you can do next."
 
 #: src/Components/Pages/Scanner/ScanReviewRetakeGroup.tsx:39
-msgid "We had some trouble reading the scan of the following pages:"
-msgstr "We had some trouble reading the scan of the following pages:"
+#~ msgid "We had some trouble reading the scan of the following pages:"
+#~ msgstr "We had some trouble reading the scan of the following pages:"
 
 #: src/Components/Pages/FindingsOverview/FindingsOverviewPage.tsx:103
 msgid "We have not found any potential violations in your apartment's rent history."
 msgstr "We have not found any potential violations in your apartment's rent history."
+
+#: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:189
+msgid "We may be missing some of your rent history"
+msgstr "We may be missing some of your rent history"
+
+#: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:37
+msgid "We review your scans to make sure every page is clear and complete before analysis."
+msgstr "We review your scans to make sure every page is clear and complete before analysis."
 
 #: src/Components/Pages/LoginPage/LoginVerificationStep.tsx:73
 msgid "We sent a code to <0>{maskedPhone}</0>"
@@ -2713,6 +2883,23 @@ msgstr "We sent a code to <0>{maskedPhone}</0>"
 #: src/Components/Pages/LoginPage/LoginVerificationStep.tsx:69
 msgid "We sent a new code to <0>{maskedPhone}</0>"
 msgstr "We sent a new code to <0>{maskedPhone}</0>"
+
+#: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:187
+msgid "We still need pages from your document"
+msgstr "We still need pages from your document"
+
+#: src/Components/Pages/ScanReviewPage/scanReviewScreenState.ts:71
+msgid "We weren't able to capture all of your rent history"
+msgstr "We weren't able to capture all of your rent history"
+
+#: src/Components/Pages/ScanReviewPage/ScanReviewErrorScreen.tsx:41
+msgid "We weren't able to capture all of your rent history."
+msgstr "We weren't able to capture all of your rent history."
+
+#: src/Components/Pages/ScanReviewPage/scanReviewScreenState.ts:80
+#: src/Components/Pages/ScanReviewPage/ScanReviewTotalFailureScreen.tsx:36
+msgid "We weren't able to read your document"
+msgstr "We weren't able to read your document"
 
 #: src/Components/Pages/Report/ReportEmailForm.tsx:178
 msgid "We will generate your report PDF and email it to you. You can optionally send copies to other people you trust."
@@ -2725,6 +2912,10 @@ msgstr "We’ll analyze it for signs of overcharges and illegal deregulations an
 #: src/Components/Pages/Landing/Landing.tsx:87
 msgid "We’ll ask you a few questions and run an analysis of your rent history. If anything looks suspicious, we’ll ask some simple follow-up questions to help understand if there are any overcharges or violations."
 msgstr "We’ll ask you a few questions and run an analysis of your rent history. If anything looks suspicious, we’ll ask some simple follow-up questions to help understand if there are any overcharges or violations."
+
+#: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:174
+msgid "We'll send you a text when your results are ready, in case you close this page."
+msgstr "We'll send you a text when your results are ready, in case you close this page."
 
 #: src/Components/Pages/LoginPage/LoginPhoneStep.tsx:41
 msgid "We’ll text you a code to verify and save your progress."
@@ -2778,7 +2969,11 @@ msgstr "What if my landlord didn’t give me a lease or rider?"
 msgid "What is a rent reduction order?"
 msgstr "What is a rent reduction order?"
 
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:237
+#: src/Components/Pages/ScanReviewPage/ScanReviewLastRegYearStep.tsx:31
+msgid "What is the last year of rent registration shown on your document?"
+msgstr "What is the last year of rent registration shown on your document?"
+
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:240
 msgid "What is your current monthly rent?"
 msgstr "What is your current monthly rent?"
 
@@ -2794,7 +2989,7 @@ msgstr "What this means for you"
 msgid "What to gather"
 msgstr "What to gather"
 
-#: src/Components/AnalysisFlowProgress/analysisFlow.ts:37
+#: src/Components/AnalysisFlowProgress/analysisFlow.ts:43
 msgid "What we found"
 msgstr "What we found"
 
@@ -2928,7 +3123,7 @@ msgid "Yearly rent increase limits"
 msgstr "Yearly rent increase limits"
 
 #: src/Components/Pages/FindingsReview/fields/YesNoField.tsx:32
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:203
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:206
 msgid "Yes"
 msgstr "Yes"
 
@@ -2947,6 +3142,10 @@ msgstr "You can also look up your building’s history to see past violations, e
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrNeighborsContent.tsx:90
 msgid "You can also sign up for updates about new issues in your building. <0>Get building alerts</0>"
 msgstr "You can also sign up for updates about new issues in your building. <0>Get building alerts</0>"
+
+#: src/Components/Pages/Scanner/SkipOrRescanModal/SkipOrRescanModal.tsx:31
+msgid "You can continue with your existing scan results, or clear all scanned pages and start over."
+msgstr "You can continue with your existing scan results, or clear all scanned pages and start over."
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDecreasedServicesContent.tsx:17
 msgid "You can file a complaint about conditions in your own apartment. If a problem affects the entire building, tenants may also be able to file together as part of a building-wide service complaint."
@@ -3020,11 +3219,15 @@ msgstr "You reported that a preferential rent was not charged during the first y
 msgid "findings.PREFRENT_421A.result.no_violation.body"
 msgstr "You reported that a preferential rent was not charged during the first year of this building's participation in the 421a tax program (year {year0})."
 
+#: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:193
+msgid "You told us your document goes through <0>{declaredLastRegYear}</0>, but the last registration year we found is still <1>{scannedMaxRegYear}</1>. Re-scan the pages covering the missing years below."
+msgstr "You told us your document goes through <0>{declaredLastRegYear}</0>, but the last registration year we found is still <1>{scannedMaxRegYear}</1>. Re-scan the pages covering the missing years below."
+
 #: src/Components/Pages/AccountPage/AccountPage.tsx:355
 msgid "You'll need to enter your phone number to access your reports again."
 msgstr "You'll need to enter your phone number to access your reports again."
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:51
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:64
 msgid "You'll take a picture of each individual page of your rent history document."
 msgstr "You'll take a picture of each individual page of your rent history document."
 
@@ -3040,7 +3243,7 @@ msgstr "Your Analyzer report, if you’ve used it"
 msgid "Your answers directly inform our assessment of any potential violations that may appear in our final report."
 msgstr "Your answers directly inform our assessment of any potential violations that may appear in our final report."
 
-#: src/Components/AnalysisFlowProgress/analysisFlow.ts:30
+#: src/Components/AnalysisFlowProgress/analysisFlow.ts:31
 msgid "Your apartment"
 msgstr "Your apartment"
 
@@ -3230,15 +3433,20 @@ msgstr "Your right to succession"
 msgid "Your rights if you’re being discriminated against"
 msgstr "Your rights if you’re being discriminated against"
 
+#: src/Components/Pages/ScanReviewPage/scanReviewScreenState.ts:81
+#: src/Components/Pages/ScanReviewPage/ScanReviewTotalFailureScreen.tsx:39
+msgid "Your scan may be unclear or you may have scanned the wrong document. Please verify you are scanning a rent history registration printout from the Division of Housing and Community Renewal (DHCR)."
+msgstr "Your scan may be unclear or you may have scanned the wrong document. Please verify you are scanning a rent history registration printout from the Division of Housing and Community Renewal (DHCR)."
+
 #: src/Components/Pages/ReviewEditData/ReviewEditData.tsx:50
 msgid "Your scanned pages"
 msgstr "Your scanned pages"
 
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:135
-msgid "Your scanned pages are missing registration years: <0>{rangesLabel}</0>. Add or re-scan pages to fill the gaps before continuing."
-msgstr "Your scanned pages are missing registration years: <0>{rangesLabel}</0>. Add or re-scan pages to fill the gaps before continuing."
+#~ msgid "Your scanned pages are missing registration years: <0>{rangesLabel}</0>. Add or re-scan pages to fill the gaps before continuing."
+#~ msgstr "Your scanned pages are missing registration years: <0>{rangesLabel}</0>. Add or re-scan pages to fill the gaps before continuing."
 
-#: src/Components/Pages/RentQuestions/RentQuestions.tsx:87
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:90
 msgid "Your session is missing a rent history record. Please sign in again."
 msgstr "Your session is missing a rent history record. Please sign in again."
 
