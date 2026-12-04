@@ -3330,13 +3330,13 @@ msgid "timeline.copy.outdated.rent_increase_step.pref"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
-msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
+msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
-msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
+msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
 msgstr ""
 
 #. js-lingui-explicit-id
