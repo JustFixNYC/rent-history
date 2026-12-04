@@ -342,6 +342,11 @@ msgstr ""
 msgid "{0} buildings"
 msgstr ""
 
+#. placeholder {0}: selectionSummary.pageCount
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:179
+msgid "{0} of {MAX_SCAN_PAGE_SLOTS} pages selected"
+msgstr ""
+
 #. placeholder {0}: history.apartment
 #: src/Components/Pages/AccountPage/AccountPage.tsx:101
 msgid "{address}, Apt {0}"
@@ -570,6 +575,10 @@ msgstr ""
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:100
 #~ msgid "Add missing pages"
 #~ msgstr ""
+
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:173
+msgid "Add photos or PDFs of each page of your rent history document. We convert them to JPEG before uploading."
+msgstr ""
 
 #: src/Components/Pages/Report/ReportEmailForm.tsx:240
 msgid "Add recipients"
@@ -954,6 +963,10 @@ msgstr ""
 msgid "Check your phone for a resume link."
 msgstr ""
 
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:199
+msgid "Checking files…"
+msgstr ""
+
 #: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:36
 msgid "Checking scan quality"
 msgstr ""
@@ -1042,6 +1055,7 @@ msgid "Content TBD"
 msgstr ""
 
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:253
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:274
 #: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:258
 msgid "Continue"
 msgstr "Continuar"
@@ -1172,6 +1186,10 @@ msgstr ""
 #: src/Components/Pages/Report/Report.tsx:187
 #~ msgid "Download report"
 #~ msgstr ""
+
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:201
+msgid "Drag files here, or tap to browse"
+msgstr ""
 
 #: src/Components/DynamsoftDemo/DynamsoftDemo.tsx:13
 #~ msgid "Dynamsoft"
@@ -1847,6 +1865,10 @@ msgstr ""
 
 #: src/Components/TimelineElement/TimelineElement.tsx:95
 msgid "J51 expiration"
+msgstr ""
+
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:205
+msgid "JPEG, PNG, WebP, GIF, or PDF up to 15 MB each"
 msgstr ""
 
 #: src/Components/Pages/Landing/Landing.tsx:170
@@ -2762,7 +2784,13 @@ msgstr ""
 #~ msgstr ""
 
 #: src/Components/Pages/Report/ReportEmailForm.tsx:222
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:231
 msgid "Remove"
+msgstr ""
+
+#. placeholder {0}: entry.file.name
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:229
+msgid "Remove {0}"
 msgstr ""
 
 #: src/Components/Pages/ReviewEditData/ReviewEditData.tsx:62
@@ -3035,6 +3063,10 @@ msgstr "Seleccionar estado del apt."
 #: src/Components/Pages/FindingsReview/steps/TenancyStep.tsx:36
 msgid "Select Year"
 msgstr "Seleccionar año"
+
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:212
+msgid "Selected files"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycLivableHomeContent.tsx:70
 msgid "Send a free, legally vetted letter to notify your landlord of repair issues"
@@ -3330,13 +3362,13 @@ msgid "timeline.copy.outdated.rent_increase_step.pref"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
-msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
+msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
-msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
+msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -3782,6 +3814,10 @@ msgstr ""
 msgid "timeline.copy.substantial_rehab_possible"
 msgstr ""
 
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:128
+msgid "This file type is not supported. Use JPEG, PNG, WebP, GIF, or PDF, or use Start scanning."
+msgstr ""
+
 #: src/Components/Pages/RentQuestions/RentQuestions.tsx:188
 msgid "This helps us determine if you are currently being overcharged."
 msgstr ""
@@ -4026,9 +4062,13 @@ msgstr "Tipo de hallazgo no compatible: {0}"
 msgid "Untitled rent history"
 msgstr ""
 
-#: src/Components/Pages/Home/Home.tsx:12
-#~ msgid "Upload your rent history"
-#~ msgstr ""
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:170
+msgid "Upload your rent history"
+msgstr ""
+
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:259
+msgid "Uploading your rent history… ({pagesUploaded} of {pagesTotal})"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:151
 msgid "Use JustFix’s eligibility screener and rent calculator to see if you have a legal right to renew your lease and to limited rent increases."
