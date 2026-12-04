@@ -16,6 +16,7 @@ import { historyResumePath } from "../../../utils/historyResumePath";
 import { analyzePath } from "../../../routes/analyzeRoutes";
 import { useScrollToTopWhen } from "../../../scroll";
 import { CameraAccessScreen } from "./CameraAccessScreen";
+import { FileUploadScreen } from "./FileUploadScreen";
 import { PreScanScreen } from "./PreScanScreen";
 import { ScannerInProgressScreen } from "./ScannerInProgressScreen";
 import { ScannerOverlay } from "./ScannerOverlay";
@@ -41,6 +42,7 @@ import type {
   ScannerLocationState,
   ScanReviewLocationState,
 } from "./scannerLocationState";
+import type { FileUploadFinalizeResult } from "./hooks/useFileUpload";
 import { useScannerHistoryCreate } from "./hooks/useScannerHistoryCreate";
 import { useDocumentScanner } from "./hooks/useDocumentScanner";
 
@@ -298,6 +300,38 @@ const Scanner: React.FC = () => {
     }
   };
 
+  const handleFileUploadFinalize = useCallback(
+    async ({ successCount, failedUploadCount }: FileUploadFinalizeResult) => {
+      failedUploadCountRef.current = failedUploadCount;
+      if (successCount === 0) {
+        clearScannerStepState();
+        setPhase("pre-scan");
+        failedUploadCountRef.current = 0;
+        return;
+      }
+
+      const result = await finalizeScanSession();
+      if (!result.ok) {
+        persistScanReviewStep();
+        navigateToScanReview({
+          failedUploadCount: failedUploadCountRef.current,
+          reviewError: result.error,
+        });
+      }
+    },
+    [finalizeScanSession, navigateToScanReview, setPhase]
+  );
+
+  const handleUploadFilesInstead = () => {
+    setFlowError(null);
+    setStartScanError(null);
+    setPhase("file-upload");
+  };
+
+  const handleFileUploadBack = () => {
+    setPhase("pre-scan");
+  };
+
   const handlePreScanBack = () => {
     navigate(analyzePath(i18n.locale, "account"));
   };
@@ -399,6 +433,7 @@ const Scanner: React.FC = () => {
           onSkipOrRescan={() => {
             setIsSkipOrRescanModalOpen(true);
           }}
+          onUploadFilesInstead={handleUploadFilesInstead}
           startDisabled={startDisabled}
           historyCreatePhase={historyCreatePhase}
           historyCreateError={historyCreateError}
@@ -406,6 +441,14 @@ const Scanner: React.FC = () => {
             scannerInitStatus === "idle" ? "pending" : scannerInitStatus
           }
           preScanError={preScanError}
+        />
+      )}
+
+      {showCapturePhases && phase === "file-upload" && historyId && (
+        <FileUploadScreen
+          historyId={historyId}
+          onBack={handleFileUploadBack}
+          onFinalize={handleFileUploadFinalize}
         />
       )}
 

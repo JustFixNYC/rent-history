@@ -12,16 +12,20 @@ Scan review and recovery live on the dedicated [`/scan-review` route](../ScanRev
 
 `Scanner.tsx` is the capture orchestrator. It renders one screen per `ScannerPhase`:
 
-| Phase           | Screen                                                                                       | Persisted?     |
-| --------------- | -------------------------------------------------------------------------------------------- | -------------- |
-| `pre-scan`      | `PreScanScreen` — tips + “Start scanning” (or “Skip or Re-scan” in post-compile return mode) | Default only   |
-| `camera-access` | `CameraAccessScreen` — permission instructions                                               | No (transient) |
-| `scanning`      | Dynamsoft UI + `ScannerInProgressScreen` + optional `ScannerOverlay`                         | No (transient) |
+| Phase           | Screen                                                                                                                         | Persisted?     |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------- |
+| `pre-scan`      | `PreScanScreen` — tips + “Start scanning” (or “Skip or Re-scan” in post-compile return mode) + optional “Upload files instead” | Default only   |
+| `file-upload`   | `FileUploadScreen` — dropzone, file list, Continue after review                                                                | No (transient) |
+| `camera-access` | `CameraAccessScreen` — permission instructions                                                                                 | No (transient) |
+| `scanning`      | Dynamsoft UI + `ScannerInProgressScreen` + optional `ScannerOverlay`                                                           | No (transient) |
 
 ```
 pre-scan ──Start──► scanning ──Done (count>0)──► finalize-scan ──► /compiling
-    ▲                    │                              │
-    │                    │ denied                     └── poll → findings-overview / report
+    │                    │                              │
+    ├──Upload files──► file-upload ──Continue──► convert → uploadScan → finalize-scan
+    │       ▲              │ (zero successful uploads) └──► back to pre-scan
+    │       └── Back       └── (partial/finalize failure) ──► /scan-review as for camera path
+    ▲                    │ denied
     └── camera-access ◄──┘
 
 /scan-review ──captureIntent──► /scanner ──Done──► finalize-scan ──► /compiling
@@ -39,12 +43,22 @@ On return visits, `useScannerBootstrapRestore` reads persisted step state (scope
 
 ## Capture pipeline
 
-1. **Dynamsoft** — `useDocumentScanner` lazy-inits `DocumentScanner` when entering scanning or handling a `ScannerCaptureIntent` auto-launch. Disposed on unmount.
+### Camera scan (Dynamsoft)
+
+1. **Dynamsoft** — `useDocumentScanner` lazy-inits `DocumentScanner` when entering scanning or handling a `ScannerCaptureIntent` auto-launch. Disposed on unmount. Pre-scan may still preload Dynamsoft for the “Start scanning” CTA; the upload path does **not** init Dynamsoft.
 2. **`onDocumentScanned`** — corrected JPEG blob uploaded via presigned S3 URL (`uploadScan` in `api/account/scanPresign.ts`). Key shape: `{profileId}/{historyId}/{uuid}.jpg`.
 3. **Finalize** — on Dynamsoft exit with `count > 0`, `POST /rh/history/finalize-scan` then navigate to `/{locale}/compiling` (or back to `/scan-review` on failure per capture intent).
 4. **Capture intent** — location state from `/scan-review` (`rescan`, `addMore`, `restart`) auto-launches Dynamsoft on mount.
 
 Dynamsoft renders inside shadow DOM. `scanner-overlay.ts` walks that tree to probe live-view visibility, patch the “Done (n)” button label for i18n, and detect camera-permission errors.
+
+### File upload (`file-upload` phase)
+
+1. **Pre-scan CTA** — “Upload files instead” is enabled when the rent-history record is ready (`historyCreatePhase === "ready"`), independent of Dynamsoft init state.
+2. **Selection** — `FileUploadScreen` accepts JPEG, PNG, WebP, GIF, and PDF (rejects HEIC). Caps: 10 pages after PDF expansion, 15 MB per file, 40 MB total selected bytes (`fileSelection.ts`).
+3. **Convert** — each accepted file is transcoded in the browser via `toJpegPages` (`pdfjs-dist` for PDFs; canvas encode at quality 0.85, PDF scale 2.0).
+4. **Upload** — `useFileUpload` converts then uploads sequentially with `uploadScan(key, jpegBlob, { retries: 1 })` using the same `.jpg` key shape as camera capture.
+5. **Finalize** — `handleFileUploadFinalize` mirrors Dynamsoft exit: zero successful uploads → pre-scan; one or more → `finalize-scan` then `/compiling`; finalize failure → `/scan-review` with `failedUploadCount` and persisted scan-review step state.
 
 ---
 
@@ -53,13 +67,17 @@ Dynamsoft renders inside shadow DOM. `scanner-overlay.ts` walks that tree to pro
 | File / folder                                       | Role                                                                              |
 | --------------------------------------------------- | --------------------------------------------------------------------------------- |
 | `Scanner.tsx`                                       | Phase state, capture lifecycle, finalize-scan, capture-intent auto-launch         |
-| `PreScanScreen.tsx`                                 | Pre-scan copy and tips; `postCompileReturn` variant                               |
+| `PreScanScreen.tsx`                                 | Pre-scan copy and tips; `postCompileReturn` variant; upload CTA                   |
+| `FileUploadScreen.tsx`                              | Dropzone, selection caps, Continue → convert/upload                               |
+| `hooks/useFileUpload.ts`                            | Sequential `toJpegPages` + `uploadScan`; finalize callback counts                 |
 | `SkipOrRescanModal/`                                | Skip vs full re-scan after returning from completed compiling page                |
 | `CameraAccessScreen.tsx`                            | Camera permission recovery                                                        |
 | `ScannerInProgressScreen.tsx`                       | Loading shell while Dynamsoft is active                                           |
 | `ScannerOverlay.tsx`                                | US-letter aspect-ratio guide portal over Dynamsoft live view                      |
 | `scannerLocationState.ts`                           | `ScannerCaptureIntent` and location-state types for scanner ↔ scan-review handoff |
-| `scannerTypes.ts`                                   | `ScannerPhase` union type (`pre-scan`, `camera-access`, `scanning`)               |
+| `scannerTypes.ts`                                   | `ScannerPhase` union (`pre-scan`, `file-upload`, `camera-access`, `scanning`)     |
+| `utils/scanUpload/toJpegPages.ts`                   | Browser transcode to JPEG blobs (images + PDF pages)                              |
+| `utils/scanUpload/fileSelection.ts`                 | Drop validation, page/slot/byte caps                                              |
 | `scannerFlowUtils.ts`                               | Auth/history guard + API error mapping                                            |
 | `scanner-overlay.ts`                                | Dynamsoft DOM helpers (visibility, labels, camera probe)                          |
 | `hooks/useDocumentScanner.ts`                       | Lazy Dynamsoft init, launch, dispose                                              |
@@ -86,6 +104,8 @@ Transient phases (`scanning`, `camera-access`) are not persisted. Unmount or tab
 | Dependency                   | Usage                            |
 | ---------------------------- | -------------------------------- |
 | `dynamsoft-document-scanner` | Camera capture UI                |
+| `react-dropzone`             | File upload dropzone             |
+| `pdfjs-dist`                 | PDF page count + rasterize       |
 | `@tanstack/react-query`      | Pipeline cache                   |
 | `@lingui/*`                  | Copy and Dynamsoft button labels |
 | `VITE_DYNAMSOFT_LICENSE_KEY` | Dynamsoft license (env)          |
@@ -94,13 +114,16 @@ Transient phases (`scanning`, `camera-access`) are not persisted. Unmount or tab
 
 ## Tests
 
-| File                                                      | Coverage                                                                                 |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `Scanner.test.tsx`                                        | Capture, finalize, overlay, capture-intent, bootstrap redirect, pipeline bootstrap error |
-| `api/account/hooks/scanPipelineBootstrapRestore.test.tsx` | Pipeline gate, redirect, error blocking, retry, `shouldBootstrapCompiling`               |
-| `PreScanScreen` / `SkipOrRescanModal`                     | Post-compile return mode and modal actions                                               |
-| `scannerFlowUtils.test.ts`                                | Context guard, error mapping                                                             |
-| `scanner-overlay.test.ts`                                 | DOM visibility helpers, label patching                                                   |
-| `../ScanReviewPage/ScanReviewPage.test.tsx`               | Scan-review finalize, callouts, bootstrap restore                                        |
+| File                                                        | Coverage                                                                                                             |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `Scanner.test.tsx`                                          | Capture, finalize, overlay, capture-intent, bootstrap redirect, pipeline bootstrap error, file-upload finalize paths |
+| `PreScanScreen.test.tsx`                                    | Upload CTA; enabled when history ready; post-compile upload + Skip or Re-scan                                        |
+| `FileUploadScreen.test.tsx` / `hooks/useFileUpload.test.ts` | Dropzone UI, validation, sequential upload hook                                                                      |
+| `utils/scanUpload/toJpegPages.test.ts`                      | Transcode caps and PDF/image encoding                                                                                |
+| `api/account/hooks/scanPipelineBootstrapRestore.test.tsx`   | Pipeline gate, redirect, error blocking, retry, `shouldBootstrapCompiling`                                           |
+| `SkipOrRescanModal`                                         | Post-compile return modal actions                                                                                    |
+| `scannerFlowUtils.test.ts`                                  | Context guard, error mapping                                                                                         |
+| `scanner-overlay.test.ts`                                   | DOM visibility helpers, label patching                                                                               |
+| `../ScanReviewPage/ScanReviewPage.test.tsx`                 | Scan-review finalize, callouts, bootstrap restore                                                                    |
 
 Route registration: `src/App.tsx` (`path="scanner"`). Route protection: `App.route-protection.test.tsx`.
