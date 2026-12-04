@@ -72,7 +72,7 @@
   }
 
   &__dropzone-hint {
-    @include jfcl.body_small_mobile;
+    @include jfcl.small_text_mobile;
     color: jfcl.$GREY_600;
     margin: 0;
   }
@@ -113,7 +113,7 @@
   }
 
   &__file-type {
-    @include jfcl.body_small_mobile;
+    @include jfcl.small_text_mobile;
     color: jfcl.$GREY_600;
     margin: 0;
   }
