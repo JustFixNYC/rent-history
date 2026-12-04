@@ -206,11 +206,6 @@ export type RhReportPropertyAddress = Schemas["RhReportPropertyAddress"];
 
 export type RhTimelineItem = Schemas["RhTimelineItem"];
 
-export type RhRunAnalysisRequestRequest =
-  Schemas["RhRunAnalysisRequestRequest"];
-
-export type RhRunAnalysisResponse = Schemas["RhRunAnalysisResponse"];
-
 /** `GET /rh/history/scan-pipeline-status` response. */
 export type RhScanPipelineStatusResponse =
   Schemas["RhScanPipelineStatusResponse"];

@@ -10,7 +10,6 @@ export type DestabPrehstpaViolFields = {
   maxRent: number;
   leaseTerm: string;
   unexplainedAmount: number;
-  iaiAmount: number;
   previousTenancyYears: number;
   vacancyLongevityBonusPct: number;
   rentAfterBonus: number;
@@ -34,7 +33,6 @@ export function getDestabPrehstpaViolFields(
       data.unexplained_amount,
       "unexplained_amount"
     ),
-    iaiAmount: requireTimelineField(data.iai_amount, "iai_amount"),
     previousTenancyYears: requireTimelineField(
       data.previous_tenancy_years,
       "previous_tenancy_years"

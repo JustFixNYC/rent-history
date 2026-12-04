@@ -9,7 +9,6 @@ import {
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import * as findingsReviewHooks from "../../../api/account/hooks/findingsReview";
 import * as sampleDataHooks from "../../../api/account/hooks/sampleData";
 import * as rhSessionStorage from "../../../session/rhSessionStorage";
 
@@ -45,8 +44,6 @@ vi.mock("../../../session/rhSessionStorage", async () => {
     setRhHistoryId: vi.fn(),
   };
 });
-
-vi.mock("../../../api/account/hooks/findingsReview");
 
 vi.mock("../../../api/account/hooks/sampleData", async () => {
   const actual = await vi.importActual<
@@ -186,15 +183,6 @@ describe("SampleDataCatalogPage", () => {
       mutateAsync: applyMutateAsync,
       isPending: false,
     } as unknown as ReturnType<typeof sampleDataHooks.useApplyRhSampleScenario>);
-
-    vi.mocked(findingsReviewHooks.useRunRhAnalysis).mockReturnValue({
-      mutate: vi.fn((_vars, options?: { onSuccess?: () => void }) =>
-        options?.onSuccess?.()
-      ),
-      isPending: false,
-      isError: false,
-      error: null,
-    } as unknown as ReturnType<typeof findingsReviewHooks.useRunRhAnalysis>);
   });
 
   afterEach(() => {
@@ -282,6 +270,14 @@ describe("SampleDataCatalogPage", () => {
     });
 
     fireEvent.click(screen.getByRole("button", { name: /run analysis/i }));
+
+    await waitFor(() => {
+      expect(applyMutateAsync).toHaveBeenCalledWith({
+        accessToken: TEST_ACCESS_TOKEN,
+        historyId: TEST_HISTORY_ID,
+        run_analysis: true,
+      });
+    });
 
     await waitFor(() => {
       expect(navigateMock).toHaveBeenCalledWith(

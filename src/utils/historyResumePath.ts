@@ -22,7 +22,6 @@ const RESUME_SUBPATH_BY_STEP: Partial<Record<LastStepReached, string>> = {
   FINDINGS_OVERVIEW: "findings-overview",
   FINDINGS_REVIEW: "findings-review",
   REPORT: "report",
-  REPORT_GENERATION: "report",
 };
 
 /** Fallback for histories with no (or an earlier) recorded step. */

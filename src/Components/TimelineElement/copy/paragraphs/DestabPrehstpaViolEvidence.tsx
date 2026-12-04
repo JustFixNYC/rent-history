@@ -265,7 +265,7 @@ export const DestabPrehstpaViolEvidence = ({
       <IaiPossibleStep {...fields} />
       <IaiExplanationBullets
         unexplainedAmount={fields.unexplainedAmount}
-        iaiAmount={fields.iaiAmount}
+        iaiAmount={fields.unexplainedAmount}
       />
       {showOtherExplanations ? <OtherExplanationsSection {...fields} /> : null}
     </>
