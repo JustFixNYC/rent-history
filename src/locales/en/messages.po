@@ -321,6 +321,11 @@ msgstr "[were violations found]"
 msgid "{0} buildings"
 msgstr "{0} buildings"
 
+#. placeholder {0}: selectionSummary.pageCount
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:179
+msgid "{0} of {MAX_SCAN_PAGE_SLOTS} pages selected"
+msgstr "{0} of {MAX_SCAN_PAGE_SLOTS} pages selected"
+
 #. placeholder {0}: history.apartment
 #: src/Components/Pages/AccountPage/AccountPage.tsx:101
 msgid "{address}, Apt {0}"
@@ -549,6 +554,10 @@ msgstr "According to the <0/> for {leaseTerm} leases in {findingYear}, the landl
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:100
 #~ msgid "Add missing pages"
 #~ msgstr "Add missing pages"
+
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:173
+msgid "Add photos or PDFs of each page of your rent history document. We convert them to JPEG before uploading."
+msgstr "Add photos or PDFs of each page of your rent history document. We convert them to JPEG before uploading."
 
 #: src/Components/Pages/Report/ReportEmailForm.tsx:240
 msgid "Add recipients"
@@ -933,6 +942,10 @@ msgstr "Check your eligibility"
 msgid "Check your phone for a resume link."
 msgstr "Check your phone for a resume link."
 
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:199
+msgid "Checking files…"
+msgstr "Checking files…"
+
 #: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:36
 msgid "Checking scan quality"
 msgstr "Checking scan quality"
@@ -1021,6 +1034,7 @@ msgid "Content TBD"
 msgstr "Content TBD"
 
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:253
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:274
 #: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:258
 msgid "Continue"
 msgstr "Continue"
@@ -1151,6 +1165,10 @@ msgstr "Don’t have your rent history?"
 #: src/Components/Pages/Report/Report.tsx:187
 #~ msgid "Download report"
 #~ msgstr "Download report"
+
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:201
+msgid "Drag files here, or tap to browse"
+msgstr "Drag files here, or tap to browse"
 
 #: src/Components/DynamsoftDemo/DynamsoftDemo.tsx:13
 #~ msgid "Dynamsoft"
@@ -1415,7 +1433,7 @@ msgstr "Gather your records"
 msgid "Geosearch is temporarily unavailable. Try again in a moment."
 msgstr "Geosearch is temporarily unavailable. Try again in a moment."
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:61
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:68
 msgid "Get ready to scan your rent history"
 msgstr "Get ready to scan your rent history"
 
@@ -1824,6 +1842,10 @@ msgstr "It may help to have your lease, rent history, payment records, and any o
 msgid "J51 expiration"
 msgstr "J51 expiration"
 
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:205
+msgid "JPEG, PNG, WebP, GIF, or PDF up to 15 MB each"
+msgstr "JPEG, PNG, WebP, GIF, or PDF up to 15 MB each"
+
 #: src/Components/Pages/Landing/Landing.tsx:170
 #: src/Components/Pages/PageLayout/Footer.tsx:101
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycResourcesContent.tsx:44
@@ -2078,7 +2100,7 @@ msgstr "Loading scan previews…"
 msgid "Loading scan status…"
 msgstr "Loading scan status…"
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:99
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:106
 msgid "Loading scanner…"
 msgstr "Loading scanner…"
 
@@ -2152,7 +2174,7 @@ msgstr "Major Capital Improvement"
 #~ msgid "Make sure the room is well-lit and that the document is fully in frame."
 #~ msgstr "Make sure the room is well-lit and that the document is fully in frame."
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:12
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:14
 msgid "Make sure the room is well-lit and that the document is fully visible."
 msgstr "Make sure the room is well-lit and that the document is fully visible."
 
@@ -2343,7 +2365,7 @@ msgstr "Not sure if you’ve been overcharged?"
 msgid "Not sure if your apartment is rent stabilized?"
 msgstr "Not sure if your apartment is rent stabilized?"
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:70
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:77
 msgid "Not sure what a rent history document looks like?"
 msgstr "Not sure what a rent history document looks like?"
 
@@ -2533,7 +2555,7 @@ msgstr "Phase 2: Take formal action"
 msgid "Phone number (required)"
 msgstr "Phone number (required)"
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:11
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:13
 msgid "Place each page on a flat surface and flatten any folds or curls as much as possible."
 msgstr "Place each page on a flat surface and flatten any folds or curls as much as possible."
 
@@ -2660,7 +2682,7 @@ msgstr "Preferential rent not offered"
 msgid "findings.PREFRENT_421A.intro.title"
 msgstr "Preferential rent offered during initial year of this building's participation in 421a tax program."
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:94
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:101
 msgid "Preparing your rent history record…"
 msgstr "Preparing your rent history record…"
 
@@ -2725,8 +2747,14 @@ msgstr "Receive your rent history by mail. Take the first step to learning about
 #~ msgstr "Recommended"
 
 #: src/Components/Pages/Report/ReportEmailForm.tsx:222
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:231
 msgid "Remove"
 msgstr "Remove"
+
+#. placeholder {0}: entry.file.name
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:229
+msgid "Remove {0}"
+msgstr "Remove {0}"
 
 #: src/Components/Pages/ReviewEditData/ReviewEditData.tsx:62
 msgid "Rent History Analyzer"
@@ -2770,7 +2798,7 @@ msgstr "Rent-stabilized buildings in NYC"
 msgid "Rent-stabilized units"
 msgstr "Rent-stabilized units"
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:14
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:16
 msgid "Repeat for each page. Then tap \"Done\" to continue."
 msgstr "Repeat for each page. Then tap \"Done\" to continue."
 
@@ -2940,7 +2968,7 @@ msgstr "Scan your rent history with your phone"
 #~ msgid "ScanBot Demo"
 #~ msgstr "ScanBot Demo"
 
-#: src/Components/Pages/Scanner/Scanner.tsx:202
+#: src/Components/Pages/Scanner/Scanner.tsx:204
 msgid "Scanner is still loading. Please wait a moment and try again."
 msgstr "Scanner is still loading. Please wait a moment and try again."
 
@@ -2999,6 +3027,10 @@ msgstr "Select Apt Stat"
 msgid "Select Year"
 msgstr "Select Year"
 
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:212
+msgid "Selected files"
+msgstr "Selected files"
+
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycLivableHomeContent.tsx:70
 msgid "Send a free, legally vetted letter to notify your landlord of repair issues"
 msgstr "Send a free, legally vetted letter to notify your landlord of repair issues"
@@ -3037,7 +3069,7 @@ msgstr "Site navigation"
 msgid "Skip"
 msgstr "Skip"
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:119
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:139
 msgid "Skip or Re-scan"
 msgstr "Skip or Re-scan"
 
@@ -3110,7 +3142,7 @@ msgid "Start review"
 msgstr "Start review"
 
 #: src/Components/Pages/Scanner/CameraAccessScreen.tsx:86
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:119
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:140
 msgid "Start scanning"
 msgstr "Start scanning"
 
@@ -3745,6 +3777,10 @@ msgstr "This ensures that housing remains affordable and equitable for all resid
 msgid "timeline.copy.substantial_rehab_possible"
 msgstr "This exemption could be illegal. One way that this could have happened legally is if the landlord can prove a <0/> was done to the apartment or building."
 
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:128
+msgid "This file type is not supported. Use JPEG, PNG, WebP, GIF, or PDF, or use Start scanning."
+msgstr "This file type is not supported. Use JPEG, PNG, WebP, GIF, or PDF, or use Start scanning."
+
 #: src/Components/Pages/RentQuestions/RentQuestions.tsx:188
 msgid "This helps us determine if you are currently being overcharged."
 msgstr "This helps us determine if you are currently being overcharged."
@@ -3811,7 +3847,7 @@ msgstr "This tool was created by JustFix, in collaboration with leading rent his
 msgid "Timeline of events"
 msgstr "Timeline of events"
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:80
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:87
 msgid "Tips for a successful scan"
 msgstr "Tips for a successful scan"
 
@@ -3879,7 +3915,7 @@ msgstr "Unable to confirm your last registration year. Please try again."
 msgid "Unable to create your rent history record. Please try again."
 msgstr "Unable to create your rent history record. Please try again."
 
-#: src/Components/Pages/Scanner/Scanner.tsx:140
+#: src/Components/Pages/Scanner/Scanner.tsx:142
 msgid "Unable to finalize scan. Please try again."
 msgstr "Unable to finalize scan. Please try again."
 
@@ -3912,9 +3948,9 @@ msgstr "Unable to load the scanner. Please refresh the page and try again."
 msgid "Unable to load your report. Please try again."
 msgstr "Unable to load your report. Please try again."
 
-#: src/Components/Pages/Scanner/Scanner.tsx:235
-#: src/Components/Pages/Scanner/Scanner.tsx:265
-#: src/Components/Pages/Scanner/Scanner.tsx:293
+#: src/Components/Pages/Scanner/Scanner.tsx:237
+#: src/Components/Pages/Scanner/Scanner.tsx:267
+#: src/Components/Pages/Scanner/Scanner.tsx:295
 msgid "Unable to open the scanner. Please try again."
 msgstr "Unable to open the scanner. Please try again."
 
@@ -3926,7 +3962,7 @@ msgstr "Unable to open the scanner. Please try again."
 msgid "Unable to resend code right now. Please try again."
 msgstr "Unable to resend code right now. Please try again."
 
-#: src/Components/Pages/Scanner/Scanner.tsx:335
+#: src/Components/Pages/Scanner/Scanner.tsx:369
 msgid "Unable to restart scanning. Please try again."
 msgstr "Unable to restart scanning. Please try again."
 
@@ -3989,9 +4025,17 @@ msgstr "Unsupported finding type: {0}"
 msgid "Untitled rent history"
 msgstr "Untitled rent history"
 
-#: src/Components/Pages/Home/Home.tsx:12
-#~ msgid "Upload your rent history"
-#~ msgstr "Upload your rent history"
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:129
+msgid "Upload files instead"
+msgstr "Upload files instead"
+
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:170
+msgid "Upload your rent history"
+msgstr "Upload your rent history"
+
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:259
+msgid "Uploading your rent history… ({pagesUploaded} of {pagesTotal})"
+msgstr "Uploading your rent history… ({pagesUploaded} of {pagesTotal})"
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:151
 msgid "Use JustFix’s eligibility screener and rent calculator to see if you have a legal right to renew your lease and to limited rent increases."
@@ -4284,7 +4328,7 @@ msgstr "When a building is substantially rehabilitated, its apartments can becom
 msgid "When tenants come together, we have power. Tenants across our state are forming tenant unions to fight back. If you're interested in organizing a tenant union with your neighbors, fill out this form to get support from a tenant group near you."
 msgstr "When tenants come together, we have power. Tenants across our state are forming tenant unions to fight back. If you're interested in organizing a tenant union with your neighbors, fill out this form to get support from a tenant group near you."
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:13
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:15
 msgid "When your camera recognizes the page, it will take a photo automatically."
 msgstr "When your camera recognizes the page, it will take a photo automatically."
 
@@ -4541,7 +4585,7 @@ msgstr "You told us your document goes through <0>{declaredLastRegYear}</0>, but
 msgid "You'll need to enter your phone number to access your reports again."
 msgstr "You'll need to enter your phone number to access your reports again."
 
-#: src/Components/Pages/Scanner/PreScanScreen.tsx:64
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:71
 msgid "You'll take a picture of each individual page of your rent history document."
 msgstr "You'll take a picture of each individual page of your rent history document."
 
