@@ -30,7 +30,7 @@ capture failure from /scanner ──► /scan-review (launch/upload failure stat
 2. **Poll** — `useScanReview` polls `GET …/scan-review` until ready or accept-partial timeout.
 3. **Thumbnails** — presigned download URLs via `useScanReviewPageImages`.
 4. **Finalize** — `POST /rh/history/finalize-scan` on **Next**, then navigate to `/{locale}/compiling`.
-5. **Capture handoff** — all rescan CTAs call `navigateToPreScan` (clears step state, navigates to `/${locale}/scanner`). Successful capture returns here or goes to `/compiling`. Server dedupes on re-finalize; **no delete API calls**.
+5. **Capture handoff** — rescan CTAs call `navigateToPreScan` (clears step state, navigates to `/${locale}/scanner`). Full-document recovery (`combinedFullRescan`, `allNeedsRescan`, `totalFailure`) first calls `POST /rh/history/delete-all-scanned-pages`, invalidates `scanPipelineStatus`, then navigates. Partial and incremental paths navigate only (no delete).
 
 ---
 
@@ -83,18 +83,18 @@ See `SCAN_REVIEW_MODE_REFERENCE` in `scanReviewModes.ts` for semantic mode condi
 
 ---
 
-## Re-scan invariant (no delete)
+## Re-scan invariant
 
-All rescan CTAs navigate to pre-scan and relaunch Dynamsoft. The client does **not** call `DELETE …/pages` or `DELETE …/pages/all`. Server dedupe handles overlapping uploads on re-finalize.
+Full-document recovery clears server-side page rows before re-capture; partial and incremental paths do not delete. All successful handoffs use `navigateToPreScan` and relaunch Dynamsoft.
 
-| Entry screen / flow phase                 | Pre-scan action                             | `expectedPageCount`     |
-| ----------------------------------------- | ------------------------------------------- | ----------------------- |
-| `partialPageErrors`                       | `navigateToPreScan` — re-scan flagged pages | Unchanged (server-side) |
-| `totalFailure`                            | `navigateToPreScan` — full re-scan          | Cleared via step state  |
-| `combinedFullRescan`                      | `navigateToPreScan` — full re-scan          | Cleared via step state  |
-| `allNeedsRescan`                          | `navigateToPreScan` — full re-scan          | Cleared via step state  |
-| `incrementalFlow` / `warningYearMismatch` | `navigateToPreScan` — add pages             | Unchanged               |
-| Post-compile Restart (`/scanner`)         | Launches Dynamsoft directly                 | Unchanged               |
+| Entry screen / flow phase                 | Pre-scan action                                                       | `expectedPageCount`     |
+| ----------------------------------------- | --------------------------------------------------------------------- | ----------------------- |
+| `partialPageErrors`                       | `navigateToPreScan` — re-scan flagged pages (no delete)               | Unchanged (server-side) |
+| `totalFailure`                            | `deleteAllRhScannedPages` → invalidate pipeline → `navigateToPreScan` | Cleared via step state  |
+| `combinedFullRescan`                      | `deleteAllRhScannedPages` → invalidate pipeline → `navigateToPreScan` | Cleared via step state  |
+| `allNeedsRescan`                          | `deleteAllRhScannedPages` → invalidate pipeline → `navigateToPreScan` | Cleared via step state  |
+| `incrementalFlow` / `warningYearMismatch` | `navigateToPreScan` — add pages (no delete)                           | Unchanged               |
+| Post-compile Restart (`/scanner`)         | Launches Dynamsoft directly (no delete under `ScanReviewPage`)        | Unchanged               |
 
 Non-pipeline entry paths (`showLaunchFailure`, upload failures, etc.) route to `unknownError` recovery ("Come back later" → `/account`).
 
@@ -124,17 +124,17 @@ Written when entering scan-review from `needs_rescan`, launch failure during res
 
 ## Tests
 
-| File                                                      | Coverage                                                                                             |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `scanReviewScreenState.test.ts`                           | Resolver priority, all entry screens, label helpers, recovery config                                 |
-| `ScanReviewRecoveryScreen.test.tsx`                       | Recovery copy, primary/secondary CTAs, pending/error states                                          |
-| `ScanReviewPage.test.tsx`                                 | Entry routing, rescan navigation (no delete), bootstrap error, incremental/combined/recovery screens |
-| `ScanReviewFlow.test.tsx`                                 | Year step, confirm match/mismatch, reg_year callout, incremental rescan                              |
-| `ScanReviewRescanCallout.test.tsx`                        | Page marker and year coverage callout variants                                                       |
-| `api/account/hooks/scanPipelineBootstrapRestore.test.tsx` | Pipeline gate, redirect, error blocking, retry                                                       |
-| `Scanner.test.tsx`                                        | Post-compile re-scan without delete, finalize lifecycle, bootstrap                                   |
-| `CompilingWaitingPage.test.tsx`                           | Milestones, FlowNav on complete, failed → unknown recovery                                           |
-| `scanPipelineStatus.test.tsx`                             | Poll behavior, no auto-navigate on complete, `needs_rescan` redirect                                 |
+| File                                                      | Coverage                                                                                            |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `scanReviewScreenState.test.ts`                           | Resolver priority, all entry screens, label helpers, recovery config                                |
+| `ScanReviewRecoveryScreen.test.tsx`                       | Recovery copy, primary/secondary CTAs, pending/error states                                         |
+| `ScanReviewPage.test.tsx`                                 | Entry routing, full vs partial rescan (delete-all), delete failure, bootstrap, incremental/recovery |
+| `ScanReviewFlow.test.tsx`                                 | Year step, confirm match/mismatch, reg_year callout, incremental rescan                             |
+| `ScanReviewRescanCallout.test.tsx`                        | Page marker and year coverage callout variants                                                      |
+| `api/account/hooks/scanPipelineBootstrapRestore.test.tsx` | Pipeline gate, redirect, error blocking, retry                                                      |
+| `Scanner.test.tsx`                                        | Post-compile re-scan without delete, finalize lifecycle, bootstrap                                  |
+| `CompilingWaitingPage.test.tsx`                           | Milestones, FlowNav on complete, failed → unknown recovery                                          |
+| `scanPipelineStatus.test.tsx`                             | Poll behavior, no auto-navigate on complete, `needs_rescan` redirect                                |
 
 Route registration: `src/App.tsx` (`path="scan-review"`). Route protection: `App.route-protection.test.tsx`.
 
@@ -143,7 +143,7 @@ Route registration: `src/App.tsx` (`path="scan-review"`). Route protection: `App
 ## Complexity budget (post-refactor)
 
 - Fewer scan-review mode symbols (`errorsAndWarning` removed; combined/all-needs/unknown are entry screens)
-- Zero `deleteRhScannedPages` / `deleteAllRhScannedPages` references under `Scanner/` and `ScanReviewPage/`
+- `deleteAllRhScannedPages` only on full-document rescan CTAs in `ScanReviewPage/`; zero delete refs under `Scanner/`; partial/incremental stay delete-free
 - `useScanPipelineStatus` has one navigation side-effect (`needs_rescan` redirect only)
 - New UI surface area = 1 component file (`ScanReviewRecoveryScreen`) + resolver config objects
 - No new dependencies or global state

@@ -83,6 +83,9 @@ vi.mock("../../../api/account/api", async () => {
       .fn()
       .mockResolvedValue(defaultPipelineResponse),
     confirmRhHistoryLastRegYear: vi.fn(),
+    deleteAllRhScannedPages: vi
+      .fn()
+      .mockResolvedValue({ history_id: testHistoryId }),
   };
 });
 
@@ -114,7 +117,8 @@ const renderScanReview = (options?: {
   i18n.load("en", {});
   i18n.activate("en");
   const queryClient = createTestQueryClient();
-  return render(
+  const invalidateQueriesSpy = vi.spyOn(queryClient, "invalidateQueries");
+  const view = render(
     <QueryClientProvider client={queryClient}>
       <MemoryRouter
         initialEntries={options?.initialEntries ?? ["/en/analyze/scan-review"]}
@@ -125,6 +129,7 @@ const renderScanReview = (options?: {
       </MemoryRouter>
     </QueryClientProvider>
   );
+  return { ...view, invalidateQueriesSpy };
 };
 
 describe("ScanReviewPage error states", () => {
@@ -358,9 +363,10 @@ describe("ScanReviewPage rescan CTAs", () => {
         replace: true,
       });
     });
+    expect(accountApi.deleteAllRhScannedPages).not.toHaveBeenCalled();
   });
 
-  it("navigates to pre-scan on combined recovery rescan CTA", async () => {
+  it("deletes all pages then navigates on combined recovery rescan CTA", async () => {
     vi.mocked(accountApi.getRhHistoryScanPipelineStatus).mockResolvedValue({
       ...needsRescanPipelineResponse,
       early_validation: {
@@ -374,7 +380,7 @@ describe("ScanReviewPage rescan CTAs", () => {
       },
     });
 
-    renderScanReview();
+    const { invalidateQueriesSpy } = renderScanReview();
 
     await waitFor(() => {
       expect(
@@ -385,13 +391,87 @@ describe("ScanReviewPage rescan CTAs", () => {
     fireEvent.click(screen.getByRole("button", { name: "Re-scan document" }));
 
     await waitFor(() => {
+      expect(accountApi.deleteAllRhScannedPages).toHaveBeenCalledWith(
+        "access-token",
+        historyId
+      );
+      expect(invalidateQueriesSpy).toHaveBeenCalled();
       expect(navigateMock).toHaveBeenCalledWith("/en/analyze/scanner", {
         replace: true,
       });
     });
   });
 
-  it("navigates to pre-scan on total failure rescan CTA", async () => {
+  it("deletes all pages then navigates on total failure rescan CTA", async () => {
+    vi.mocked(accountApi.getRhHistoryScanPipelineStatus).mockResolvedValue({
+      ...needsRescanPipelineResponse,
+      early_validation: {
+        passed: false,
+        missing_page_numbers: [],
+        pages_needing_rescan: [],
+        scanned_max_reg_year: 2020,
+        warnings: [],
+      },
+    });
+
+    const { invalidateQueriesSpy } = renderScanReview();
+
+    await waitFor(() => {
+      expect(screen.getByTestId("scan-review-total-error")).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Re-scan document" }));
+
+    await waitFor(() => {
+      expect(accountApi.deleteAllRhScannedPages).toHaveBeenCalledWith(
+        "access-token",
+        historyId
+      );
+      expect(invalidateQueriesSpy).toHaveBeenCalled();
+      expect(navigateMock).toHaveBeenCalledWith("/en/analyze/scanner", {
+        replace: true,
+      });
+    });
+  });
+
+  it("deletes all pages then navigates on all-needs-rescan primary CTA", async () => {
+    vi.mocked(accountApi.getRhHistoryScanPipelineStatus).mockResolvedValue({
+      ...needsRescanPipelineResponse,
+      early_validation: {
+        passed: false,
+        missing_page_numbers: [],
+        pages_needing_rescan: [{ id: 7, page_number: null }],
+        scanned_max_reg_year: null,
+        warnings: [],
+      },
+    });
+
+    const { invalidateQueriesSpy } = renderScanReview();
+
+    await waitFor(() => {
+      expect(
+        screen.getByTestId("scan-review-recovery-allNeedsRescan")
+      ).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Re-scan document" }));
+
+    await waitFor(() => {
+      expect(accountApi.deleteAllRhScannedPages).toHaveBeenCalledWith(
+        "access-token",
+        historyId
+      );
+      expect(invalidateQueriesSpy).toHaveBeenCalled();
+      expect(navigateMock).toHaveBeenCalledWith("/en/analyze/scanner", {
+        replace: true,
+      });
+    });
+  });
+
+  it("shows rescan error and does not navigate when delete-all fails", async () => {
+    vi.mocked(accountApi.deleteAllRhScannedPages).mockRejectedValue(
+      new Error("network error")
+    );
     vi.mocked(accountApi.getRhHistoryScanPipelineStatus).mockResolvedValue({
       ...needsRescanPipelineResponse,
       early_validation: {
@@ -412,10 +492,11 @@ describe("ScanReviewPage rescan CTAs", () => {
     fireEvent.click(screen.getByRole("button", { name: "Re-scan document" }));
 
     await waitFor(() => {
-      expect(navigateMock).toHaveBeenCalledWith("/en/analyze/scanner", {
-        replace: true,
-      });
+      expect(
+        screen.getByTestId("scan-review-rescan-error")
+      ).toBeInTheDocument();
     });
+    expect(navigateMock).not.toHaveBeenCalled();
   });
 
   it("navigates to account on unknown recovery come-back-later CTA", async () => {
@@ -651,6 +732,7 @@ describe("ScanReviewPage incremental flow", () => {
         replace: true,
       });
     });
+    expect(accountApi.deleteAllRhScannedPages).not.toHaveBeenCalled();
   });
 
   it("skips year dropdown when pipeline has declared_last_reg_year set", async () => {

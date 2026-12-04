@@ -2096,7 +2096,7 @@ msgstr "Loading map data…"
 msgid "Loading scan previews…"
 msgstr "Loading scan previews…"
 
-#: src/Components/Pages/ScanReviewPage/ScanReviewPage.tsx:94
+#: src/Components/Pages/ScanReviewPage/ScanReviewPage.tsx:133
 msgid "Loading scan status…"
 msgstr "Loading scan status…"
 
@@ -3325,13 +3325,13 @@ msgid "timeline.copy.outdated.rent_increase_step.pref"
 msgstr "The <0/> listed in your rent history increased from {formattedPrevious} in {yearLastRegistered} to {formattedCurrent} in {rentAnswerYear}, based on what you let us know."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
-msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
+msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
 msgstr "The apartment is <0/> from {gapStartYear} onward."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
-msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
+msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
 msgstr "The apartment is <0/> from {gapStartYear} onward."
 
 #. js-lingui-explicit-id
@@ -3902,6 +3902,10 @@ msgstr "Too many invalid attempts. Request a new code."
 #: src/Components/scanFlow/BootstrapPipelineErrorCallout.tsx:36
 msgid "Try again"
 msgstr "Try again"
+
+#: src/Components/Pages/ScanReviewPage/ScanReviewPage.tsx:97
+msgid "Unable to clear prior scans. Please try again."
+msgstr "Unable to clear prior scans. Please try again."
 
 #: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:210
 msgid "Unable to confirm your last registration year. Please try again."
