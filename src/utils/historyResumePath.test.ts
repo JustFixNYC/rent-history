@@ -30,6 +30,20 @@ describe("historyResumePath", () => {
     ).toBe("/en/analyze/sample-data/destab_viol_prehstpa");
   });
 
+  it("maps COMPILING to the compiling route", () => {
+    expect(historyResumePath("en", "COMPILING")).toBe("/en/analyze/compiling");
+  });
+
+  it("maps SCAN_REVIEW to the scan-review route", () => {
+    expect(historyResumePath("en", "SCAN_REVIEW")).toBe(
+      "/en/analyze/scan-review"
+    );
+  });
+
+  it("maps REPORT to the report route", () => {
+    expect(historyResumePath("en", "REPORT")).toBe("/en/analyze/report");
+  });
+
   it("falls back to confirm-address for null or unknown steps", () => {
     expect(
       historyResumePath("en", {
@@ -43,5 +57,6 @@ describe("historyResumePath", () => {
         sample_scenario_id: null,
       })
     ).toBe("/es/analyze/confirm-address");
+    expect(historyResumePath("en", null)).toBe("/en/analyze/confirm-address");
   });
 });
