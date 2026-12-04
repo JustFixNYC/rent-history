@@ -1,133 +1,99 @@
-import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useState, useEffect, useMemo } from "react";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
-import { Button } from "@justfixnyc/component-library";
+import { useNavigate } from "react-router-dom";
 
-import {
-  createRhHistoryReportPdf,
-  downloadRhHistoryReportPdf,
-  isAccountApiError,
-} from "../../../api/account";
 import type { ReportPdfLocale } from "../../../api/account";
+import { useRhReportContent } from "../../../api/account/hooks/reportContent";
 import {
   getRhAuthSession,
   getRhHistoryId,
 } from "../../../session/rhSessionStorage";
-import { AnalysisFlowProgress } from "../../AnalysisFlowProgress/AnalysisFlowProgress";
-import { buildReportPdfRequest } from "./ReportPDF";
-import {
-  ReportEmailForm,
-  type ReportEmailFormOutcome,
-} from "./ReportEmailForm";
+import type { ReportEmailFormOutcome } from "./ReportEmailForm";
+import { ReportEmailModal } from "./ReportEmailModal";
+import { formatReportAddressFromApi } from "./formatReportAddressFromApi";
+import { reportContentRedirectStep } from "./reportContentRedirect";
+import { ReportHeroSection } from "./ReportHeroSection";
+import { ReportInlineDisclaimer } from "./ReportInlineDisclaimer";
+import { ReportNextStepsSection } from "./ReportNextStepsSection";
+import { ReportTakeawaysSection } from "./ReportTakeawaysSection";
+import { ReportTimelineSection } from "./ReportTimelineSection";
+import { rhTimelineItemsToTimelineItems } from "./toTimelineItems";
 import "./Report.scss";
-
-const REPORT_PDF_FILENAME = "rent-history-report.pdf";
 
 const toReportPdfLocale = (locale: string): ReportPdfLocale =>
   locale === "es" ? "es" : "en";
 
-const triggerBlobDownload = (blob: Blob, filename: string) => {
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement("a");
-  anchor.href = url;
-  anchor.download = filename;
-  anchor.click();
-  URL.revokeObjectURL(url);
-};
-
 const Report: React.FC = () => {
   const { i18n, _ } = useLingui();
+  const navigate = useNavigate();
   const session = getRhAuthSession();
   const historyId = getRhHistoryId();
   const accessToken = session?.accessToken;
 
-  const [pageError, setPageError] = useState<string | null>(null);
+  const [emailModalOpen, setEmailModalOpen] = useState(false);
   const [emailStatusMessage, setEmailStatusMessage] = useState<string | null>(
     null
   );
   const [emailStatusTone, setEmailStatusTone] = useState<"success" | "error">(
     "success"
   );
-  const [canDownload, setCanDownload] = useState(false);
 
-  const generateMutation = useMutation({
-    mutationFn: ({
-      token,
-      body,
-    }: {
-      token: string;
-      body: ReturnType<typeof buildReportPdfRequest>;
-    }) => createRhHistoryReportPdf(token, body),
-    onSuccess: (data) => {
-      setPageError(null);
-      setCanDownload(data.has_report_pdf);
-    },
+  const reportContentQuery = useRhReportContent({
+    accessToken,
+    historyId: historyId ?? undefined,
+    enabled: Boolean(accessToken && historyId),
   });
 
-  const downloadMutation = useMutation({
-    mutationFn: ({ token, id }: { token: string; id: string }) =>
-      downloadRhHistoryReportPdf(token, id),
-    onSuccess: (blob) => {
-      setPageError(null);
-      triggerBlobDownload(blob, REPORT_PDF_FILENAME);
-    },
-  });
+  const redirectPath = useMemo(
+    () =>
+      reportContentQuery.isError
+        ? reportContentRedirectStep(i18n.locale, reportContentQuery.error)
+        : null,
+    [i18n.locale, reportContentQuery.error, reportContentQuery.isError]
+  );
 
-  const isGenerating = generateMutation.isPending;
-  const isDownloading = downloadMutation.isPending;
-
-  const resolveApiError = (error: unknown): string => {
-    if (isAccountApiError(error)) {
-      return error.message;
+  useEffect(() => {
+    if (redirectPath) {
+      navigate(redirectPath, { replace: true });
     }
-    return _(msg`Something went wrong. Please try again.`);
-  };
+  }, [navigate, redirectPath]);
 
-  const onGenerate = async () => {
-    if (!accessToken || !historyId || isGenerating) return;
-
-    setPageError(null);
-    const locale = toReportPdfLocale(i18n.locale);
-    const body = buildReportPdfRequest(locale, historyId);
-
-    try {
-      await generateMutation.mutateAsync({ token: accessToken, body });
-    } catch (error) {
-      setCanDownload(false);
-      setPageError(resolveApiError(error));
+  const heroAddress = useMemo(() => {
+    if (!reportContentQuery.isSuccess) {
+      return undefined;
     }
-  };
+    return formatReportAddressFromApi(reportContentQuery.data.property_address);
+  }, [reportContentQuery.data, reportContentQuery.isSuccess]);
 
-  const onDownload = async () => {
-    if (!accessToken || !historyId || isDownloading) return;
-
-    setPageError(null);
-    try {
-      await downloadMutation.mutateAsync({ token: accessToken, id: historyId });
-    } catch (error) {
-      setPageError(resolveApiError(error));
+  const timelineItems = useMemo(() => {
+    if (!reportContentQuery.isSuccess) {
+      return undefined;
     }
-  };
+    return rhTimelineItemsToTimelineItems(
+      reportContentQuery.data.timeline_items
+    );
+  }, [reportContentQuery.data, reportContentQuery.isSuccess]);
 
   const onEmailOutcome = (outcome: ReportEmailFormOutcome) => {
     switch (outcome.type) {
       case "success":
+        setEmailModalOpen(false);
         setEmailStatusTone("success");
         setEmailStatusMessage(
           _(
-            msg`Your report was emailed successfully. You can also download it above.`
+            msg`Your report was emailed successfully. You can email it again from this page if needed.`
           )
         );
-        setCanDownload(true);
         break;
       case "email_failed":
+        setEmailModalOpen(false);
         setEmailStatusTone("error");
         setEmailStatusMessage(outcome.message);
-        setCanDownload(true);
         break;
       case "pdf_failed":
+        setEmailModalOpen(false);
         setEmailStatusTone("error");
         setEmailStatusMessage(outcome.message);
         break;
@@ -139,84 +105,73 @@ const Report: React.FC = () => {
 
   if (!accessToken) {
     return (
-      <section id="report-page" className="preflow-section">
-        <AnalysisFlowProgress stepId="report" />
-        <p className="report-page__error">
+      <div id="report-page">
+        <ReportHeroSection emailDisabled />
+        <p className="report-page__error report-page__gate-error">
           <Trans>Please sign in to generate your report.</Trans>
         </p>
-      </section>
+      </div>
     );
   }
 
   if (!historyId) {
     return (
-      <section id="report-page" className="preflow-section">
-        <AnalysisFlowProgress stepId="report" />
-        <p className="report-page__error">
+      <div id="report-page">
+        <ReportHeroSection emailDisabled />
+        <p className="report-page__error report-page__gate-error">
           <Trans>
             No rent history session was found. Complete the upload flow first,
             then return to this page.
           </Trans>
         </p>
-      </section>
+      </div>
     );
   }
 
-  return (
-    <section id="report-page" className="preflow-section">
-      <AnalysisFlowProgress stepId="report" />
-      <article className="preflow-card">
-        <h2>
-          <Trans>Report</Trans>
-        </h2>
-        <p>
-          <Trans>
-            Generate a PDF copy of your rent history report. Generating again
-            replaces any report saved earlier in this session.
-          </Trans>
-        </p>
-        <div className="buttons-container">
-          <Button
-            labelText={_(msg`Generate report`)}
-            onClick={onGenerate}
-            loading={isGenerating}
-            disabled={isGenerating}
-          />
-          {canDownload ? (
-            <Button
-              labelText={_(msg`Download report`)}
-              onClick={onDownload}
-              loading={isDownloading}
-              disabled={isDownloading}
-              variant="secondary"
-            />
-          ) : null}
-        </div>
-        {pageError ? <p className="report-page__error">{pageError}</p> : null}
-      </article>
+  if (redirectPath) {
+    return null;
+  }
 
-      <article className="preflow-card report-page__email-card">
-        <ReportEmailForm
-          accessToken={accessToken}
-          historyId={historyId}
-          locale={toReportPdfLocale(i18n.locale)}
-          onOutcome={onEmailOutcome}
-          onSubmitStart={() => setEmailStatusMessage(null)}
-        />
-        {emailStatusMessage ? (
-          <p
-            className={
-              emailStatusTone === "success"
-                ? "report-page__success"
-                : "report-page__error"
-            }
-            role="status"
-          >
-            {emailStatusMessage}
-          </p>
-        ) : null}
-      </article>
-    </section>
+  const pdfLocale = toReportPdfLocale(i18n.locale);
+  const contentReady = reportContentQuery.isSuccess;
+
+  return (
+    <div id="report-page">
+      <ReportHeroSection
+        onEmailClick={() => {
+          setEmailStatusMessage(null);
+          setEmailModalOpen(true);
+        }}
+        emailDisabled={!contentReady}
+        address={heroAddress}
+        addressLoading={reportContentQuery.isLoading}
+        emailStatusMessage={emailStatusMessage}
+        emailStatusTone={emailStatusTone}
+      />
+      <ReportTakeawaysSection />
+      <ReportInlineDisclaimer />
+      <ReportTimelineSection
+        items={timelineItems}
+        timelineLoading={reportContentQuery.isLoading}
+      />
+      <ReportNextStepsSection />
+
+      {reportContentQuery.isError && !redirectPath ? (
+        <p className="report-page__error" role="alert">
+          <Trans>Unable to load your report. Please try again.</Trans>
+        </p>
+      ) : null}
+
+      <ReportEmailModal
+        isOpen={emailModalOpen}
+        onClose={() => setEmailModalOpen(false)}
+        accessToken={accessToken}
+        historyId={historyId}
+        locale={pdfLocale}
+        onOutcome={onEmailOutcome}
+        onSubmitStart={() => setEmailStatusMessage(null)}
+      />
+    </div>
   );
 };
 

@@ -1,19 +1,310 @@
-#
 msgid ""
 msgstr ""
-"Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-12-09 13:10-0500\n"
-"PO-Revision-Date: \n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: \n"
 "X-Generator: @lingui/cli\n"
+"Language: es\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
 
+#. js-lingui-explicit-id
+#: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREHSTPA/ReviewCopy.tsx:157
+#~ msgid "findings.OVERCHARGE_PREHSTPA.result.explained_away"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREHSTPA/ReviewCopy.tsx:126
+#~ msgid "findings.OVERCHARGE_PREHSTPA.result.confirmed"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREHSTPA/ReviewCopy.tsx:132
+#~ msgid "findings.OVERCHARGE_PREHSTPA.result.explained_away.title"
+#~ msgstr "No se encontró ninguna infracción"
+
+#. js-lingui-explicit-id
+#: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREHSTPA/ReviewCopy.tsx:112
+#~ msgid "findings.OVERCHARGE_PREHSTPA.result.confirmed.title"
+#~ msgstr "Posible infracción encontrada"
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:13
+#~ msgid "timeline.title.no_violation_destabilization_prehstpa"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:6
+#~ msgid "timeline.title.violation_destab_prehstpa"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:20
+#~ msgid "timeline.title.violation_destab_posthstpa"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:13
+#~ msgid "timeline.title.no_violation_destab_prehstpa"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:33
+#~ msgid "timeline.title.nonregistration_posthstpa_new_tenant"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:149
+#~ msgid "timeline.title.a421_pref_viol"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:43
+#~ msgid "timeline.copy.missing_reg_destab_list.bonuses"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:114
+#~ msgid "timeline.title.nonreg_viol_posthstpa_same_tenant"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:47
+#~ msgid "timeline.title.nonreg_destab_prehstpa"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:35
+#~ msgid "timeline.implications.posthstpa_missing_registration"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaNonregInvestigateParagraph.tsx:5
+#~ msgid "timeline.copy.posthstpa_nonreg_investigate"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/SubstantialRehabExplainedParagraph.tsx:5
+#~ msgid "timeline.copy.substantial_rehab_explained"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:71
+#~ msgid "timeline.copy.missing_reg_destab_list.hrvd"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:86
+#~ msgid "timeline.copy.missing_reg_destab_list.rehab_after_year"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:113
+#~ msgid "timeline.copy.nonreg_overcharge_destab_list.rehab"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:91
+#~ msgid "timeline.copy.missing_reg_destab_list.rehab"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:176
+#~ msgid "timeline.title.nonreg_viol_posthstpa_overcharge"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:47
+#~ msgid "timeline.title.nonreg_viol_prehstpa_same_tenant"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:62
+#~ msgid "timeline.title.nonreg_no_viol_same_tenant"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:33
+#~ msgid "timeline.title.nonreg_viol_prehstpa_new_tenant"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:88
+#~ msgid "timeline.title.nonreg_viol_posthstpa_new_tenant"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:117
+#~ msgid "timeline.title.nonreg_no_viol_posthstpa"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:19
+#~ msgid "timeline.copy.reported_rent_rgb_projection"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/RgbProjectionParagraph.tsx:19
+#~ msgid "timeline.copy.rgb_projection"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/StillStabilizedSameTenantParagraph.tsx:11
+#~ msgid "timeline.copy.still_stabilized_same_tenant"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:40
+#~ msgid "timeline.copy.still_stabilized_since_last_reg_year"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:78
+#~ msgid "timeline.copy.missing_reg_destab_list.tax"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:106
+#~ msgid "timeline.copy.nonreg_overcharge_destab_list.tax"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEvidenceIntroParagraph.tsx:14
+#~ msgid "timeline.copy.nonreg_no_viol_details_intro"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEvidenceIntroParagraph.tsx:5
+#~ msgid "timeline.copy.nonreg_viol_evidence_intro"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:32
+#~ msgid "timeline.copy.missing_reg_destab_intro"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:52
+#~ msgid "timeline.copy.nonreg_overcharge_destab_intro"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegExplainedByHrvdParagraph.tsx:20
+#~ msgid "timeline.copy.landlord_stopped_registering"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:59
+#~ msgid "timeline.copy.iai_during_missing_reg"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:16
+#~ msgid "timeline.copy.iai_possible_same_tenant"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:22
+#~ msgid "timeline.copy.missing_reg_destab_heading"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/compose/missingReg.tsx:11
+#~ msgid "timeline.copy.missing_reg"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegExplainedByHrvdParagraph.tsx:11
+#~ msgid "timeline.copy.missing_reg_explained_by_hrvd"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegistrationFromYearParagraph.tsx:11
+#~ msgid "timeline.copy.missing_registration_from_year"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:268
+#~ msgid "timeline.title.missing_reg"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/LegalRentInLastRegYearParagraph.tsx:19
+#~ msgid "timeline.copy.legal_rent_in_last_reg_year"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/LegalRentLastRegYearParagraph.tsx:18
+#~ msgid "timeline.copy.legal_rent_last_reg_year"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:41
+#~ msgid "timeline.copy.missing_reg_could_indicate_destab"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:72
+#~ msgid "timeline.copy.nonreg_stabilized_despite_missing_reg"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:39
+#~ msgid "timeline.copy.reported_rent_rgb_comparison.within"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:50
+#~ msgid "timeline.copy.reported_rent_rgb_comparison.exceeds"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MissingRegNoReasonProvidedParagraph.tsx:5
+#~ msgid "timeline.copy.missing_reg_no_reason_provided"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:98
+#~ msgid "timeline.implications.missing_registration"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/Pages/Report/ReportEmailForm.tsx:190
+#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:69
+#~ msgid "timeline.copy.nonreg_no_viol_same_tenant_stabilized"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:25
+#~ msgid "timeline.copy.iai_permission_required_same_tenant"
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:50
+#~ msgid "timeline.copy.destab_sub_rehab_posthstpa.rehab_improper_destab======="
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:116
+#~ msgid "timeline.copy.nonreg_end.other_explanations_lead======="
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:43
+#~ msgid "timeline.copy.destab_sub_rehab_posthstpa.rehab_permanent_exempt======="
+#~ msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:42
+#~ msgid "timeline.copy.outdated.rh_ends_at_year======="
+#~ msgstr ""
+
+#: src/Components/Pages/PostScanFlow/PostScanFlow.tsx:112
 #~ msgid "."
 #~ msgstr ""
 
@@ -22,11 +313,24 @@ msgstr ""
 msgid "(123) 456-7890"
 msgstr ""
 
+#: src/Components/Pages/PreFlow/PreFlow.tsx:318
 #~ msgid "(610) 316-6349"
 #~ msgstr ""
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:201
+#: src/Components/Pages/Report/ReportEmailForm.tsx:205
 msgid "(optional)"
+msgstr ""
+
+#: src/Components/Pages/Report/ReportTakeawaysSection.tsx:17
+msgid "[current stabilization status]"
+msgstr ""
+
+#: src/Components/Pages/Report/ReportTakeawaysSection.tsx:23
+msgid "[Implications]"
+msgstr ""
+
+#: src/Components/Pages/Report/ReportTakeawaysSection.tsx:20
+msgid "[were violations found]"
 msgstr ""
 
 #: src/Components/Pages/Scanner/ScanReviewRetakeGroup.tsx:52
@@ -43,6 +347,7 @@ msgstr ""
 msgid "{address}, Apt {0}"
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:372
 #~ msgid "{end}"
 #~ msgstr ""
 
@@ -58,9 +363,11 @@ msgstr ""
 msgid "{pageCount, plural, one {Re-scan this page} other {Re-scan these pages}}"
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:369
 #~ msgid "{start}"
 #~ msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:366
 #~ msgid "{start}–{end}"
 #~ msgstr ""
 
@@ -69,28 +376,25 @@ msgstr ""
 msgid "timeline.copy.rgb_increase_footnote"
 msgstr ""
 
+#: src/Components/Pages/AccountPage/AccountPage.tsx:205
 #~ msgid "+ Scan a new rent history"
 #~ msgstr ""
 
+#: src/Components/Pages/AccountPage/AccountPage.tsx:71
 #~ msgid "+ Start a new analysis"
 #~ msgstr ""
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:71
-msgid "timeline.copy.missing_reg_destab_list.hrvd"
-msgstr ""
-
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsStabilizedLeaseContent.tsx:61
 msgid "<0>A copy of your signed lease:</0> Your landlord must provide you with a fully executed copy of your lease within 30 days of signing."
-msgstr "<0>Una copia de su contrato de arrendamiento firmado:</0> Su arrendador debe proporcionarle una copia totalmente firmada de su contrato de arrendamiento dentro de los 30 días posteriores a la firma."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsStabilizedLeaseContent.tsx:45
 msgid "<0>A Rent Stabilization lease rider:</0> The rider explains your rights and responsibilities as a rent-stabilized tenant and provides information about your rent, including the previous rent and reasons for increases. <1>link</1>"
-msgstr "<0>Un usuario del contrato de arrendamiento de estabilización de alquileres:</0> El usuario explica sus derechos y responsabilidades como inquilino de alquiler estabilizado y proporciona información sobre su alquiler, incluido el alquiler anterior y los motivos de los aumentos. <1>enlace</1>"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsStabilizedLeaseContent.tsx:31
 msgid "<0>A rent-stabilized lease:</0> You should receive a written lease that reflects your apartment’s rent-stabilized status. <1>View example lease</1>"
-msgstr "<0>Un contrato de alquiler estabilizado:</0> debe recibir un contrato de alquiler por escrito que refleje el estado de alquiler estabilizado de su apartamento. <1>Ver ejemplo de contrato de alquiler</1>"
+msgstr ""
 
 #: src/Components/Pages/PageLayout/Header.tsx:72
 msgid "<0>By</0> <1>JustFix</1>"
@@ -98,61 +402,62 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceStayInHomeContent.tsx:56
 msgid "<0>Demolition</0>"
-msgstr "<0>Demolición</0>"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceStayInHomeContent.tsx:61
 msgid "<0>Failure to sign lease renewal or provide access to apartment</0>"
-msgstr "<0>No firmar la renovación del contrato de arrendamiento ni proporcionar acceso al apartamento</0>"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceRentIncreaseLimitsContent.tsx:55
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceStayInHomeContent.tsx:87
 msgid "<0>If you’re covered by Good Cause</0> and your landlord is planning to raise your rent beyond this amount, you can send a legally-vetted letter to your landlord to ask for a lower rent increase."
-msgstr "<0>Si está cubierto por Buena Causa</0> y su arrendador planea aumentar su alquiler más allá de esta cantidad, puede enviar una carta legalmente examinada a su arrendador para solicitar un aumento de alquiler más bajo."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceStayInHomeContent.tsx:46
 msgid "<0>Illegal Activity</0>"
-msgstr "Actividad ilegal"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:64
 msgid "<0>Individual Apartment Improvements (IAIs):</0> A landlord may be able to increase the legal rent when they make certain improvements or install new equipment in an apartment. The amount and requirements for an IAI depend on when the increase took effect and other factors. Current law places limits on the amount and frequency of IAI increases."
-msgstr "<0> Mejoras individuales de apartamentos (IAI):</0> Un propietario puede aumentar el alquiler legal cuando realiza ciertas mejoras o instala nuevos equipos en un apartamento. La cantidad y los requisitos para un IAI dependen de cuándo entró en vigor el aumento y de otros factores. La ley actual impone límites a la cantidad y frecuencia de los aumentos de IAI."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceStayInHomeContent.tsx:51
 msgid "<0>Landlord personal use/removal from market</0>"
-msgstr "<0> Uso personal del arrendador/retirada del mercado</0>"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceStayInHomeContent.tsx:36
 msgid "<0>Lease violations</0>"
-msgstr "<0> Infracciones de arrendamiento </0>"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:84
 msgid "<0>Major Capital Improvements (MCIs):</0> A landlord may be able to increase the rent after making certain improvements to the building. MCI increases are subject to specific requirements and must be approved by the Division of Housing and Community Renewal (DHCR)."
-msgstr "<0>Mejoras de capital importantes (MCI):</0> Un propietario puede aumentar el alquiler después de realizar ciertas mejoras en el edificio. Los aumentos de MCI están sujetos a requisitos específicos y deben ser aprobados por la División de Vivienda y Renovación de la Comunidad (D?)."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceStayInHomeContent.tsx:31
 msgid "<0>Non payment of rent</0>"
-msgstr "Falta de Pago del Alquiler"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceStayInHomeContent.tsx:41
 msgid "<0>Nuisance activity</0>"
-msgstr "<0> Actividad molesta </0>"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrScrieDrieContent.tsx:7
 msgid "<0>SCRIE</0> and <1>DRIE</1> are NYC Rent Freeze programs that can protect eligible tenants from future rent increases."
-msgstr "<0>SCRIE</0> y <1>DRIE</1> son programas NYC Rent Freeze que pueden proteger a los inquilinos elegibles de futuros aumentos de alquiler."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrScrieDrieContent.tsx:13
 msgid "<0>SCRIE</0> is for eligible older adults, while <1>DRIE</1> is for eligible people with disabilities. If you qualify, the program can freeze your rent and protect you from future increases."
-msgstr "<0>SCRIE</0> es para adultos mayores elegibles, mientras que <1>DRIE</1> es para personas elegibles con discapacidades. Si calificas, el programa puede congelar tu alquiler y protegerte de futuros aumentos."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:41
 msgid "<0>You don’t have to agree to a proposal on the spot.</0> If your landlord offers to resolve the issue, take time to understand what you’re agreeing to and consider getting advice before signing anything or giving up a claim."
-msgstr "<0>No tienes que aceptar una propuesta en el acto.</0> Si el propietario se ofrece a resolver el problema, tómate un tiempo para entender lo que estás aceptando y considera obtener asesoramiento antes de firmar cualquier cosa o renunciar a un reclamo."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:49
 msgid "<0>You don’t necessarily have to prove everything yourself.</0> Depending on the issue, the landlord may be required to provide records or explain how a rent was calculated. Don’t assume that the absence of records you personally have means there is no way to challenge the rent."
-msgstr "<0>No necesariamente tiene que probar todo usted mismo.</0> Dependiendo del problema, es posible que el propietario deba proporcionar registros o explicar cómo se calculó el alquiler. No asuma que la ausencia de registros que tiene personalmente significa que no hay forma de impugnar el alquiler."
+msgstr ""
 
+#: src/Components/Pages/PostScanFlow/PostScanFlow.tsx:100
 #~ msgid "228 Atlantic Avenue"
 #~ msgstr ""
 
@@ -161,32 +466,17 @@ msgid "421-a expiration"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:86
-msgid "timeline.copy.missing_reg_destab_list.rehab_after_year"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:113
-msgid "timeline.copy.nonreg_overcharge_destab_list.rehab"
-msgstr ""
-
-#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/PosthstpaChargeJustificationList.tsx:34
 msgid "timeline.copy.posthstpa_charge_justification.rehab"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:91
-msgid "timeline.copy.missing_reg_destab_list.rehab"
-msgstr ""
-
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:63
 msgid "A change in ownership doesn’t necessarily erase problems that occurred before the current owner took over. In many circumstances, a current owner can be responsible for rent-related obligations and overcharges associated with a previous owner. Current owners are generally expected to have done their due diligence when purchasing a property."
-msgstr "Un cambio en la propiedad no necesariamente borra los problemas que ocurrieron antes de que el propietario actual asumiera el control. En muchas circunstancias, un propietario actual puede ser responsable de las obligaciones relacionadas con el alquiler y los sobrecargos asociados con un propietario anterior. Por lo general, se espera que los propietarios actuales hayan hecho su debida diligencia al comprar una propiedad."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:42
 msgid "A DHCR complaint is not anonymous. DHCR serves the complaint on the owner and gives the owner an opportunity to respond."
-msgstr "Una queja de queja no es anónima. El Departamento de Bienestar entrega la queja al propietario y le da la oportunidad de responder."
+msgstr ""
 
 #: src/Components/Pages/ScanReviewPage/RentHistoryExampleModalContent.tsx:13
 msgid "A DHCR rent registration printout is usually several pages long. Each page should show <0>Page N of M</0> in the bottom left corner, like the examples below."
@@ -194,11 +484,13 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:115
 msgid "A high current rent may be the result of increases that happened many years ago."
-msgstr "Una renta actual alta puede ser el resultado de aumentos que ocurrieron hace muchos años."
+msgstr ""
 
+#: src/Components/Pages/LoginPage/LoginPage.tsx:146
 #~ msgid "A new code has been sent."
 #~ msgstr ""
 
+#: src/Components/Pages/Landing/Landing.tsx:53
 #~ msgid "A non-profit that builds free tools for tenants to exercise their rights to a livable home."
 #~ msgstr ""
 
@@ -228,19 +520,15 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrRentReductionCheckContent.tsx:7
 msgid "A previous tenant may have gotten their rent reduced because [plain language for “reduced services”]. That rent reduction may still be active, and if that’s true..."
-msgstr "Es posible que a un inquilino anterior se le haya reducido el alquiler porque [lenguaje sencillo para \"servicios reducidos\"]. Esa reducción de alquiler aún puede estar activa, y si eso es cierto..."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrRentReductionCheckContent.tsx:25
 msgid "A rent reduction order is issued by the Division of Housing and Community Renewal (DHCR) when an owner has failed to provide required or essential services. A rent reduction order can require the landlord to reduce the legal rent because required services were not being provided. A rent reduction order remains in effect until DHCR issues an order restoring the rent."
-msgstr "La División de Vivienda y Renovación Comunitaria emite una orden de reducción de alquiler cuando un propietario no ha proporcionado los servicios requeridos o esenciales. Una orden de reducción de alquiler puede requerir que el propietario reduzca el alquiler legal porque no se proporcionaron los servicios requeridos. Una orden de reducción de alquiler permanece en vigor hasta que el Departamento emita una orden que restablezca el alquiler."
+msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:352
 #~ msgid "A scan image failed to download. Use Restart scanning to try again."
 #~ msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/SubstantialRehabExplainedParagraph.tsx:5
-msgid "timeline.copy.substantial_rehab_explained"
-msgstr ""
 
 #: src/Components/Pages/AboutPage/AboutPage.tsx:7
 msgid "About"
@@ -254,26 +542,51 @@ msgstr ""
 msgid "Access completed or in-progress reports"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:66
+msgid "timeline.copy.nonreg_middle.standard_allowable_between_years"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:74
+msgid "timeline.copy.nonreg_end.standard_allowable_between_years"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:101
+msgid "timeline.copy.outdated.standard_allowable_between_years"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:77
+msgid "timeline.copy.posthstpa_increase.standard_allowable.pref"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:88
+msgid "timeline.copy.posthstpa_increase.standard_allowable.legal"
+msgstr ""
+
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:100
 #~ msgid "Add missing pages"
 #~ msgstr ""
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:236
+#: src/Components/Pages/Report/ReportEmailForm.tsx:240
 msgid "Add recipients"
 msgstr ""
 
 #. placeholder {0}: index + 1
-#: src/Components/Pages/Report/ReportEmailForm.tsx:211
+#: src/Components/Pages/Report/ReportEmailForm.tsx:215
 msgid "Additional email {0}"
 msgstr ""
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:201
+#: src/Components/Pages/Report/ReportEmailForm.tsx:205
 msgid "Additional recipients"
 msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:94
 msgid "Additional resources"
-msgstr "Recursos adicionales"
+msgstr ""
 
 #: src/Components/Pages/RentStabilizedMap/RentStabilizedMapPage.tsx:394
 msgid "Address"
@@ -281,7 +594,7 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:164
 msgid "All NYC tenants"
-msgstr "Todos los inquilinos de Nueva York"
+msgstr ""
 
 #: src/Components/Pages/Scanner/Scanner.tsx:704
 #~ msgid "All scanned pages will be cleared and you'll need to scan all pages again."
@@ -291,6 +604,7 @@ msgstr "Todos los inquilinos de Nueva York"
 msgid "Analysis complete"
 msgstr ""
 
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:96
 #~ msgid "Analysis has already been run for this rent history."
 #~ msgstr ""
 
@@ -307,8 +621,9 @@ msgstr ""
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:126
 #: src/Components/Pages/RightsPages/shared/RightsCtaCard.tsx:47
 msgid "Analyze your rent history"
-msgstr "Analiza tu historial de alquileres"
+msgstr ""
 
+#: src/Components/Pages/Landing/Landing.tsx:19
 #~ msgid "Analyze your rent history to identify potential violations and overcharges."
 #~ msgstr ""
 
@@ -318,22 +633,53 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:126
 msgid "Analyzing your rent history can help you understand how your rent has changed over time and identify things that may need a closer look."
-msgstr "Analizar tu historial de alquileres puede ayudarte a comprender cómo ha cambiado tu alquiler con el tiempo e identificar las cosas que pueden necesitar una mirada más cercana."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:104
 msgid "Analyzing your rent history can help you understand if your apartment is rent stabilized or should be."
-msgstr "Analizar tu historial de alquileres puede ayudarte a entender si tu apartamento está estabilizado o debería estarlo."
+msgstr ""
 
 #: src/Components/Pages/ScanReviewPage/ScanReviewRescanCallout.tsx:47
 msgid "and"
 msgstr ""
 
+#: src/Components/Pages/FindingsOverview/FindingsOverviewPage.tsx:103
 #~ msgid "and ask you to confirm a few things,"
 #~ msgstr ""
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:200
+msgid "timeline.copy.posthstpa_increase.iai_lead.default.pref"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:135
+msgid "timeline.copy.nonreg_middle.iai_during_missing_reg"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:177
+msgid "timeline.copy.posthstpa_increase.iai_lead.noted.pref"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseViolPrehstpaEvidence.tsx:56
+msgid "timeline.copy.increase_viol_prehstpa.iai_lead.noted"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseViolPrehstpaEvidence.tsx:67
+msgid "timeline.copy.increase_viol_prehstpa.iai_lead.default"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/TaxExemptionProgramsParagraph.tsx:7
 msgid "timeline.copy.tax_exemption_programs"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:192
+msgid "timeline.copy.destab_prehstpa_viol.iai_possible"
 msgstr ""
 
 #: src/Components/Pages/Landing/Landing.tsx:84
@@ -347,11 +693,6 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/HRVD/ReviewCopy.tsx:16
 msgid "findings.HRVD.intro.title"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:102
-msgid "timeline.title.nonreg_viol_posthstpa_overcharge"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -370,18 +711,8 @@ msgid "findings.NONREGISTRATION_PREHSTPA.intro.description"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:6
-msgid "timeline.title.destab_viol_prehstpa"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:20
-msgid "timeline.title.destab_viol_posthstpa"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:13
-msgid "timeline.title.destab_no_viol_prehstpa"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:18
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.intro.title"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -390,43 +721,18 @@ msgid "findings.NONREGISTRATION_PREHSTPA.intro.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:18
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.intro.title"
-msgstr ""
-
-#. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_POSTHSTPA/ReviewCopy.tsx:14
 msgid "findings.NONREGISTRATION_POSTHSTPA.intro.title"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:47
-msgid "timeline.title.nonreg_viol_prehstpa_same_tenant"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:62
-msgid "timeline.title.nonreg_no_viol_same_tenant"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:33
-msgid "timeline.title.nonreg_viol_prehstpa_new_tenant"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:88
-msgid "timeline.title.nonreg_viol_posthstpa_new_tenant"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:117
-msgid "timeline.title.nonreg_no_viol_posthstpa"
-msgstr ""
+msgstr "<<<<<<< HEAD======="
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrScrieDrieContent.tsx:58
 msgid "Apply for SCRIE or DRIE"
-msgstr "Solicitar SCRIE o DRIE"
+msgstr ""
+
+#. placeholder {0}: address.unit
+#: src/Components/Pages/Report/ReportHeroSection.tsx:64
+msgid "Apt {0}"
+msgstr ">>>>>>> report-page-shell"
 
 #: src/Components/Pages/FindingsReview/fields/OcrFieldWrappers.tsx:25
 msgid "Apt Stat"
@@ -437,13 +743,15 @@ msgstr "Estado del apt."
 msgid "Apt. {0}"
 msgstr ""
 
+#: src/Components/Pages/PostScanFlow/PostScanFlow.tsx:98
 #~ msgid "Apt. 1"
 #~ msgstr ""
 
 #: src/Components/Pages/PageLayout/AppNavItems.tsx:44
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:112
 #: src/Components/Pages/RightsPages/AssertYourRights/AssertYourRightsPage.tsx:17
 msgid "Assert your rights"
-msgstr "Haz valer tus derechos"
+msgstr ""
 
 #: src/Components/FlowNav/FlowNav.tsx:33
 #: src/Components/Pages/FindingsOverview/FindingsOverviewPage.tsx:136
@@ -461,37 +769,99 @@ msgstr ""
 msgid "Base rent"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:19
-msgid "timeline.copy.reported_rent_rgb_projection"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/RgbProjectionParagraph.tsx:19
-msgid "timeline.copy.rgb_projection"
-msgstr ""
-
 #: src/Components/Pages/RentStabilizedMap/RentStabilizedMapPage.tsx:408
 msgid "BBL"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/StillStabilizedSameTenantParagraph.tsx:11
-msgid "timeline.copy.still_stabilized_same_tenant"
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:87
+msgid "timeline.copy.increase_no_viol_prehstpa.longevity_disqualifier"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:40
-msgid "timeline.copy.still_stabilized_since_last_reg_year"
+#: src/Components/TimelineElement/copy/paragraphs/DestabHrvdNoViolPrehstpaEvidence.tsx:49
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:70
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrehstpaEvidence.tsx:49
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:70
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:177
+msgid "timeline.copy.destab_prehstpa_viol.longevity_disqualifier"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:141
+msgid "timeline.copy.posthstpa_increase.tenancy_change_confirmed_pref_limit"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:300
+msgid "timeline.copy.revoke_pref_posthstpa.tenancy_change_confirmed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:51
+msgid "timeline.copy.increase_no_viol_prehstpa.bonus_with_longevity"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:141
+msgid "timeline.copy.destab_prehstpa_viol.bonus_with_longevity"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:170
+msgid "timeline.copy.destab_prehstpa_viol.bonus_vacancy_only"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:80
+msgid "timeline.copy.increase_no_viol_prehstpa.bonus_vacancy_only"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabHrvdNoViolPrehstpaEvidence.tsx:42
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:63
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrehstpaEvidence.tsx:42
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:63
+msgid "timeline.copy.destab_no_viol_prehstpa.bonus_vacancy_only"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:104
+msgid "timeline.copy.nonreg_middle.vacancy_confirmed_example"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:123
+msgid "timeline.copy.nonreg_middle.vacancy_not_confirmed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:147
+msgid "timeline.copy.posthstpa_increase.no_tenancy_change_pref_limit"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:306
+msgid "timeline.copy.revoke_pref_posthstpa.no_tenancy_change"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseViolPrehstpaEvidence.tsx:37
+msgid "timeline.copy.increase_viol_prehstpa.no_tenancy_change_bonus"
 msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:55
 msgid "Because your landlord will know that you filed a complaint, filing can expose you to the possibility of landlord retaliation. New York law provides protections against certain forms of retaliation, but the possibility of retaliation is something you may want to consider before filing. If you’re concerned about retaliation, consider talking with a tenant organization or lawyer first."
-msgstr "Debido a que su arrendador sabrá que usted presentó una queja, la presentación puede exponerlo a la posibilidad de represalias por parte del arrendador. La ley de Nueva York proporciona protección contra ciertas formas de represalias, pero la posibilidad de represalias es algo que quizás quieras considerar antes de presentar la solicitud. Si te preocupan las represalias, considera hablar primero con una organización de inquilinos o con un abogado."
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:26
+msgid "timeline.copy.destab_prehstpa_viol.hrvd_intro.generic"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:107
 msgid "Before 2019, there were many more ways that landlords could legally raise the rent more than the limit set by the Rent Guidelines Board. In 2019, a law was passed, called HSTPA, that made these types of increases illegal."
-msgstr "Antes de 2019, había muchas más formas en que los propietarios podían aumentar legalmente el alquiler más allá del límite establecido por la Junta de Pautas de Alquileres. En 2019, se aprobó una ley, llamada HSTPA, que hizo que este tipo de aumentos fueran ilegales."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/HRVD/ReviewCopy.tsx:25
@@ -504,17 +874,33 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDecreasedServicesContent.tsx:25
 msgid "Before you file"
-msgstr "Antes de presentar:"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrTenantOrgContent.tsx:22
 msgid "Before you reach out"
-msgstr "Antes de ponerte en contacto con nosotros"
+msgstr ""
 
+#: src/Components/Pages/PostScanFlow/PostScanFlow.tsx:102
 #~ msgid "Brooklyn, New York 11201"
 #~ msgstr ""
 
 #: src/Components/Pages/RentStabilizedMap/RentStabilizedMapPage.tsx:383
 msgid "Building details"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:126
+msgid "timeline.copy.outdated.vacancy_longevity_disqualifier"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:62
+msgid "timeline.copy.destab_posthstpa_viol.no_reasons_step"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MismatchViolEvidence.tsx:35
+msgid "timeline.copy.mismatch.reported_rent_step"
 msgstr ""
 
 #: src/Components/Pages/PageLayout/Footer.tsx:95
@@ -527,19 +913,19 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceRentIncreaseLimitsContent.tsx:48
 msgid "Calculate your maximum rent increase"
-msgstr "Calcule su aumento máximo de alquiler"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrTenantOrgContent.tsx:70
 msgid "Call Met Council on Housing Hotline"
-msgstr "Llame a la Línea Directa del Consejo Met sobre Vivienda"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrTenantOrgContent.tsx:80
 msgid "Call the 311 Tenant Helpline"
-msgstr "Llame a la línea de ayuda 311 para inquilinos"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrTenantOrgContent.tsx:60
 msgid "Call the Housing Court Answers hotline"
-msgstr "Llame a la línea directa de respuestas de la Corte de Vivienda"
+msgstr ""
 
 #: src/Components/Pages/Scanner/CameraAccessScreen.tsx:31
 msgid "Camera access"
@@ -557,12 +943,12 @@ msgstr ""
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceRentIncreaseLimitsContent.tsx:69
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceStayInHomeContent.tsx:101
 msgid "Check out the Letter Sender"
-msgstr "Echa un vistazo al remitente de la carta"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrScrieDrieContent.tsx:48
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:158
 msgid "Check your eligibility"
-msgstr "Consulta si cumples con los requisitos"
+msgstr ""
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:187
 msgid "Check your phone for a resume link."
@@ -583,9 +969,11 @@ msgstr ""
 msgid "Close menu"
 msgstr ""
 
+#: src/Components/Pages/LoginPage/LoginPage.tsx:145
 #~ msgid "Code request received. Delivery may take a moment."
 #~ msgstr ""
 
+#: src/Components/Pages/LoginPage/LoginPage.tsx:99
 #~ msgid "Code sent. Enter it below to continue."
 #~ msgstr ""
 
@@ -617,6 +1005,7 @@ msgstr ""
 msgid "Completed {completedOn}"
 msgstr ""
 
+#: src/Components/Pages/AccountPage/AccountPage.tsx:24
 #~ msgid "Completed Feb 1, 2026"
 #~ msgstr ""
 
@@ -626,31 +1015,31 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrTenantOrgContent.tsx:46
 msgid "Connecting you with legal assistance or other resources"
-msgstr "Ponerlo en contacto con asistencia legal u otros recursos"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:83
 msgid "Consider communicating in writing and keeping copies of letters, emails, messages, leases, notices, and other documents. If you speak with your landlord by phone or in person, consider following up in writing with a summary of what was discussed."
-msgstr "Considere comunicarse por escrito y conservar copias de cartas, correos electrónicos, mensajes, contratos de arrendamiento, avisos y otros documentos. Si habla con su arrendador por teléfono o en persona, considere hacer un seguimiento por escrito con un resumen de lo que se discutió."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/AssertPhase2InfoCallout.tsx:9
 msgid "Consider getting advice from an attorney or tenant organization to understand the potential risks before taking formal action."
-msgstr "Considere obtener asesoramiento de un abogado u organización de inquilinos para comprender los riesgos potenciales antes de tomar medidas formales."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrSupremeCourtContent.tsx:9
 msgid "Consider speaking with a lawyer or tenant organization about your specific situation. Make sure you understand the potential risks and consequences."
-msgstr "Considere hablar con un abogado u organización de inquilinos sobre su situación específica. Asegúrate de comprender los posibles riesgos y consecuencias."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:51
 msgid "Consult a tenant organization"
-msgstr "Consulte a una organización de inquilinos"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:57
 msgid "Contact to your landlord"
-msgstr "Contacte a su arrendador. "
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/RightsAccordionContentStub.tsx:6
 msgid "Content TBD"
-msgstr "Contenido por determinar"
+msgstr ""
 
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:253
 #: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:258
@@ -659,22 +1048,25 @@ msgstr "Continuar"
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:82
 msgid "Correspondence with your landlord"
-msgstr "Correspondencia con su arrendador"
+msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:335
 #~ msgid "Could not load scan images from storage."
 #~ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrSupremeCourtContent.tsx:26
 msgid "Court cases can be complex and can involve legal deadlines, filing requirements, evidence, and other risks. Consider talking with a lawyer or tenant organization before deciding whether to bring a case."
-msgstr "Los casos judiciales pueden ser complejos y pueden implicar plazos legales, requisitos de presentación, pruebas y otros riesgos. Considere hablar con un abogado o una organización de inquilinos antes de decidir si presentar un caso."
+msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:362
 #~ msgid "Cover page"
 #~ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:73
 msgid "Current and previous leases"
-msgstr "Arrendamientos actuales y anteriores"
+msgstr ""
 
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:259
 #~ msgid "Current monthly rent"
 #~ msgstr ""
 
@@ -695,17 +1087,22 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
+#: src/Components/GlossaryLink/glossaryTerms.tsx:133
+#: src/Components/GlossaryLink/glossaryTerms.tsx:133
+msgid "DHCR"
+msgstr ""
+
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:48
 msgid "DHCR may ask the landlord to provide information and records related to your rent. You may also be asked to provide additional information or respond to the landlord’s submission."
-msgstr "Puede pedirle al propietario que proporcione información y registros relacionados con su alquiler. También se le puede pedir que proporcione información adicional o que responda a la presentación del propietario."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:85
 msgid "DHCR orders or other documents related to your apartment"
-msgstr "Pedidos u otros documentos relacionados con tu apartamento"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDecreasedServicesContent.tsx:35
 msgid "DHCR recommends, but does not require, that tenants first inform the owner in writing when services aren’t being maintained."
-msgstr "El Departamento recomienda, pero no requiere, que los inquilinos informen primero al propietario por escrito cuando no se mantengan los servicios."
+msgstr ""
 
 #: src/Components/Pages/FindingsReview/steps/VacancyStep.tsx:60
 msgid "Did tenants in the earlier year appear in the later year?"
@@ -716,6 +1113,7 @@ msgstr "¿Los inquilinos del año anterior aparecen en el año posterior?"
 msgid "findings.OVERCHARGE_PREHSTPA.vacancy.yes_no_legend"
 msgstr ""
 
+#: src/Components/Pages/PreFlow/PreFlow.tsx:344
 #~ msgid "Didn't receive a code?"
 #~ msgstr ""
 
@@ -723,6 +1121,7 @@ msgstr ""
 msgid "Didn’t receive a code?"
 msgstr ""
 
+#: src/Components/Pages/PageLayout/Footer.tsx:14
 #~ msgid "Disclaimer"
 #~ msgstr ""
 
@@ -732,13 +1131,13 @@ msgid "findings.OVERCHARGE_PREFRENTREMOVED_POSTHSTPA.result.dismissed.body"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:121
-msgid "findings.NONREGISTRATION_PREHSTPA.result.dismissed.body"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:89
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.result.dismissed.body"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:89
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.result.dismissed.body"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:121
+msgid "findings.NONREGISTRATION_PREHSTPA.result.dismissed.body"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -758,7 +1157,7 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDecreasedServicesContent.tsx:28
 msgid "Document the problem and any attempts you’ve made to get your landlord to correct it. Photos, messages, letters, and other records may be useful."
-msgstr "Documenta el problema y cualquier intento que hayas hecho para que el propietario lo corrija. Las fotos, los mensajes, las cartas y otros registros pueden ser útiles."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/PosthstpaChargeJustificationList.tsx:20
@@ -768,37 +1167,46 @@ msgstr ""
 #: src/Components/Pages/Landing/Landing.tsx:113
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:136
 msgid "Don’t have your rent history?"
-msgstr "¿No tienes tu historial de alquileres?"
-
-#: src/Components/Pages/Report/Report.tsx:187
-msgid "Download report"
 msgstr ""
 
+#: src/Components/Pages/Report/Report.tsx:187
+#~ msgid "Download report"
+#~ msgstr ""
+
+#: src/Components/DynamsoftDemo/DynamsoftDemo.tsx:13
 #~ msgid "Dynamsoft"
 #~ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:30
 msgid "Each year, the NYC Rent Guidelines Board (RGB) sets the maximum rent increase percentage for rent stabilized apartments. The amount depends on whether your lease is for one year or two years."
-msgstr "Cada año, la Junta de Pautas de Alquiler de la Ciudad de Nueva York (RGB, por sus siglas en inglés) establece el porcentaje máximo de aumento de alquiler para los apartamentos de alquiler estabilizado. La cantidad depende de si su contrato de arrendamiento es por uno o dos años."
+msgstr ""
 
 #: src/Components/Pages/FindingsReview/steps/OcrConfirmStep.tsx:70
 msgid "Edit"
 msgstr "Editar"
 
+#: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:264
 #~ msgid "Edit address"
 #~ msgstr ""
 
+#: src/Components/Pages/PostScanFlow/PostScanFlow.tsx:110
 #~ msgid "edit the address"
 #~ msgstr ""
 
+#: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:384
 #~ msgid "Edit the address for this<0/>rent history"
 #~ msgstr ""
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:242
+#: src/Components/Pages/Report/ReportEmailModal.tsx:36
+#: src/Components/Pages/Report/ReportEmailPdfButton.tsx:20
+msgid "Email PDF report"
+msgstr ""
+
+#: src/Components/Pages/Report/ReportEmailForm.tsx:246
 msgid "Email report"
 msgstr ""
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:173
+#: src/Components/Pages/Report/ReportEmailForm.tsx:176
 msgid "Email your report to yourself"
 msgstr ""
 
@@ -832,11 +1240,11 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NychaRepairsContent.tsx:5
 msgid "Everyone has the right to live in a safe and habitable environment. This includes timely repairs to your apartment. NYCHA Residents have the right to request repairs and expect prompt action from management. If NYCHA is not responding to ticket requests, residents can file housing court cases (HP actions) seeking a judicial order requiring NYCHA to make repairs."
-msgstr "Toda persona tiene derecho a vivir en un entorno seguro y habitable. Esto incluye las reparaciones oportunas de tu apartamento. Los residentes de NYCHA tienen derecho a solicitar reparaciones y esperar una acción rápida de la administración. Si la NYCHA no responde a las solicitudes de multas, los residentes pueden presentar casos judiciales de vivienda (acciones de HP) en busca de una orden judicial que requiera que la NYCHA haga reparaciones."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycEvictionProtectionsContent.tsx:74
 msgid "Eviction Free NYC"
-msgstr "Nueva York sin desalojos"
+msgstr ""
 
 #: src/Components/Pages/ScanReviewPage/RentHistoryExampleModalContent.tsx:29
 msgid "Example page {pageNumber}"
@@ -848,21 +1256,15 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:54
 msgid "Exceptions to the yearly rent increase limits"
-msgstr "Excepciones a los límites de aumento anual del alquiler"
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:78
-msgid "timeline.copy.missing_reg_destab_list.tax"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:106
-msgid "timeline.copy.nonreg_overcharge_destab_list.tax"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/PosthstpaChargeJustificationList.tsx:27
 msgid "timeline.copy.posthstpa_charge_justification.tax"
+msgstr ""
+
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:99
+msgid "Explore all your options"
 msgstr ""
 
 #: src/Components/Pages/CompilingWaitingPage/CompilingWaitingPage.tsx:41
@@ -871,7 +1273,7 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycDiscriminationContent.tsx:38
 msgid "Fair Housing NYC"
-msgstr "Equidad de Vivienda"
+msgstr ""
 
 #: src/Components/Pages/PageLayout/Footer.tsx:66
 msgid "Feedback form"
@@ -879,39 +1281,41 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDecreasedServicesContent.tsx:63
 msgid "File a decreased services complaint"
-msgstr "Presentar una queja por disminución de servicios"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:79
 msgid "File a DHCR overcharge complaint"
-msgstr "Presentar una queja de sobrecoste de D?"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:93
 msgid "File an overcharge complaint with DHCR"
-msgstr "Presentar una queja de sobrecargo ante el Departamento de"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:102
 msgid "File online with NYS Rent Connect"
-msgstr "Presenta tu solicitud en línea con NYS Rent Connect"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:11
 msgid "Filing a complaint is a formal step. It may take more than a year to hear back, and DHCR may request additional information or documentation. Consider getting advice from a tenant organization or lawyer if you’re unsure whether filing is right for you."
-msgstr "Presentar una queja es un paso formal. Es posible que tarde más de un año en recibir una respuesta, y el Departamento de Transporte puede solicitar información o documentación adicional. Considere la posibilidad de obtener asesoramiento de una organización de inquilinos o de un abogado si no está seguro de si la presentación es adecuada para usted."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrSupremeCourtContent.tsx:78
 msgid "Find free and low-cost legal help in New York"
-msgstr "Encuentra ayuda legal gratuita y económica en Nueva York"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrSupremeCourtContent.tsx:69
 msgid "Find legal help"
-msgstr "Encuentra ayuda legal"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:148
 msgid "Find out if you’re covered by Good Cause"
-msgstr "Descubre si estás cubierto por Good Cause"
+msgstr ""
 
+#: src/Components/Pages/PageLayout/AppNavItems.tsx:41
 #~ msgid "Find out if you've been overcharged"
-#~ msgstr "Averigua si te han cobrado de más"
+#~ msgstr ""
 
+#: src/Components/Pages/Landing/Landing.tsx:31
 #~ msgid "Find out if you've been overcharged on rent"
 #~ msgstr "Averigua si te han cobrado de más en el alquiler"
 
@@ -935,20 +1339,9 @@ msgstr "Navegación del resultado del hallazgo"
 msgid "Finding review navigation"
 msgstr "Navegación de revisión de hallazgos"
 
+#: src/Components/Pages/FindingsReview/FindingsReviewPage.tsx:23
 #~ msgid "Findings review"
 #~ msgstr ""
-
-#~ msgid "findings.OVERCHARGE_PREHSTPA.result.confirmed"
-#~ msgstr ""
-
-#~ msgid "findings.OVERCHARGE_PREHSTPA.result.confirmed.title"
-#~ msgstr "Posible infracción encontrada"
-
-#~ msgid "findings.OVERCHARGE_PREHSTPA.result.explained_away"
-#~ msgstr ""
-
-#~ msgid "findings.OVERCHARGE_PREHSTPA.result.explained_away.title"
-#~ msgstr "No se encontró ninguna infracción"
 
 #: src/Components/Pages/Scanner/hooks/useDocumentScanner.ts:253
 msgid "Finish scanning"
@@ -980,13 +1373,13 @@ msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.ocr.heading"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:35
-msgid "findings.NONREGISTRATION_PREHSTPA.ocr.heading"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:34
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.ocr.heading"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:34
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.ocr.heading"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:35
+msgid "findings.NONREGISTRATION_PREHSTPA.ocr.heading"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -1004,12 +1397,13 @@ msgstr ""
 msgid "timeline.copy.hrvd_check_heading"
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:597
 #~ msgid "Flatten any folds in the pages and lay them on a flat surface"
 #~ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrScrieDrieContent.tsx:25
 msgid "For SCRIE, NYC currently lists requirements including being at least 62, having combined household income of $50,000 or less, spending more than one-third of household income on rent, and living in an eligible apartment."
-msgstr "Para SCRIE, la ciudad de Nueva York actualmente enumera requisitos que incluyen tener al menos 62 años, tener ingresos familiares combinados de $ 50,000 o menos, gastar más de un tercio de los ingresos del hogar en alquiler y vivir en un apartamento elegible."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/IncreasePreferentialParagraphs.tsx:247
@@ -1021,17 +1415,21 @@ msgstr ""
 msgid "timeline.copy.iai_permission_same_tenant"
 msgstr ""
 
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:51
+msgid "Gather information"
+msgstr ""
+
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrSupremeCourtContent.tsx:58
 msgid "Gather your records"
-msgstr "REÚNA SUS REGISTROS"
+msgstr ""
 
 #: src/Components/Pages/Report/Report.tsx:173
-msgid "Generate a PDF copy of your rent history report. Generating again replaces any report saved earlier in this session."
-msgstr ""
+#~ msgid "Generate a PDF copy of your rent history report. Generating again replaces any report saved earlier in this session."
+#~ msgstr ""
 
 #: src/Components/Pages/Report/Report.tsx:180
-msgid "Generate report"
-msgstr ""
+#~ msgid "Generate report"
+#~ msgstr ""
 
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:339
 #: src/Components/Pages/RentStabilizedMap/RentStabilizedMapPage.tsx:314
@@ -1042,6 +1440,7 @@ msgstr ""
 msgid "Get ready to scan your rent history"
 msgstr ""
 
+#: src/Components/Pages/Scanner/PreScanScreen.tsx:41
 #~ msgid "Get ready to scan your<0/>rent history"
 #~ msgstr ""
 
@@ -1052,11 +1451,11 @@ msgstr "Comenzar"
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrNeighborsContent.tsx:118
 msgid "Get updates about problems in your building"
-msgstr "Recibe información actualizada sobre los problemas en tu edificio"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/shared/RightsCtaCard.tsx:58
 msgid "Get your rent history"
-msgstr "Obtén tu historial de alquileres"
+msgstr ""
 
 #: src/Components/Pages/Landing/Landing.tsx:100
 msgid "Get your report"
@@ -1072,7 +1471,17 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycOrganizeContent.tsx:10
 msgid "Has your landlord raised your rent? Is your landlord refusing to do basic repairs? Are you worried about getting evicted or non-renewed?"
-msgstr "¿El propietario ha aumentado el alquiler? ¿El propietario se niega a hacer reparaciones básicas? ¿Le preocupa ser desalojado o no renovado?"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:54
+msgid "timeline.copy.destab_prehstpa_viol.hrvd_walkthrough_lead.appears"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:59
+msgid "timeline.copy.destab_prehstpa_viol.hrvd_walkthrough_lead"
+msgstr ""
 
 #: src/Components/TimelineElement/TimelineElement.tsx:106
 msgid "Hide supporting evidence"
@@ -1097,37 +1506,46 @@ msgstr ""
 msgid "high rent vacancy destabilization."
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:610
 #~ msgid "Hold your phone level with the pages and make sure the entire page is within frame"
 #~ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycEvictionProtectionsContent.tsx:58
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycResourcesContent.tsx:39
 msgid "Housing Court Answers"
-msgstr "Respuestas del Tribunal de Vivienda"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycLivableHomeContent.tsx:65
 msgid "Housing Court Answers repairs resources"
-msgstr "El Tribunal de Vivienda responde a los recursos de reparación"
+msgstr ""
 
+#: src/Components/Pages/Landing/Landing.tsx:121
 #~ msgid "Housing Justice for All"
 #~ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceLearnMoreContent.tsx:20
 msgid "Housing Justice for All Good Cause Eviction fact sheet"
-msgstr "Housing Justice for All Good Cause Hoja informativa sobre el desalojo"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceLearnMoreContent.tsx:40
 msgid "Housing Preservation and Development Good Cause Eviction overview"
-msgstr "Descripción general del desalojo por buena causa para preservar y desarrollar la vivienda"
+msgstr ""
 
 #: src/Components/Pages/Landing/Landing.tsx:63
 msgid "How it works"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:40
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:40
+msgid "timeline.copy.destab_no_viol_prev_overcharge_prehstpa.walkthrough_heading"
 msgstr ""
 
 #: src/Components/Pages/Scanner/CameraAccessScreen.tsx:40
 msgid "How to allow access:"
 msgstr ""
 
+#: src/Components/Pages/HistoryPage/HistoryPage.tsx:76
 #~ msgid "How would you like to provide your rent history information?"
 #~ msgstr ""
 
@@ -1137,7 +1555,7 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrTenantOrgContent.tsx:37
 msgid "Identifying possible rent violations"
-msgstr "Identificar posibles infracciones del alquiler"
+msgstr ""
 
 #: src/Components/Pages/Scanner/ScanReviewScreen.tsx:85
 #~ msgid "If any pages are missing, you can <0>add a page</0>."
@@ -1145,92 +1563,231 @@ msgstr "Identificar posibles infracciones del alquiler"
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDecreasedServicesContent.tsx:45
 msgid "If DHCR determines that required services have not been maintained, it may issue an order reducing the rent and directing the owner to restore the services. For rent-stabilized apartments, the reduction generally remains in effect until DHCR issues a rent restoration order."
-msgstr "Si determina que los servicios requeridos no se han mantenido, puede emitir una orden para reducir el alquiler y ordenar al propietario que restablezca los servicios. Para los apartamentos con alquiler estabilizado, la reducción generalmente permanece vigente hasta que el Departamento emita una orden de restauración de alquiler."
+msgstr ""
 
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:176
 #~ msgid "If it seems like any pages are missing, you can add them now by scanning."
 #~ msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/MismatchViolEvidence.tsx:41
+msgid "timeline.copy.mismatch.dhcr_step"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:183
+msgid "timeline.copy.outdated.explanation.tax"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:156
+msgid "timeline.copy.nonreg_end.explanation.tax"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:42
+msgid "timeline.copy.nonreg_end_rh_ends.explanation.tax"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
+msgid "timeline.copy.destab_prehstpa_viol.other_tax"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
+msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
+msgstr ""
+
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:29
 msgid "If the conversation becomes a negotiation"
-msgstr "Si la conversación se convierte en una negociación"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:83
+msgid "timeline.implications.nonreg_end_rh_ends.may_still_stab"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:49
+msgid "timeline.implications.destabilization_legal_remedy"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:230
+msgid "timeline.implications.revoke_pref_posthstpa_legal_remedy"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:136
+#: src/Components/TimelineElement/copy/implications/implications.tsx:184
+#: src/Components/TimelineElement/copy/implications/implications.tsx:207
+msgid "timeline.implications.posthstpa_rent_increase_legal_remedy"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:25
+msgid "timeline.implications.destab_sub_rehab_posthstpa.legal_remedy"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:159
+msgid "timeline.implications.mismatch_viol_legal_remedy"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:162
+msgid "timeline.copy.outdated.explanation.iai.new_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:168
+msgid "timeline.copy.outdated.explanation.iai.same_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:139
+msgid "timeline.copy.nonreg_end.explanation.iai.new_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:145
+msgid "timeline.copy.nonreg_end.explanation.iai.same_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:198
+msgid "timeline.copy.outdated.explanation.rehab"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:221
+msgid "timeline.copy.destab_prehstpa_viol.other_rehab"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:50
+msgid "timeline.copy.nonreg_end_rh_ends.explanation.rehab"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:172
+msgid "timeline.copy.nonreg_end.explanation.rehab.new_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:179
+msgid "timeline.copy.nonreg_end.explanation.rehab.same_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:51
+msgid "timeline.copy.destab_posthstpa_viol.explanation.rehab"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:29
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:29
+msgid "timeline.copy.destab_no_viol_prev_overcharge_prehstpa.prior_violations_body"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:60
 msgid "If the problem happened before your landlord took ownership"
-msgstr "Si el problema ocurrió antes de que el propietario asumiera la propiedad"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:209
+msgid "timeline.copy.outdated.explanation.hrvd"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:124
+msgid "timeline.copy.nonreg_end.explanation.hrvd"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrRentReductionCheckContent.tsx:36
 msgid "If there is an active rent reduction order"
-msgstr "Si hay una orden de reducción de alquiler activa"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrRentReductionCheckContent.tsx:39
 msgid "If there is an active rent reduction order for your apartment and your landlord is charging you more than the reduced rent, that can be evidence of an overcharge. A rent reduction order can also tell you what problem led to the rent reduction and when the reduced rent took effect."
-msgstr "Si hay una orden activa de reducción de alquiler para su apartamento y su arrendador le está cobrando más que el alquiler reducido, eso puede ser evidencia de un sobrecargo. Una orden de reducción de alquiler también puede indicarle qué problema llevó a la reducción del alquiler y cuándo entró en vigencia la reducción del alquiler."
+msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:18
+#: src/Components/TimelineElement/copy/implications/implications.tsx:65
 msgid "timeline.implications.posthstpa_destab"
 msgstr ""
 
+#: src/Components/Pages/PostScanFlow/PostScanFlow.tsx:105
 #~ msgid "If this address does not match the address on the rent history document,"
 #~ msgstr ""
 
+#: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:222
 #~ msgid "If this address does not match the address on your rent history, please edit the address."
 #~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/implications/implications.tsx:9
 msgid "timeline.implications.improper_destabilization"
-msgstr ""
+msgstr "<<<<<<< HEAD"
 
 #. placeholder {0}: _(CPI_EFFECTIVE_DATE)
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceRentIncreaseLimitsContent.tsx:33
 msgid "If you are offered a new lease after {0}, then your landlord can’t raise your apartment’s monthly rent higher than:"
 msgstr ""
 
-#: src/Components/Pages/RightsPages/KnowYourRights/content/GceRentIncreaseLimitsContent.tsx:29
-#~ msgid "If you are offered a new lease after April 20th, 2024, then your landlord can’t raise your apartment’s monthly rent higher than:"
-#~ msgstr "Si se le ofrece un nuevo contrato de arrendamiento después del 20 de abril de 2024, entonces el propietario no puede aumentar el alquiler mensual de su apartamento por encima de:"
-
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsLeaseRenewalContent.tsx:10
 msgid "If you are rent-stabilized your landlord cannot simply decide they don’t want you as a tenant anymore, they are limited to certain reasons for evicting you."
-msgstr "Si tiene el alquiler estabilizado, su propietario no puede simplemente decidir que ya no lo quiere como inquilino, sino que se limita a ciertas razones para desalojarlo."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsSuccessionContent.tsx:10
 msgid "If you are the immediate family member of a rent-stabilized tenant and have been living with them immediately prior to their moving or passing away, you might be entitled to take over the lease."
-msgstr "Si usted es el familiar inmediato de un inquilino con alquiler estabilizado y ha estado viviendo con ellos inmediatamente antes de su mudanza o fallecimiento, es posible que tenga derecho a hacerse cargo del contrato de arrendamiento."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:21
 msgid "If you believe you’ve been charged more than the legal rent for your apartment, you may be able to file an overcharge complaint with DHCR. DHCR can review the evidence, determine whether an overcharge occurred, and order an appropriate remedy when it finds a violation."
-msgstr "Si crees que te han cobrado más que el alquiler legal de tu apartamento, es posible que puedas presentar una queja por sobrecargo ante el Departamento. Puede revisar las pruebas, determinar si se ha producido un sobrecargo y ordenar un recurso apropiado cuando encuentre una infracción."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:69
 msgid "If you believe your landlord has violated your rights, you may be able to take formal action."
-msgstr "Si cree que su propietario ha violado sus derechos, es posible que pueda tomar medidas formales."
+msgstr ""
+
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:79
+msgid "If you believe your rights have been violated, you may be able to file a DHCR complaint, withhold rent, or pursue a case in court. These options can have significant consequences, so consider getting advice before taking action."
+msgstr ""
+
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:79
+#~ msgid "If you believe your rights have been violated, you may be able to file a DHCR complaint, withhold rent, or pursue a case in court. These options can have significant consequences, so consider getting advice before taking action.>>>>>>> report-page-shell"
+#~ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrWithholdRentContent.tsx:29
 msgid "If you choose to withhold rent, consider setting your monthly rent money aside while you withhold. If a court later determines that you owe some or all of the withheld rent, having the money available can be important."
-msgstr "Si decides retener el alquiler, considera reservar el dinero de tu alquiler mensual mientras lo haces. Si un tribunal determina más tarde que usted debe parte o la totalidad del alquiler retenido, puede ser importante tener el dinero disponible."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrWithholdRentContent.tsx:26
 msgid "If you decide to withhold rent"
-msgstr "Si decides retener el alquiler"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:50
+msgid "timeline.copy.destab_sub_rehab_posthstpa.rehab_improper_destab"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsStabilizedLeaseContent.tsx:73
 msgid "If you don’t have a lease, or your lease doesn’t say that your apartment is rent stabilized, you may still have the rights and protections that come with rent stabilization."
-msgstr "Si no tiene un contrato de arrendamiento, o su contrato de arrendamiento no dice que su apartamento está estabilizado, es posible que aún tenga los derechos y protecciones que vienen con la estabilización de alquileres."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:99
 msgid "If you live in a rent stabilized apartment, there are additional programs you can use to try to reduce or limit your rent."
-msgstr "Si vives en un apartamento de alquiler estabilizado, hay programas adicionales que puedes usar para tratar de reducir o limitar tu alquiler."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:45
 msgid "If you live in a rent-stabilized apartment, or think your apartment should be rent stabilized, you may have additional protections around your rent and ability to remain in your home."
-msgstr "Si vives en un apartamento con alquiler estabilizado o crees que tu apartamento debería tener un alquiler estabilizado, es posible que tengas protecciones adicionales en torno a tu alquiler y la capacidad de permanecer en tu hogar."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrRentReductionCheckContent.tsx:14
 msgid "If you’re concerned about your rent, finding out whether there is an existing order can give you important context before you decide what to do."
-msgstr "Si te preocupa tu alquiler, averiguar si hay un pedido existente puede darte un contexto importante antes de decidir qué hacer."
+msgstr ""
 
 #: src/Components/Pages/Landing/Landing.tsx:31
 msgid "If your apartment is rent stabilized, or has ever been rent stabilized, you should have a rent history document."
@@ -1238,23 +1795,23 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsStabilizedLeaseContent.tsx:18
 msgid "If your apartment is rent stabilized, your landlord must give you a rent-stabilized lease. Your lease should tell you that your apartment is rent stabilized and provide information about your rent and the terms of your tenancy."
-msgstr "Si su apartamento está estabilizado en cuanto al alquiler, el propietario debe otorgarle un contrato de arrendamiento estabilizado en cuanto al alquiler. Su contrato de arrendamiento debe indicarle que su apartamento está estabilizado y proporcionar información sobre su alquiler y los términos de su arrendamiento."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:72
 msgid "If your concern involves something that happened before your landlord became the owner, don’t assume that you have no recourse simply because the current owner wasn’t involved at the time."
-msgstr "Si su preocupación involucra algo que sucedió antes de que su propietario se convirtiera en el propietario, no asuma que no tiene ningún recurso simplemente porque el propietario actual no estaba involucrado en ese momento."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:52
 msgid "If your lease looks <0>something like this</0>, then your apartment is very likely rent stabilized. But even if your lease does not look like that, you may still be rent stabilized."
-msgstr "Si su contrato de arrendamiento se ve <0>algo como esto</0>, entonces es muy probable que su apartamento esté estabilizado. Pero incluso si su contrato de arrendamiento no se ve así, es posible que aún esté estabilizado."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrNeighborsContent.tsx:40
 msgid "If your neighbors are facing similar problems, you can work together to document what is happening, raise concerns with your landlord, contact government agencies, or take action as a group. When tenants come together, you have power."
-msgstr "Si sus vecinos se enfrentan a problemas similares, pueden trabajar juntos para documentar lo que está sucediendo, plantear inquietudes al propietario, ponerse en contacto con las agencias gubernamentales o tomar medidas como grupo. Cuando los inquilinos se unen, tienes poder."
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NychaGrieveContent.tsx:10
 msgid "In instances where residents disagree with management decisions or believe their rights have been violated, they have the right to grieve these issues through a formal process. Residents can file grievances online through the resident portal or on paper by visiting the management office."
-msgstr "En los casos en que los residentes no estén de acuerdo con las decisiones de la administración o crean que se han violado sus derechos, tienen derecho a lamentar estos problemas a través de un proceso formal. Los residentes pueden presentar quejas en línea a través del portal para residentes o en papel visitando la oficina de administración."
+msgstr ""
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:268
 msgid "In progress"
@@ -1262,41 +1819,11 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrSupremeCourtContent.tsx:18
 msgid "In some circumstances, a tenant may be able to bring a case in Supreme Court to enforce their rights or seek money they believe they are owed. Whether this is an appropriate option depends on the specific facts of your situation."
-msgstr "En algunas circunstancias, un inquilino puede presentar un caso ante la Corte Suprema para hacer valer sus derechos o buscar el dinero que cree que se le debe. Si esta es una opción apropiada depende de los hechos específicos de su situación."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEvidenceIntroParagraph.tsx:14
-msgid "timeline.copy.nonreg_no_viol_details_intro"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEvidenceIntroParagraph.tsx:5
-msgid "timeline.copy.nonreg_viol_evidence_intro"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/IncreasePreferentialParagraphs.tsx:205
 msgid "timeline.copy.program_421a_rent"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:76
-msgid "timeline.title.increase_no_viol_prehstpa"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:126
-msgid "timeline.title.increase_legal_viol_posthstpa"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:140
-msgid "timeline.title.increase_pref_no_viol_posthstpa"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:133
-msgid "timeline.title.increase_pref_viol_posthstpa"
 msgstr ""
 
 #: src/Components/GlossaryLink/glossaryTerms.tsx:41
@@ -1305,28 +1832,18 @@ msgid "Individual Apartment Improvements (IAIs)"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:32
-msgid "timeline.copy.missing_reg_destab_intro"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:52
-msgid "timeline.copy.nonreg_overcharge_destab_intro"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:67
+#: src/Components/TimelineElement/copy/implications/implications.tsx:120
 msgid "timeline.implications.program_421a_pref"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegExplainedByHrvdParagraph.tsx:20
-msgid "timeline.copy.landlord_stopped_registering"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:28
+msgid "timeline.copy.destab_posthstpa_viol.possible_paths_lead"
 msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrTenantOrgContent.tsx:25
 msgid "It may help to have your lease, rent history, payment records, and any other notices or messages from your landlord available. You don’t need to have everything figured out before you ask for help."
-msgstr "Puede ser útil tener disponibles su contrato de arrendamiento, historial de alquileres, registros de pagos y cualquier otro aviso o mensaje de su arrendador. No es necesario que tengas todo resuelto antes de pedir ayuda."
+msgstr ""
 
 #: src/Components/TimelineElement/TimelineElement.tsx:95
 msgid "J51 expiration"
@@ -1336,38 +1853,40 @@ msgstr ""
 #: src/Components/Pages/PageLayout/Footer.tsx:101
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycResourcesContent.tsx:44
 msgid "JustFix"
-msgstr "JustFix"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycLivableHomeContent.tsx:82
 msgid "JustFix’s Letter of Complaint"
-msgstr "Carta de queja de JustFix"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:80
 msgid "Keep in mind"
-msgstr "Recuerda"
+msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:616
 #~ msgid "Keep your phone steady in position and wait for the scanner to automatically take the photo"
 #~ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrSupremeCourtContent.tsx:61
 msgid "Keep your rent history, leases, rent notices, payment records, communications with your landlord, and any DHCR orders or other documents related to your apartment."
-msgstr "Guarde su historial de alquileres, arrendamientos, avisos de alquiler, registros de pagos, comunicaciones con su arrendador y cualquier pedido u otros documentos relacionados con su apartamento."
+msgstr ""
 
 #: src/Components/Pages/PageLayout/AppNavItems.tsx:39
 #: src/Components/Pages/RightsPages/KnowYourRights/KnowYourRightsPage.tsx:17
 msgid "Know your rights"
-msgstr "Conozca sus derechos"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceRentIncreaseLimitsContent.tsx:80
 msgid "Landlords can increase the rent more than the reasonable rent increase but they must explain why and must point to increases in their costs or substantial repairs they did to the apartment or building."
-msgstr "Los propietarios pueden aumentar el alquiler más que el aumento razonable del alquiler, pero deben explicar por qué y deben señalar los aumentos en sus costos o las reparaciones sustanciales que hicieron al apartamento o edificio."
+msgstr ""
 
+#: src/Components/Pages/Landing/Landing.tsx:41
 #~ msgid "Landlords in NYC are required to follow strict rules about rent increases. This free tool analyzes your rent history to spot potential violations. Free to use, no password required, and your information stays private."
 #~ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:57
 msgid "Landlords may also be able to increase the rent for certain improvements:"
-msgstr "Los propietarios también pueden aumentar el alquiler para ciertas mejoras:"
+msgstr ""
 
 #: src/Components/Pages/PageLayout/SidebarNav.tsx:52
 msgid "Language"
@@ -1383,7 +1902,7 @@ msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.intro.title"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:69
+#: src/Components/TimelineElement/copy/titles/titles.tsx:91
 msgid "timeline.title.increase_viol_prehstpa"
 msgstr ""
 
@@ -1403,106 +1922,118 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycDiscriminationContent.tsx:52
 msgid "Lawful source of income"
-msgstr "Empleo lícito o fuente de ingresos"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrNeighborsContent.tsx:75
 msgid "Learn about how to form a tenants’ association"
-msgstr "Más información sobre cómo formar una asociación de inquilinos"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycLivableHomeContent.tsx:32
 msgid "Learn about the Warranty of Habitability"
-msgstr "Más información sobre la garantía de habitabilidad"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrNeighborsContent.tsx:65
 msgid "Learn about your right to organize"
-msgstr "Conoce tu derecho a organizarte"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycOrganizeContent.tsx:31
 msgid "Learn how tenant associations can help"
-msgstr "Descubre cómo pueden ayudarte las asociaciones de inquilinos"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:45
 msgid "Learn if there is an existing rent reduction"
-msgstr "Averigüe si hay una reducción de alquiler existente"
+msgstr ""
 
 #: src/Components/Pages/Landing/Landing.tsx:157
 #: src/Components/Pages/LoginPage/LoginPhoneStep.tsx:49
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrScrieDrieContent.tsx:39
 #: src/Components/Pages/RightsPages/shared/RightsCtaCard.tsx:69
 msgid "Learn more"
-msgstr "Saber más"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycDiscriminationContent.tsx:29
 msgid "Learn more about fair housing"
-msgstr "Más información sobre la vivienda justa"
+msgstr ""
+
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:63
+msgid "Learn more about gathering information"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:140
 msgid "Learn more about Good Cause Eviction Law protections"
-msgstr "Obtenga más información sobre las protecciones de la Ley de Desalojo por Buena Causa"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceStayInHomeContent.tsx:70
 msgid "Learn more about Good Cause reasons for eviction"
-msgstr "Más información sobre los motivos justificados de desalojo"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycEvictionProtectionsContent.tsx:49
 msgid "Learn more about housing court"
-msgstr "Más información sobre el tribunal de vivienda"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:79
 msgid "Learn more about IAIs"
-msgstr "Aprende más acerca de"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NychaIncomeBasedRentContent.tsx:19
 msgid "Learn more about income-based rent and recertification"
-msgstr "Más información sobre el alquiler basado en los ingresos y la recertificación"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycDiscriminationContent.tsx:43
 msgid "Learn more about lawful source of income discrimination"
-msgstr "Obtenga más información sobre la discriminación por fuente legal de ingresos"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsLeaseRenewalContent.tsx:25
 msgid "Learn more about lease renewal rights"
-msgstr "Más información sobre los derechos de renovación de arrendamiento"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:97
 msgid "Learn more about MCIs"
-msgstr "Aprende más acerca de"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrWithholdRentContent.tsx:38
 msgid "Learn more about Nonpayment cases in NYC Housing Court"
-msgstr "Obtenga más información sobre los casos de impago en el Tribunal de Vivienda de la Ciudad de Nueva York"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NychaRightToCounselContent.tsx:20
 msgid "Learn more about NYCHA lease terminations"
-msgstr "Más información sobre las rescisiones de contratos de arrendamiento de la NYCHA"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:242
 msgid "Learn more about NYCHA’s tenant protections"
-msgstr "Más información sobre las protecciones para inquilinos de NYCHA"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceRentIncreaseLimitsContent.tsx:88
 msgid "Learn more about Reasonable Rent Increase"
-msgstr "Más información sobre el aumento razonable del alquiler"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDecreasedServicesContent.tsx:68
 msgid "Learn more about rent reductions"
-msgstr "Más información sobre las reducciones de alquiler"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycLivableHomeContent.tsx:46
 msgid "Learn more about requesting repairs"
-msgstr "Más información sobre cómo solicitar reparaciones"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsSuccessionContent.tsx:18
 msgid "Learn more about succession rights"
-msgstr "Más información sobre los derechos de sucesión"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycEvictionProtectionsContent.tsx:23
 msgid "Learn more about the eviction process"
-msgstr "Más información sobre el proceso de desalojo"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NychaGrieveContent.tsx:20
 msgid "Learn more about the grievance procedures"
-msgstr "Aprenda más sobre los procedimientos"
+msgstr ""
+
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:55
+msgid "Learn more about your apartment and your rent before deciding what to do. You can talk with your neighbors, check for rent reductions not listed in your rent history, Connect with a tenant organization, or negotiate with your landlord."
+msgstr ""
+
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:87
+msgid "Learn more about your options"
+msgstr ""
 
 #: src/Components/Pages/PageLayout/Footer.tsx:53
 msgid "Legal and feedback"
@@ -1510,15 +2041,35 @@ msgstr ""
 
 #: src/Components/Pages/PageLayout/Footer.tsx:32
 msgid "Legal Disclaimer"
+msgstr "<<<<<<< HEAD"
+
+#: src/Components/Pages/Report/ReportInlineDisclaimer.tsx:7
+msgid "Legal Disclaimer: The information on this page is not legal advice and is not a substitute for advice from a lawyer."
+msgstr ""
+
+#: src/Components/Pages/Report/ReportInlineDisclaimer.tsx:7
+#~ msgid "Legal Disclaimer: The information on this page is not legal advice and is not a substitute for advice from a lawyer.>>>>>>> report-page-shell"
+#~ msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:118
+msgid "legal regulated rent"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:119
+msgid "Legal regulated rent"
 msgstr ""
 
 #: src/Components/Pages/FindingsReview/fields/OcrFieldWrappers.tsx:44
 msgid "Legal Regulated Rent"
 msgstr "Alquiler regulado legal"
 
+#: src/Components/GlossaryLink/glossaryTerms.tsx:119
+#~ msgid "Legal regulated rent======="
+#~ msgstr ""
+
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NychaRightToCounselContent.tsx:9
 msgid "Legal representation can make a significant difference in ensuring a fair and just resolution to housing disputes, protecting residents from wrongful eviction or other adverse outcomes. If you do not have a lawyer and are facing a termination of tenancy at the Office of Impartial Hearings, you can ask for your case to be adjourned in order for you to seek counsel."
-msgstr "La representación legal puede marcar una diferencia significativa para garantizar una resolución justa y equitativa de las disputas de vivienda, proteger a los residentes de desalojos ilícitos u otros resultados adversos. Si no tiene un abogado y se enfrenta a la terminación del contrato de arrendamiento en la Oficina de Audiencias Imparciales, puede solicitar que se aplace su caso para que pueda buscar un abogado."
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:42
@@ -1533,8 +2084,9 @@ msgstr ""
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsLeaseRenewalContent.tsx:34
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsSuccessionContent.tsx:27
 msgid "Link title"
-msgstr "Título de enlace"
+msgstr ""
 
+#: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:191
 #~ msgid "Loading address…"
 #~ msgstr ""
 
@@ -1561,6 +2113,10 @@ msgstr ""
 
 #: src/Components/Pages/Scanner/PreScanScreen.tsx:99
 msgid "Loading scanner…"
+msgstr ""
+
+#: src/Components/Pages/Report/ReportTimelineSection.tsx:39
+msgid "Loading timeline…"
 msgstr ""
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:235
@@ -1633,6 +2189,7 @@ msgstr ""
 msgid "Make sure the room is well-lit and that the document is fully visible."
 msgstr ""
 
+#: src/Components/Pages/HistoryPage/HistoryPage.tsx:101
 #~ msgid "Manually enter your rent history"
 #~ msgstr ""
 
@@ -1658,24 +2215,29 @@ msgstr "Menú"
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycResourcesContent.tsx:29
 msgid "Met Council on Housing"
-msgstr "Met Council on Housing"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceLearnMoreContent.tsx:30
 msgid "Met Council on Housing Good Cause Eviction fact sheet"
-msgstr "Hoja informativa sobre el desalojo por buena causa del Met Council on Housing"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycLivableHomeContent.tsx:55
 msgid "Met Council on Housing guide to getting repairs"
-msgstr "Guía del Met Council on Housing para obtener reparaciones"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycEvictionProtectionsContent.tsx:42
 msgid "Met Council on Housing Nonpayment of Rent Eviction information"
-msgstr "Información sobre el desalojo de la falta de pago del alquiler del Met Council on Housing"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycOrganizeContent.tsx:40
 msgid "Met Council on Housing’s Guide to forming a tenant association"
-msgstr "Guía del Met Council on Housing para formar una asociación de inquilinos"
+msgstr ""
 
+#: src/Components/GlossaryLink/glossaryTerms.tsx:140
+msgid "missing registration"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:141
 #: src/Components/TimelineElement/TimelineElement.tsx:91
 msgid "Missing registration"
 msgstr ""
@@ -1690,14 +2252,15 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:200
 msgid "More resources about your rights as an NYC tenant"
-msgstr "Más recursos sobre sus derechos como inquilino de la ciudad de Nueva York"
+msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:257
 #~ msgid "More scan files or records were found than expected. Use Restart scanning to clear this history and scan again."
 #~ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrNeighborsContent.tsx:80
 msgid "More ways to learn about your building"
-msgstr "Más formas de conocer tu edificio"
+msgstr ""
 
 #: src/Components/FlowNav/FlowNav.tsx:35
 msgid "Navigation"
@@ -1740,6 +2303,7 @@ msgstr ""
 msgid "findings.OVERCHARGE_PREFRENT_POSTHSTPA.vacancy.heading"
 msgstr ""
 
+#: src/Components/Pages/FindingsOverview/FindingsOverviewPage.tsx:99
 #~ msgid "Next, we will walk through each potential violation"
 #~ msgstr ""
 
@@ -1761,13 +2325,15 @@ msgid "No"
 msgstr "No"
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:185
+#: src/Components/TimelineElement/copy/titles/titles.tsx:204
 msgid "timeline.title.no_finding"
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:246
 #~ msgid "No pages were saved from the scanner. Use Restart scanning to try again."
 #~ msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:312
 #~ msgid "No processed pages were returned. Use Restart scanning to try again."
 #~ msgstr ""
 
@@ -1775,7 +2341,7 @@ msgstr ""
 msgid "No rent history pages are available yet."
 msgstr ""
 
-#: src/Components/Pages/Report/Report.tsx:156
+#: src/Components/Pages/Report/Report.tsx:122
 msgid "No rent history session was found. Complete the upload flow first, then return to this page."
 msgstr ""
 
@@ -1791,24 +2357,24 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrWithholdRentContent.tsx:47
 msgid "Nonpayment cases in NYC Housing Court"
-msgstr "Casos de impago en el Tribunal de Vivienda de Nueva York"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:116
 msgid "Not rent stabilized? You might be covered by Good Cause"
-msgstr "¿No tienes el alquiler estabilizado? Es posible que estés cubierto por Good Cause"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:122
 msgid "Not sure how your rent got to its current amount?"
-msgstr "¿No estás seguro de cómo llegó tu alquiler a su importe actual?"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:107
 msgid "Not sure if you’ve been overcharged?"
-msgstr "¿No estás seguro de si te han cobrado de más?"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsStabilizedLeaseContent.tsx:81
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:101
 msgid "Not sure if your apartment is rent stabilized?"
-msgstr "¿No estás seguro de si el alquiler de tu apartamento está estabilizado?"
+msgstr ""
 
 #: src/Components/Pages/Scanner/PreScanScreen.tsx:70
 msgid "Not sure what a rent history document looks like?"
@@ -1816,32 +2382,88 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceRentIncreaseLimitsContent.tsx:77
 msgid "Note"
-msgstr "Nota"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycLivableHomeContent.tsx:41
 msgid "NY Courts Warranty of Habitability fact sheet"
-msgstr "Hoja informativa sobre la garantía de habitabilidad de los tribunales de Nueva York"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycEvictionProtectionsContent.tsx:32
 msgid "NY Homes and Community Renewal eviction information"
-msgstr "Información de desalojo de NY Homes and Community Renewal"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NychaLearnMoreContent.tsx:22
 msgid "NYCHA policies"
-msgstr "Políticas NYCHA"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NychaLearnMoreContent.tsx:32
 msgid "NYLAG’s Public Housing Justice Project"
-msgstr "Proyecto de justicia de vivienda pública de NYLAG"
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:59
-msgid "timeline.copy.iai_during_missing_reg"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:16
-msgid "timeline.copy.iai_possible_same_tenant"
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:27
+msgid "timeline.copy.increase_no_viol_prehstpa.vacancy_longevity_possible"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:77
+msgid "timeline.copy.nonreg_middle.vacancy_longevity_possible"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:85
+msgid "timeline.copy.nonreg_end.vacancy_longevity_same_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseViolPrehstpaEvidence.tsx:25
+msgid "timeline.copy.increase_viol_prehstpa.vacancy_longevity_possible"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:112
+msgid "timeline.copy.outdated.vacancy_longevity_possible"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:94
+msgid "timeline.copy.nonreg_end.vacancy_longevity_new_tenant"
+msgstr ""
+
+#. js-lingui-explicit-id
+#. placeholder {0}: formatTimelineCurrency(maxRent)
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:291
+msgid "timeline.copy.revoke_pref_posthstpa.tenancy_change_possible"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:132
+msgid "timeline.copy.posthstpa_increase.tenancy_change_possible"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:30
+msgid "timeline.copy.destab_sub_rehab_posthstpa.rehab_explanation_lead"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:211
+msgid "timeline.copy.posthstpa_increase.iai_lead.default.legal"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:147
+msgid "timeline.copy.nonreg_middle.posthstpa_iai_during_missing_reg"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:188
+msgid "timeline.copy.posthstpa_increase.iai_lead.noted.legal"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:116
+msgid "timeline.copy.destab_prehstpa_viol.vacancy_longevity_possible"
 msgstr ""
 
 #: src/Components/Pages/PageLayout/Header.tsx:48
@@ -1853,22 +2475,46 @@ msgstr ""
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsResourcesContent.tsx:40
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsResourcesContent.tsx:50
 msgid "Optional link"
-msgstr "Enlace opcional"
+msgstr ""
 
 #: src/Components/Pages/LoginPage/LoginDesktopView.tsx:63
 msgid "Or"
 msgstr ""
 
+#: src/Components/DynamsoftDemo/DynamsoftDemo.tsx:23
 #~ msgid "Or, if you are already on a mobile device with a camera, <0>launch scanner</0>"
 #~ msgstr ""
 
 #: src/Components/LoginQrLockup/LoginQrLockup.tsx:26
 msgid "Or, type this URL into your phone's browser:"
+msgstr "<<<<<<< HEAD"
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:207
+msgid "timeline.copy.destab_prehstpa_viol.other_explanations_lead"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:139
+msgid "timeline.copy.outdated.other_explanations_lead"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:116
+msgid "timeline.copy.nonreg_end.other_explanations_lead"
 msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:96
 msgid "Other ways to reduce your rent"
-msgstr "Otras formas de reducir el alquiler"
+msgstr ""
+
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:103
+msgid "Our guide explains what you can do, what each option involves, and what to consider before taking action."
+msgstr ""
+
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:103
+#~ msgid "Our guide explains what you can do, what each option involves, and what to consider before taking action.>>>>>>> report-page-shell"
+#~ msgstr ""
 
 #: src/Components/GlossaryLink/glossaryTerms.tsx:71
 msgid "overcharge damages"
@@ -1880,12 +2526,13 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NychaLearnMoreContent.tsx:42
 msgid "PACT Fact Sheet"
-msgstr "Hoja informativa"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NychaLearnMoreContent.tsx:52
 msgid "PACT Rights and Responsibilities Fact Sheet"
-msgstr "Hoja informativa sobre los derechos y responsabilidades de PACT"
+msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:374
 #~ msgid "Page"
 #~ msgstr ""
 
@@ -1908,11 +2555,11 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:26
 msgid "Phase 1: Gather information"
-msgstr "Fase 1: Recopilar información"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:66
 msgid "Phase 2: Take formal action"
-msgstr "Fase 2: Tomar medidas formales"
+msgstr ""
 
 #: src/Components/Pages/LoginPage/LoginDesktopView.tsx:79
 #: src/Components/Pages/LoginPage/LoginPhoneStep.tsx:55
@@ -1923,6 +2570,7 @@ msgstr ""
 msgid "Place each page on a flat surface and flatten any folds or curls as much as possible."
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:607
 #~ msgid "Place the pages against a dark background"
 #~ msgstr ""
 
@@ -1934,6 +2582,7 @@ msgstr ""
 #~ msgid "Please <0>re-scan the missing {0}</0>."
 #~ msgstr ""
 
+#: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:71
 #~ msgid "Please <0>re-scan the missing pages</0>."
 #~ msgstr ""
 
@@ -1946,8 +2595,8 @@ msgstr ""
 msgid "Please enter a valid 10-digit phone number."
 msgstr ""
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:69
-#: src/Components/Pages/Report/ReportEmailForm.tsx:78
+#: src/Components/Pages/Report/ReportEmailForm.tsx:71
+#: src/Components/Pages/Report/ReportEmailForm.tsx:80
 msgid "Please enter a valid email address."
 msgstr ""
 
@@ -1968,7 +2617,7 @@ msgstr ""
 msgid "Please enter the full monthly rent for the entire apartment. This will help us compare what you pay to what is listed in your rent history."
 msgstr ""
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:68
+#: src/Components/Pages/Report/ReportEmailForm.tsx:70
 msgid "Please enter your email address."
 msgstr ""
 
@@ -1984,7 +2633,7 @@ msgstr ""
 msgid "Please select Yes or No."
 msgstr ""
 
-#: src/Components/Pages/Report/Report.tsx:145
+#: src/Components/Pages/Report/Report.tsx:111
 msgid "Please sign in to generate your report."
 msgstr ""
 
@@ -1997,8 +2646,9 @@ msgid "Points show residential buildings with at least one rent-stabilized unit 
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:22
-msgid "timeline.copy.missing_reg_destab_heading"
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPosthstpaOverchargeEvidence.tsx:52
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:147
+msgid "timeline.copy.outdated.posthstpa_explanations_lead"
 msgstr ""
 
 #: src/Components/TimelineElement/TimelineElement.tsx:85
@@ -2010,12 +2660,26 @@ msgstr ""
 msgid "findings.result.potential_violation.title"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:21
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:21
+msgid "timeline.copy.destab_no_viol_prev_overcharge_prehstpa.prior_violations_heading"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:108
+msgid "preferential rent"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:109
+msgid "Preferential rent"
+msgstr ""
+
 #: src/Components/Pages/FindingsReview/fields/OcrFieldWrappers.tsx:63
 msgid "Preferential Rent"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:153
+#: src/Components/TimelineElement/copy/titles/titles.tsx:175
 msgid "timeline.title.pref_421a_viol"
 msgstr ""
 
@@ -2029,23 +2693,19 @@ msgstr ""
 msgid "findings.PREFRENT_421A.intro.title"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:147
-msgid "timeline.title.revoke_pref_viol_posthstpa"
-msgstr ""
-
 #: src/Components/Pages/Scanner/PreScanScreen.tsx:94
 msgid "Preparing your rent history record…"
 msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:104
 msgid "Previous exceptions that used to exist"
-msgstr "Excepciones anteriores que solían existir"
+msgstr ""
 
 #: src/Components/Pages/PageLayout/Footer.tsx:56
 msgid "Privacy policy"
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:546
 #~ msgid "Processing document scan…"
 #~ msgstr ""
 
@@ -2055,11 +2715,11 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:41
 msgid "Protections for rent stabilized tenants"
-msgstr "Protecciones para inquilinos con alquiler estabilizado"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:208
 msgid "Protections you have if you live in NYCHA housing"
-msgstr "Protecciones que tiene si vive en una vivienda de NYCHA"
+msgstr ""
 
 #: src/Components/Pages/Scanner/SkipOrRescanModal/SkipOrRescanModal.tsx:43
 msgid "Re-scan"
@@ -2084,18 +2744,20 @@ msgstr ""
 msgid "Re-scan page"
 msgstr ""
 
+#: src/Components/Pages/Scanner/ScanReviewRetakeGroup.tsx:50
 #~ msgid "Re-scan these pages"
 #~ msgstr ""
 
 #: src/Components/Pages/Landing/Landing.tsx:127
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:139
 msgid "Receive your rent history by mail. Take the first step to learning about your stabilized status and whether you’re paying too much rent."
-msgstr "Recibe tu historial de alquileres por correo. Da el primer paso para conocer tu estado estabilizado y si estás pagando demasiado el alquiler."
+msgstr ""
 
+#: src/Components/Pages/HistoryPage/HistoryPage.tsx:89
 #~ msgid "Recommended"
 #~ msgstr ""
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:218
+#: src/Components/Pages/Report/ReportEmailForm.tsx:222
 msgid "Remove"
 msgstr ""
 
@@ -2113,20 +2775,21 @@ msgstr "Historial de Alquiler NYC"
 msgid "Rent history report"
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:376
 #~ msgid "Rent history scan: {caption}"
 #~ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:76
 msgid "Rent increase notices"
-msgstr "Avisos de aumento de alquiler"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:79
 msgid "Rent payment records"
-msgstr "Comprobantes pago"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:108
 msgid "Rent reduction for decreased services"
-msgstr "Reducción de alquiler por servicios disminuidos"
+msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDecreasedServicesContent.tsx:9
 msgid "Rent-regulated tenants may be able to ask DHCR to reduce their rent when their landlord fails to provide required or essential services. This can include problems with an individual apartment or building-wide services, such as heat, hot water, elevators, or common areas."
@@ -2145,8 +2808,8 @@ msgid "Repeat for each page. Then tap \"Done\" to continue."
 msgstr ""
 
 #: src/Components/Pages/Report/Report.tsx:170
-msgid "Report"
-msgstr ""
+#~ msgid "Report"
+#~ msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycDiscriminationContent.tsx:57
 msgid "Report source of income discrimination"
@@ -2191,6 +2854,8 @@ msgstr ""
 #~ msgid "Restart scan"
 #~ msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:554
+#: src/Components/Pages/Scanner/Scanner.tsx:574
 #~ msgid "Restart scanning"
 #~ msgstr ""
 
@@ -2219,13 +2884,27 @@ msgstr ""
 msgid "Review and edit your rent history"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:33
+#: src/Components/TimelineElement/copy/implications/implications.tsx:57
+#: src/Components/TimelineElement/copy/implications/implications.tsx:89
+#: src/Components/TimelineElement/copy/implications/implications.tsx:143
+#: src/Components/TimelineElement/copy/implications/implications.tsx:167
+#: src/Components/TimelineElement/copy/implications/implications.tsx:191
+#: src/Components/TimelineElement/copy/implications/implications.tsx:214
+#: src/Components/TimelineElement/copy/implications/implications.tsx:237
+msgid "timeline.implications.review_next_steps"
+msgstr ""
+
 #: src/Components/AnalysisFlowProgress/analysisFlow.ts:40
 msgid "Review Scan"
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:337
 #~ msgid "Review your scanned pages before continuing. Full scan review UI will appear here."
 #~ msgstr ""
 
+#: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:447
 #~ msgid "Save address"
 #~ msgstr ""
 
@@ -2246,9 +2925,11 @@ msgstr ""
 msgid "Scan a new rent history"
 msgstr ""
 
+#: src/Components/DynamsoftDemo/DynamsoftDemo.tsx:16
 #~ msgid "Scan QR code with your smartphone to use your camera to scan your rent history"
 #~ msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:334
 #~ msgid "Scan review"
 #~ msgstr ""
 
@@ -2260,12 +2941,15 @@ msgstr ""
 msgid "Scan the QR code below to get started."
 msgstr ""
 
+#: src/Components/Pages/Home/Home.tsx:23
 #~ msgid "Scan your rent history"
 #~ msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:499
 #~ msgid "Scan your rent history document"
 #~ msgstr ""
 
+#: src/Components/Pages/HistoryPage/HistoryPage.tsx:86
 #~ msgid "Scan your rent history documents"
 #~ msgstr ""
 
@@ -2273,9 +2957,11 @@ msgstr ""
 msgid "Scan your rent history with your phone"
 msgstr ""
 
+#: src/Components/ScanBotDemo/ScanBotDemo.tsx:13
 #~ msgid "ScanBot"
 #~ msgstr ""
 
+#: src/Components/Pages/Home/Home.tsx:10
 #~ msgid "ScanBot Demo"
 #~ msgstr ""
 
@@ -2283,6 +2969,7 @@ msgstr ""
 msgid "Scanner is still loading. Please wait a moment and try again."
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:564
 #~ msgid "Scanning complete"
 #~ msgstr ""
 
@@ -2290,6 +2977,7 @@ msgstr ""
 msgid "Scanning in process"
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:539
 #~ msgid "Scanning in progress..."
 #~ msgstr ""
 
@@ -2318,8 +3006,7 @@ msgid "See if you are eligible for a free attorney in housing court"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:34
-#: src/Components/TimelineElement/copy/implications/implications.tsx:59
+#: src/Components/TimelineElement/copy/implications/implications.tsx:112
 msgid "timeline.implications.see_next_steps"
 msgstr ""
 
@@ -2411,8 +3098,7 @@ msgstr ""
 msgid "Something went wrong while verifying your code."
 msgstr ""
 
-#: src/Components/Pages/Report/Report.tsx:85
-#: src/Components/Pages/Report/ReportEmailForm.tsx:160
+#: src/Components/Pages/Report/ReportEmailForm.tsx:162
 msgid "Something went wrong. Please try again."
 msgstr ""
 
@@ -2424,6 +3110,14 @@ msgstr ""
 msgid "Stabilized NYC"
 msgstr ""
 
+#: src/Components/GlossaryLink/glossaryTerms.tsx:98
+msgid "standard allowable rent increase"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:99
+msgid "Standard allowable rent increase"
+msgstr ""
+
 #: src/Components/GlossaryLink/glossaryTerms.tsx:88
 msgid "standard RGB increases"
 msgstr ""
@@ -2432,6 +3126,7 @@ msgstr ""
 msgid "Standard RGB increases"
 msgstr ""
 
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:113
 #~ msgid "Start analysis"
 #~ msgstr ""
 
@@ -2448,9 +3143,11 @@ msgstr ""
 msgid "Started {startedOn}"
 msgstr ""
 
+#: src/Components/Pages/AccountPage/AccountPage.tsx:17
 #~ msgid "Started Feb 3, 2026"
 #~ msgstr ""
 
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:112
 #~ msgid "Starting analysis…"
 #~ msgstr ""
 
@@ -2458,27 +3155,35 @@ msgstr ""
 msgid "Step {stepNumber}: {titleText}"
 msgstr ""
 
+#: src/Components/Pages/HistoryPage/HistoryPage.tsx:68
 #~ msgid "Step 1: Upload"
 #~ msgstr ""
 
+#: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:301
 #~ msgid "Step 3: Confirm address"
 #~ msgstr ""
 
+#: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:299
 #~ msgid "Step 3: Enter address"
 #~ msgstr ""
 
+#: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:301
 #~ msgid "Step 4: Confirm address"
 #~ msgstr ""
 
+#: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:299
 #~ msgid "Step 4: Enter address"
 #~ msgstr ""
 
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:119
 #~ msgid "Step 4: Provide your rent"
 #~ msgstr ""
 
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:56
 #~ msgid "Step 5: Provide your rent"
 #~ msgstr ""
 
+#: src/Components/Pages/FindingsOverview/FindingsOverviewPage.tsx:61
 #~ msgid "Step 5: What we found"
 #~ msgstr ""
 
@@ -2502,6 +3207,14 @@ msgstr ""
 msgid "Substantial rehabilitation"
 msgstr ""
 
+#: src/Components/GlossaryLink/glossaryTerms.tsx:127
+msgid "succession"
+msgstr ""
+
+#: src/Components/GlossaryLink/glossaryTerms.tsx:127
+msgid "Succession"
+msgstr ""
+
 #: src/Components/TimelineElement/TimelineElement.tsx:192
 msgid "Supporting evidence"
 msgstr ""
@@ -2510,11 +3223,20 @@ msgstr ""
 msgid "Suspect an overcharge?"
 msgstr ""
 
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:75
+msgid "Take formal action"
+msgstr ""
+
+#: src/Components/Pages/Scanner/Scanner.tsx:602
 #~ msgid "Take photos in a well lit location and enable your camera flash"
 #~ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:89
 msgid "Take your case to Supreme Court"
+msgstr ""
+
+#: src/Components/Pages/Report/ReportTakeawaysSection.tsx:13
+msgid "Takeaways"
 msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/assertYourRightsSections.tsx:39
@@ -2566,23 +3288,118 @@ msgid "That code is incorrect. Try again."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/compose/missingReg.tsx:11
-msgid "timeline.copy.missing_reg"
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:108
+msgid "timeline.copy.posthstpa_increase.unexplained_amount"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegExplainedByHrvdParagraph.tsx:11
-msgid "timeline.copy.missing_reg_explained_by_hrvd"
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:106
+msgid "timeline.copy.destab_prehstpa_viol.unexplained_to_threshold"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegistrationFromYearParagraph.tsx:11
-msgid "timeline.copy.missing_registration_from_year"
+#: src/Components/TimelineElement/copy/paragraphs/MismatchViolEvidence.tsx:29
+msgid "timeline.copy.mismatch.rh_legal_rent_step"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:160
-msgid "timeline.title.missing_reg"
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:40
+msgid "timeline.copy.posthstpa_increase.rent_from_prior_year.pref"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPosthstpaOverchargeEvidence.tsx:41
+msgid "timeline.copy.nonreg_end.rent_increase_step.pref"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:68
+msgid "timeline.copy.outdated.rent_increase_step.pref"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
+msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
+msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddlePrehstpaEvidence.tsx:18
+msgid "timeline.copy.nonreg_middle.missing_reg_between_years_glossary"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:294
+msgid "timeline.title.nonreg_end_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:32
+msgid "timeline.copy.nonreg_end.missing_reg_onward"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:315
+msgid "timeline.title.nonreg_end_overcharge"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:282
+msgid "timeline.title.nonreg_middle_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:25
+msgid "timeline.copy.nonreg_middle.missing_reg_between_years"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:265
+msgid "timeline.title.nonreg_middle_overcharge"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:37
+msgid "timeline.title.destab_no_viol_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:72
+msgid "timeline.title.destab_no_viol_hrvd_prev_overcharge_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:62
+msgid "timeline.title.destab_hrvd_no_viol_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:51
+msgid "timeline.title.destab_no_viol_prev_overcharge_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:83
+msgid "timeline.title.destab_viol_posthstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:12
+msgid "timeline.title.destab_viol_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:196
+msgid "timeline.title.destab_sub_rehab_posthstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:22
+msgid "timeline.title.destab_hrvd_viol_prehstpa"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2591,8 +3408,13 @@ msgid "timeline.copy.exempt_starting_year"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:178
-msgid "timeline.title.destab_sub_rehab_posthstpa"
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
+msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
+msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2601,7 +3423,7 @@ msgid "timeline.copy.temp_exemption"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:166
+#: src/Components/TimelineElement/copy/titles/titles.tsx:182
 msgid "timeline.title.temp_exemption"
 msgstr ""
 
@@ -2659,6 +3481,7 @@ msgstr ""
 msgid "The information on this page is not legal advice and is not a substitute for advice from a lawyer."
 msgstr ""
 
+#: src/Components/Pages/PageLayout/Footer.tsx:17
 #~ msgid "The information on this website does not constitute legal advice and must not be used as a substitute for the advice of a lawyer qualified to give advice on legal issues pertaining to housing."
 #~ msgstr ""
 
@@ -2670,6 +3493,21 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/VacancyLongevityBonusParagraph.tsx:37
 msgid "timeline.copy.vacancy_longevity_bonus.vacancy_only"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:104
+msgid "timeline.copy.nonreg_end.vacancy_disqualifier"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:241
+msgid "timeline.copy.posthstpa_increase.iai_permission"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:37
+msgid "timeline.copy.destab_sub_rehab_posthstpa.rehab_permission"
 msgstr ""
 
 #: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:200
@@ -2706,16 +3544,6 @@ msgstr ""
 msgid "timeline.copy.legal_rent_exceeds_allowed.bonus_only"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/LegalRentInLastRegYearParagraph.tsx:19
-msgid "timeline.copy.legal_rent_in_last_reg_year"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/LegalRentLastRegYearParagraph.tsx:18
-msgid "timeline.copy.legal_rent_last_reg_year"
-msgstr ""
-
 #: src/Components/Pages/RightsPages/KnowYourRights/content/RsRentIncreaseLimitsContent.tsx:11
 msgid "The maximum rent increase percentage for rent stabilized leases starting after October 1, 2026 is 0% due to the current rent freeze. <0>Learn more about the current rent freeze</0>."
 msgstr ""
@@ -2730,11 +3558,6 @@ msgstr ""
 msgid "timeline.copy.hrvd_threshold.met"
 msgstr ""
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegDestabilizationList.tsx:41
-msgid "timeline.copy.missing_reg_could_indicate_destab"
-msgstr ""
-
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycEvictionProtectionsContent.tsx:13
 msgid "The only way your landlord can legally evict you is through an eviction lawsuit in housing court. Lockouts (also known as unlawful evictions or self-help evictions) are illegal. All tenants, including those in private residential programs, have the right to stay in their home unless they choose to leave or are evicted through a court process."
 msgstr ""
@@ -2745,8 +3568,23 @@ msgid "timeline.copy.rent_in_year.preferential"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:133
+msgid "timeline.title.increase_pref_viol_posthstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:144
+msgid "timeline.title.increase_pref_no_viol_posthstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREFRENT_POSTHSTPA/ReviewCopy.tsx:24
 msgid "findings.OVERCHARGE_PREFRENT_POSTHSTPA.intro.description"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:345
+msgid "timeline.copy.posthstpa_increase.pref_rent_within_allowed"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2765,18 +3603,23 @@ msgid "timeline.copy.preferential_tenancy_limit.exceeds"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:72
-msgid "timeline.copy.nonreg_stabilized_despite_missing_reg"
+#: src/Components/TimelineElement/copy/titles/titles.tsx:168
+msgid "timeline.title.revoke_pref_no_viol_posthstpa"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:39
-msgid "timeline.copy.reported_rent_rgb_comparison.within"
+#: src/Components/TimelineElement/copy/titles/titles.tsx:158
+msgid "timeline.title.revoke_pref_viol_posthstpa"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/ReportedRentRgbParagraphs.tsx:50
-msgid "timeline.copy.reported_rent_rgb_comparison.exceeds"
+#: src/Components/TimelineElement/copy/titles/titles.tsx:244
+msgid "timeline.title.mismatch_viol"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:35
+msgid "timeline.copy.nonreg_end.rent_within_allowable_despite_missing_reg"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2790,17 +3633,68 @@ msgid "findings.OVERCHARGE_PREHSTPA.result.confirmed.body"
 msgstr "El alquiler regulado legal aumentó de ${rent0} en {year0} a ${rent1} en {year1}, y los bonos permitidos podrían no explicar completamente el salto."
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:223
+msgid "timeline.title.outdated_viol"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:106
+msgid "timeline.title.increase_no_viol_prehstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/titles/titles.tsx:122
+msgid "timeline.title.increase_legal_viol_posthstpa"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/OVERCHARGE_PREHSTPA/ReviewCopy.tsx:29
 msgid "findings.OVERCHARGE_PREHSTPA.intro.description"
 msgstr "El alquiler subió un {percentIncrease}% en un año. Verificaremos si este aumento puede explicarse mediante bonos permitidos."
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:104
+msgid "timeline.copy.increase_no_viol_prehstpa.rent_within_allowed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddlePrehstpaEvidence.tsx:37
+msgid "timeline.copy.nonreg_middle.rent_within_allowable_despite_missing_reg"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:76
+msgid "timeline.copy.destab_prehstpa_viol.rent_listed"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:51
+msgid "timeline.copy.posthstpa_increase.rent_from_prior_year.legal"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:52
+msgid "timeline.copy.nonreg_end.rent_increase_step"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregMiddleOverchargeEvidence.tsx:45
+msgid "timeline.copy.nonreg_middle.rent_increase_step"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:79
+msgid "timeline.copy.outdated.rent_increase_step.legal"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:268
+msgid "timeline.copy.revoke_pref_posthstpa.rent_transition"
+msgstr ""
+
 #: src/Components/Pages/RightsPages/KnowYourRights/content/GceRentIncreaseLimitsContent.tsx:24
 msgid "The state housing agency must publish each year’s “Reasonable Rent Increases” by August. The current maximum that your landlord can increase your rent by is {INCREASE_PCT_STR}%."
 msgstr ""
-
-#: src/Components/Pages/RightsPages/KnowYourRights/content/GceRentIncreaseLimitsContent.tsx:20
-#~ msgid "The state housing agency must publish each year’s “Reasonable Rent Increases” by August. The current maximum that your landlord can increase your rent by is 8.38%."
-#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/IncreasePreferentialParagraphs.tsx:98
@@ -2813,7 +3707,12 @@ msgid "timeline.copy.tenant_change.unchanged"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:44
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:30
+msgid "timeline.copy.nonreg_end_rh_ends.destab_during_gap"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:97
 msgid "timeline.implications.improper_overcharge"
 msgstr ""
 
@@ -2828,13 +3727,25 @@ msgid "findings.OVERCHARGE_PREFRENTREMOVED_POSTHSTPA.ocr.no_pref_rent_label"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/MissingRegNoReasonProvidedParagraph.tsx:5
-msgid "timeline.copy.missing_reg_no_reason_provided"
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:325
+msgid "timeline.copy.revoke_pref_posthstpa.no_pref_listed"
 msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/NoReasonProvidedParagraph.tsx:5
 msgid "timeline.copy.no_reason_provided"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabHrvdNoViolPrehstpaEvidence.tsx:61
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrehstpaEvidence.tsx:61
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:82
+msgid "timeline.copy.destab_no_viol_prehstpa.hrvd_threshold_met"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:88
+msgid "timeline.copy.destab_no_viol_hrvd_prev_overcharge_prehstpa.hrvd_threshold_met"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -2875,6 +3786,7 @@ msgstr ""
 msgid "This may take up to 30 seconds."
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:389
 #~ msgid "This page could not be processed correctly. Use Restart scanning to capture a clearer image of every page."
 #~ msgstr ""
 
@@ -2890,62 +3802,61 @@ msgstr ""
 msgid "This resume link is missing required information."
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabHrvdNoViolPrehstpaEvidence.tsx:19
+#: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrehstpaEvidence.tsx:19
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:11
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:19
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseNoViolEvidence.tsx:17
+msgid "timeline.copy.increase_no_viol_prehstpa.explanation_intro"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:13
+msgid "timeline.copy.posthstpa_violation_evidence_intro"
+msgstr ""
+
 #: src/Components/Pages/Landing/Landing.tsx:163
 msgid "This tool was created by JustFix, in collaboration with leading rent history experts."
 msgstr ""
 
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:242
 #~ msgid "This will help in our analysis of your rent history TK"
 #~ msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:288
 #~ msgid "Timed out waiting for scans to finish processing. Use Restart scanning or try again later."
 #~ msgstr ""
 
-#~ msgid "timeline.copy.missing_reg_destab_list.bonuses"
-#~ msgstr ""
-
-#~ msgid "timeline.copy.posthstpa_nonreg_investigate"
-#~ msgstr ""
-
-#~ msgid "timeline.implications.posthstpa_missing_registration"
-#~ msgstr ""
-
-#~ msgid "timeline.title.a421_pref_viol"
-#~ msgstr ""
-
-#~ msgid "timeline.title.no_violation_destab_prehstpa"
-#~ msgstr ""
-
-#~ msgid "timeline.title.no_violation_destabilization_prehstpa"
-#~ msgstr ""
-
-#~ msgid "timeline.title.nonreg_destab_prehstpa"
-#~ msgstr ""
-
-#~ msgid "timeline.title.nonreg_viol_posthstpa_same_tenant"
-#~ msgstr ""
-
-#~ msgid "timeline.title.nonregistration_posthstpa_new_tenant"
-#~ msgstr ""
-
-#~ msgid "timeline.title.violation_destab_posthstpa"
-#~ msgstr ""
-
-#~ msgid "timeline.title.violation_destab_prehstpa"
-#~ msgstr ""
+#: src/Components/Pages/Report/ReportTimelineSection.tsx:29
+msgid "Timeline of events"
+msgstr ""
 
 #: src/Components/Pages/Scanner/PreScanScreen.tsx:80
 msgid "Tips for a successful scan"
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:593
 #~ msgid "Tips for getting a high quality scan"
 #~ msgstr ""
 
+#: src/Components/Pages/FindingsOverview/FindingsOverviewPage.tsx:105
 #~ msgid "to check if there is a way they may or may not be explained."
 #~ msgstr ""
 
 #: src/Components/Pages/FindingsReview/steps/OcrConfirmStep.tsx:85
 msgid "to confirm the information below matches."
 msgstr "para confirmar que la información a continuación coincide."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:91
+msgid "timeline.copy.destab_prehstpa_viol.hrvd_threshold"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/PosthstpaIncreaseViolationEvidence.tsx:234
+msgid "timeline.copy.posthstpa_increase.iai_cost_records"
+msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/IaiNeededParagraph.tsx:16
@@ -3018,6 +3929,10 @@ msgstr ""
 msgid "Unable to load the scanner. Please refresh the page and try again."
 msgstr ""
 
+#: src/Components/Pages/Report/Report.tsx:161
+msgid "Unable to load your report. Please try again."
+msgstr ""
+
 #: src/Components/Pages/Scanner/Scanner.tsx:235
 #: src/Components/Pages/Scanner/Scanner.tsx:265
 #: src/Components/Pages/Scanner/Scanner.tsx:293
@@ -3044,6 +3959,7 @@ msgstr ""
 msgid "Unable to save your answers. Please try again."
 msgstr ""
 
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:105
 #~ msgid "Unable to save your rent. Please try again."
 #~ msgstr ""
 
@@ -3051,6 +3967,7 @@ msgstr ""
 msgid "Unable to send resume link right now."
 msgstr ""
 
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:104
 #~ msgid "Unable to start analysis. Please try again."
 #~ msgstr ""
 
@@ -3076,12 +3993,7 @@ msgid "Unit number"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:29
-msgid "timeline.implications.missing_registration"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/implications/implications.tsx:53
+#: src/Components/TimelineElement/copy/implications/implications.tsx:106
 msgid "timeline.implications.rgb_overcharge"
 msgstr ""
 
@@ -3098,6 +4010,7 @@ msgstr "Tipo de hallazgo no compatible: {0}"
 msgid "Untitled rent history"
 msgstr ""
 
+#: src/Components/Pages/Home/Home.tsx:12
 #~ msgid "Upload your rent history"
 #~ msgstr ""
 
@@ -3109,9 +4022,11 @@ msgstr ""
 msgid "Use our built-in scanner to photograph each page. No app download needed."
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:502
 #~ msgid "Use you mobile phone's camera to scan each page of your rent history document. We will digitize the information for you to review before we analyze the contents to identify suspicious rent increases."
 #~ msgstr ""
 
+#: src/Components/Pages/Home/Home.tsx:14
 #~ msgid "Use your mobile phone's camera to scan your rent history document and analyze the contents to identify suspicious rent increases that may indicate illegal overcharges."
 #~ msgstr ""
 
@@ -3135,6 +4050,7 @@ msgstr "Valores confirmados"
 msgid "Verification code"
 msgstr ""
 
+#: src/Components/Pages/LoginPage/LoginPage.tsx:302
 #~ msgid "Verification digit {0}"
 #~ msgstr ""
 
@@ -3142,8 +4058,13 @@ msgstr ""
 msgid "Verify"
 msgstr ""
 
+#: src/Components/Pages/Landing/Landing.tsx:31
 #~ msgid "View map of rent-stabilized buildings"
 #~ msgstr ""
+
+#: src/Components/Pages/Report/ReportTimelineSection.tsx:33
+msgid "View rent history"
+msgstr ""
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:252
 #: src/Components/Pages/FindingsOverview/FindingsOverviewPage.tsx:141
@@ -3151,6 +4072,7 @@ msgstr ""
 msgid "View report"
 msgstr ""
 
+#: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:203
 #~ msgid "View scanned document"
 #~ msgstr ""
 
@@ -3158,10 +4080,16 @@ msgstr ""
 msgid "Visit JustFix"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:37
+msgid "timeline.copy.nonreg_end_rh_ends.destab_ways_lead"
+msgstr ""
+
 #: src/Components/Pages/Scanner/ScanReviewCallouts.tsx:152
 #~ msgid "We are still processing some of your scanned pages. You can continue with the pages we have so far, or wait for processing to finish."
 #~ msgstr ""
 
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:117
 #~ msgid "We ask for your monthly rent so that we can calculate if you are currently being overcharged."
 #~ msgstr ""
 
@@ -3173,13 +4101,16 @@ msgstr ""
 msgid "We could not find an account for this phone number."
 msgstr ""
 
+#: src/Components/Pages/PreFlow/PreFlow.tsx:91
+#: src/Components/Pages/PreFlow/PreFlow.tsx:159
 #~ msgid "We could not find an existing report for this number."
 #~ msgstr ""
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:149
+#: src/Components/Pages/Report/ReportEmailForm.tsx:151
 msgid "We could not generate your report PDF. Please try again."
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:489
 #~ msgid "We couldn't combine your pages. Please try again."
 #~ msgstr ""
 
@@ -3211,6 +4142,7 @@ msgstr ""
 msgid "We may be missing some of your rent history"
 msgstr ""
 
+#: src/Components/Pages/LoginPage/LoginPage.tsx:98
 #~ msgid "We requested your code. Delivery may take a moment."
 #~ msgstr ""
 
@@ -3218,6 +4150,7 @@ msgstr ""
 msgid "We review your scans to make sure every page is clear and complete before analysis."
 msgstr ""
 
+#: src/Components/Pages/LoginPage/LoginPage.tsx:281
 #~ msgid "We sent a code to"
 #~ msgstr ""
 
@@ -3246,7 +4179,7 @@ msgstr ""
 msgid "We weren't able to read your document"
 msgstr ""
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:178
+#: src/Components/Pages/Report/ReportEmailForm.tsx:182
 msgid "We will generate your report PDF and email it to you. You can optionally send copies to other people you trust."
 msgstr ""
 
@@ -3262,6 +4195,7 @@ msgstr ""
 msgid "We'll send you a text when your results are ready, in case you close this page."
 msgstr ""
 
+#: src/Components/Pages/PreFlow/PreFlow.tsx:266
 #~ msgid "We'll text you a code to verify and save your progress."
 #~ msgstr ""
 
@@ -3278,13 +4212,13 @@ msgid "We've found potential violations in your apartment's rent history."
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:59
-msgid "findings.NONREGISTRATION_PREHSTPA.vacancy.body"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:50
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.vacancy.body"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:50
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.vacancy.body"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:59
+msgid "findings.NONREGISTRATION_PREHSTPA.vacancy.body"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -3321,6 +4255,7 @@ msgstr ""
 msgid "What is the last year of rent registration shown on your document?"
 msgstr ""
 
+#: src/Components/Pages/RentQuestions/RentQuestions.tsx:237
 #~ msgid "What is the total monthly rent for your entire apartment?"
 #~ msgstr ""
 
@@ -3342,12 +4277,20 @@ msgstr ""
 
 #: src/Components/AnalysisFlowProgress/analysisFlow.ts:43
 msgid "What we found"
-msgstr ""
+msgstr "<<<<<<< HEAD"
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDecreasedServicesContent.tsx:54
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrNeighborsContent.tsx:37
 msgid "What you can do"
 msgstr ""
+
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:38
+msgid "What you can do next"
+msgstr ""
+
+#: src/Components/Pages/Report/ReportNextStepsSection.tsx:38
+#~ msgid "What you can do next>>>>>>> report-page-shell"
+#~ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrSupremeCourtContent.tsx:44
 msgid "What you may be able to recover"
@@ -3355,6 +4298,11 @@ msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrNeighborsContent.tsx:25
 msgid "What you might learn"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:43
+msgid "timeline.copy.destab_sub_rehab_posthstpa.rehab_permanent_exempt"
 msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycOrganizeContent.tsx:22
@@ -3446,13 +4394,13 @@ msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.intro.eyebrow"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:13
-msgid "findings.NONREGISTRATION_PREHSTPA.intro.eyebrow"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:12
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.intro.eyebrow"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:12
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.intro.eyebrow"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:13
+msgid "findings.NONREGISTRATION_PREHSTPA.intro.eyebrow"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -3482,7 +4430,7 @@ msgstr "Sí"
 msgid "Yes, this matches my document"
 msgstr "Sí, coincide con mi documento"
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:84
+#: src/Components/Pages/Report/ReportEmailForm.tsx:86
 msgid "You can add up to 10 additional recipients."
 msgstr ""
 
@@ -3561,6 +4509,46 @@ msgid "You must allow access to your device's camera to scan your document"
 msgstr ""
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:77
+msgid "timeline.implications.nonreg_end_rh_ends.question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:20
+msgid "timeline.implications.destab_sub_rehab_posthstpa.question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:177
+msgid "timeline.implications.nonreg_end_same_tenant_question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:201
+msgid "timeline.implications.nonreg_end_new_tenant_question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:43
+msgid "timeline.implications.destabilization_question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:224
+msgid "timeline.implications.revoke_pref_posthstpa_question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:130
+msgid "timeline.implications.posthstpa_rent_increase_question"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/implications/implications.tsx:153
+msgid "timeline.implications.mismatch_viol_question"
+msgstr ""
+
+#. js-lingui-explicit-id
 #: src/Components/Pages/FindingsReview/findings/PREFRENT_421A/ReviewCopy.tsx:57
 msgid "findings.PREFRENT_421A.result.dismissed.body"
 msgstr ""
@@ -3599,7 +4587,7 @@ msgid "Your apartment"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/titles/titles.tsx:172
+#: src/Components/TimelineElement/copy/titles/titles.tsx:188
 msgid "timeline.title.still_stab"
 msgstr ""
 
@@ -3638,8 +4626,17 @@ msgstr ""
 msgid "findings.NONREGISTRATION_PREHSTPA.result.potential_violation.no.body"
 msgstr ""
 
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:20
+msgid "timeline.copy.nonreg_end_rh_ends.apartment_data_up_to"
+msgstr ""
+
 #: src/api/account/errors.ts:171
 msgid "Your code expired. Request a new code."
+msgstr ""
+
+#: src/Components/Pages/Report/ReportHeroSection.tsx:24
+msgid "Your confirmed address will appear here."
 msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:32
@@ -3650,10 +4647,6 @@ msgstr ""
 msgid "Your current monthly rent + {INCREASE_PCT_STR}%"
 msgstr ""
 
-#: src/Components/Pages/RightsPages/KnowYourRights/content/GceRentIncreaseLimitsContent.tsx:35
-#~ msgid "Your current monthly rent + 8.82%"
-#~ msgstr ""
-
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/CurrentRentRgbComparisonParagraph.tsx:25
 msgid "timeline.copy.current_rent_rgb_comparison.within"
@@ -3662,18 +4655,13 @@ msgstr ""
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/CurrentRentRgbComparisonParagraph.tsx:36
 msgid "timeline.copy.current_rent_rgb_comparison.exceeds"
-msgstr ""
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:69
-msgid "timeline.copy.nonreg_no_viol_same_tenant_stabilized"
-msgstr ""
+msgstr "<<<<<<< HEAD"
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrDhcrComplaintContent.tsx:70
 msgid "Your DHCR rent history"
 msgstr ""
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:190
+#: src/Components/Pages/Report/ReportEmailForm.tsx:194
 msgid "Your email (required)"
 msgstr ""
 
@@ -3705,41 +4693,63 @@ msgstr ""
 msgid "Your landlord will need to provide a good cause reason for ending a tenancy. Even if your lease expires, your landlord cannot evict you, as long as you abide by the terms of your expired lease."
 msgstr ""
 
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregSameTenantOverchargeSteps.tsx:25
-msgid "timeline.copy.iai_permission_required_same_tenant"
-msgstr ""
-
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrNeighborsContent.tsx:49
 msgid "Your legal right"
 msgstr ""
 
+#: src/Components/AnalysisFlowProgress/analysisFlow.ts:30
 #~ msgid "Your rent amount"
 #~ msgstr ""
 
-#: src/Components/DocumentLink/DocumentLink.tsx:29
+#: src/Components/DocumentLink/DocumentLink.tsx:21
 msgid "your rent history"
 msgstr "su historial de alquiler"
 
-#: src/Components/DocumentLink/DocumentLink.tsx:34
+#: src/Components/DocumentLink/DocumentLink.tsx:36
 msgid "Your rent history"
-msgstr "Su historial de alquiler"
+msgstr "Su historial de alquiler<<<<<<< HEAD"
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:45
+msgid "timeline.copy.destab_prehstpa_viol.hrvd_intro.noted"
+msgstr ""
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/OutdatedViolEvidence.tsx:42
+msgid "timeline.copy.outdated.rh_ends_at_year"
+msgstr ""
+
+#: src/Components/Pages/Report/ReportHeroSection.tsx:55
+msgid "Your Rent History Report"
+msgstr ""
 
 #: src/Components/Pages/AccountPage/AccountPage.tsx:222
 msgid "Your rent history report(s)"
 msgstr ""
+
+#: src/Components/Pages/Report/ReportHeroSection.tsx:50
+#~ msgid "Your Rent History Report>>>>>>> report-page-shell"
+#~ msgstr ""
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/compose/stillStab.tsx:11
 msgid "timeline.copy.still_stab"
 msgstr ""
 
-#: src/Components/Pages/Report/ReportEmailForm.tsx:139
-msgid "Your report PDF was generated, but we could not send the email. You can download it below or try again."
+#: src/Components/Pages/Report/ReportEmailForm.tsx:141
+msgid "Your report PDF was generated, but we could not send the email. Please try again or contact support if the problem continues."
 msgstr ""
 
+#: src/Components/Pages/Report/ReportEmailForm.tsx:139
+#~ msgid "Your report PDF was generated, but we could not send the email. You can download it below or try again."
+#~ msgstr ""
+
 #: src/Components/Pages/Report/Report.tsx:120
-msgid "Your report was emailed successfully. You can also download it above."
+#~ msgid "Your report was emailed successfully. You can also download it above."
+#~ msgstr ""
+
+#: src/Components/Pages/Report/Report.tsx:86
+msgid "Your report was emailed successfully. You can email it again from this page if needed."
 msgstr ""
 
 #: src/Components/Pages/RightsPages/KnowYourRights/knowYourRightsSections.tsx:79
@@ -3804,12 +4814,15 @@ msgstr ""
 #~ msgid "Your scanned pages are missing registration years: <0>{rangesLabel}</0>. Add or re-scan pages to fill the gaps before continuing."
 #~ msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:472
 #~ msgid "Your session is missing a rent history record."
 #~ msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:450
 #~ msgid "Your session is missing a rent history record. Go back and continue from the rent history step before scanning."
 #~ msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:521
 #~ msgid "Your session is missing a rent history record. Go back to login and try again."
 #~ msgstr ""
 
@@ -3821,5 +4834,6 @@ msgstr ""
 msgid "Your session is missing login data. Go back to login and try again."
 msgstr ""
 
+#: src/Components/Pages/Scanner/Scanner.tsx:236
 #~ msgid "Your session is missing login or rent history data. Go back and try again."
 #~ msgstr ""

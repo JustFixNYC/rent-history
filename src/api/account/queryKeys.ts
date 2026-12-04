@@ -9,6 +9,8 @@ export const accountQueryKeys = {
     [...accountRoot, "analysis-pages", historyId] as const,
   findingsState: (historyId: string) =>
     [...accountRoot, "findings-state", historyId] as const,
+  reportContent: (historyId: string) =>
+    [...accountRoot, "report-content", historyId] as const,
   profile: () => [...accountRoot, "profile"] as const,
   histories: () => [...accountRoot, "histories"] as const,
 };

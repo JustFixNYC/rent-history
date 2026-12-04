@@ -29,3 +29,14 @@ export function requireTimelineField<T>(
   }
   return value;
 }
+
+/** Calendar year from RhHistory `current_rent_date` for outdated timeline copy. */
+export function getRentAnswerYear(currentRentDate: string): number {
+  const parsed = Date.parse(currentRentDate);
+  if (Number.isNaN(parsed)) {
+    throw new Error(
+      "Timeline copy invalid data field: current_rent_date (unparseable date)"
+    );
+  }
+  return new Date(parsed).getFullYear();
+}

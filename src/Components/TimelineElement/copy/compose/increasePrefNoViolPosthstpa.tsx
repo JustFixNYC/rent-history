@@ -1,10 +1,6 @@
 import { requireTimelineField } from "../../format";
 import type { TimelineElementData } from "../../types";
-import {
-  PreferentialRentExplainedByTenancyParagraph,
-  TenantChangeParagraph,
-} from "../paragraphs/IncreasePreferentialParagraphs";
-import { RentInYearParagraph } from "../paragraphs/RentInYearParagraph";
+import { IncreasePrefNoViolPosthstpaEvidence } from "../paragraphs/PosthstpaIncreaseNoViolEvidence";
 import { IncreasePrefNoViolPosthstpaTitle } from "../titles/titles";
 import type { TimelineComposerContext, TimelineContent } from "./types";
 
@@ -13,23 +9,39 @@ export function composeIncreasePrefNoViolPosthstpa(
   context: TimelineComposerContext
 ): TimelineContent {
   const findingYear = context.findingYear;
+  const previousYear = requireTimelineField(
+    data.previous_year,
+    "previous_year"
+  );
+  const previousRent = requireTimelineField(
+    data.previous_rent,
+    "previous_rent"
+  );
   const prefRent = requireTimelineField(data.pref_rent, "pref_rent");
+  const maxRent = requireTimelineField(data.max_rent, "max_rent");
+  const unexplainedAmount = requireTimelineField(
+    data.unexplained_amount,
+    "unexplained_amount"
+  );
+  const leaseTerm = requireTimelineField(data.lease_term, "lease_term");
 
   return {
-    title: <IncreasePrefNoViolPosthstpaTitle />,
+    title: (
+      <IncreasePrefNoViolPosthstpaTitle
+        previousYear={previousYear}
+        findingYear={findingYear}
+      />
+    ),
     description: (
-      <>
-        <RentInYearParagraph
-          rentKind="preferential"
-          year={findingYear}
-          amount={prefRent}
-        />
-        <TenantChangeParagraph changed />
-        <PreferentialRentExplainedByTenancyParagraph
-          year={findingYear}
-          prefRent={prefRent}
-        />
-      </>
+      <IncreasePrefNoViolPosthstpaEvidence
+        previousYear={previousYear}
+        findingYear={findingYear}
+        previousRent={previousRent}
+        prefRent={prefRent}
+        maxRent={maxRent}
+        unexplainedAmount={unexplainedAmount}
+        leaseTerm={leaseTerm}
+      />
     ),
   };
 }

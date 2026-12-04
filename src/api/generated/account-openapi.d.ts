@@ -472,6 +472,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/rh/history/combine-pages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Combine RhPages into RhHistory.data_initial
+         * @description Merges all pages for the given history (deduplicated by start_year/end_year, document-ordered), validates a contiguous reg_year sequence, applies pipeline transforms, sets is_421a_rh / is_j51_rh, and stores the result on data_initial and data_current (deep copy; same row shape). Does not return the merged table.
+         */
+        post: operations["history_combine_pages_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rh/history/report-content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get report timeline items for a history
+         * @description Computes timeline_items on read from data_current and history metadata. Requires combine-pages, completed findings analysis, and an empty findings review queue.
+         */
+        get: operations["history_report_content_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rh/history/run-analysis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run findings analysis on combined history data
+         * @description Runs analysis on existing data_current (from combine-pages), populates findings_initial and findings_current, and returns the review queue.
+         */
+        post: operations["history_run_analysis_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rh/history/scan-review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Scan review poll for a RhHistory
+         * @description DB-only poll comparing RhPage row count to client `expected_page_count`. HTTP 200 `status`: `pending` while fewer pages exist than expected (unless `accept_partial=true`), or `ready` after dedupe and gap detection. HTTP 400 when `accept_partial=true` and no pages exist yet.
+         */
+        get: operations["history_scan_review_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -532,9 +612,11 @@ export interface components {
          *     * `s3_key_access_denied` - S3 key access denied
          *     * `rh_page_not_found` - RH page not found
          *     * `presign_not_found` - Presign row not found for upload ack
+         *     * `combine_pages_failed` - combine_pages_failed
+         *     * `analysis_already_run` - analysis_already_run
          * @enum {string}
          */
-        ErrorCodeEnum: "otp_expired" | "otp_invalid" | "otp_locked" | "magic_link_expired" | "magic_link_invalid" | "profile_not_found" | "history_not_found" | "rh_profile_not_found" | "rh_history_not_found" | "history_profile_mismatch" | "invalid_phone_number" | "validation_error" | "invalid_client" | "unauthorized_client" | "nycdb_not_configured" | "nycdb_query_failed" | "finding_not_found" | "findings_not_initialized" | "storage_not_configured" | "storage_read_failed" | "storage_write_failed" | "pages_sync_error" | "pdf_generation_failed" | "report_pdf_not_found" | "email_send_failed" | "s3_key_access_denied" | "rh_page_not_found" | "presign_not_found";
+        ErrorCodeEnum: "otp_expired" | "otp_invalid" | "otp_locked" | "magic_link_expired" | "magic_link_invalid" | "profile_not_found" | "history_not_found" | "rh_profile_not_found" | "rh_history_not_found" | "history_profile_mismatch" | "invalid_phone_number" | "validation_error" | "invalid_client" | "unauthorized_client" | "nycdb_not_configured" | "nycdb_query_failed" | "finding_not_found" | "findings_not_initialized" | "storage_not_configured" | "storage_read_failed" | "storage_write_failed" | "pages_sync_error" | "pdf_generation_failed" | "report_pdf_not_found" | "email_send_failed" | "s3_key_access_denied" | "rh_page_not_found" | "presign_not_found" | "combine_pages_failed" | "analysis_already_run";
         /**
          * @description * `processing` - Processing
          *     * `complete` - Complete
@@ -553,9 +635,10 @@ export interface components {
          *     * `FINDINGS_OVERVIEW` - Findings Overview
          *     * `FINDINGS_REVIEW` - Findings Review
          *     * `REPORT` - Report
+         *     * `REPORT_GENERATION` - REPORT_GENERATION
          * @enum {string}
          */
-        LastStepReachedEnum: "ADDRESS_CONFIRMATION" | "APARTMENT_INFO" | "DOCUMENT_SCAN" | "COMPILING" | "SCAN_REVIEW" | "FINDINGS_OVERVIEW" | "FINDINGS_REVIEW" | "REPORT";
+        LastStepReachedEnum: "ADDRESS_CONFIRMATION" | "APARTMENT_INFO" | "DOCUMENT_SCAN" | "COMPILING" | "SCAN_REVIEW" | "FINDINGS_OVERVIEW" | "FINDINGS_REVIEW" | "REPORT" | "REPORT_GENERATION";
         /** @enum {unknown} */
         NullEnum: null;
         /**
@@ -738,6 +821,8 @@ export interface components {
             pref_rent?: (number | string) | null;
             reg_year: number;
             tenancy_start?: number | null;
+            curr_tenant_has_succession?: boolean | null;
+            curr_tenant_is_last_tenant?: boolean | null;
         };
         /** @description Finding payload: registration-year rows. */
         RhFindingData: {
@@ -760,6 +845,8 @@ export interface components {
             reg_year: number;
             tenancy_start?: number | null;
             tenants?: string[] | null;
+            curr_tenant_has_succession?: boolean | null;
+            curr_tenant_is_last_tenant?: boolean | null;
         };
         /**
          * @description * `pending` - pending
@@ -1175,6 +1262,97 @@ export interface components {
          * @enum {string}
          */
         SourceEnum: "desktop" | "mobile";
+        /**
+         * @description * `destabilized` - destabilized
+         *     * `missing_registration` - missing_registration
+         *     * `violation` - violation
+         * @enum {string}
+         */
+        PillsEnum: "destabilized" | "missing_registration" | "violation";
+        RhHistoryCombinePagesOkResponse: {
+            status: string;
+        };
+        /** @description Subset of RhPage fields returned by scan-review on HTTP 200 ready. */
+        RhPageSummary: {
+            /** @description The last registration year of the rent history covered by this page. */
+            end_year?: number | null;
+            /** @description Error message from the scan image extraction pipeline for this page. */
+            error?: string | null;
+            /**
+             * @description Scan extraction lifecycle: processing (early stub, still extracting), complete (finished with table data), no_table (finished without a registration table), needs_retake (finished but should be re-scanned), or error (pipeline failed; see error field).
+             *
+             *     * `processing` - Processing
+             *     * `complete` - Complete
+             *     * `no_table` - No table
+             *     * `needs_retake` - Needs retake
+             *     * `error` - Error
+             */
+            extraction_status: components["schemas"]["ExtractionStatusEnum"];
+            readonly id: number;
+            /** @description Whether the page is the cover page of RH without table data */
+            is_coverpage?: boolean | null;
+            readonly needs_retake: boolean;
+            /** @description The reason for the quality issue if the page needs to be retaken.Determined by Gemini during extraction call. */
+            quality_issue_reason?: string | null;
+            /** @description S3 object key: profile_id/history_id/filename.jpg.Note that filename 'pageN' only refers to order the page was scanned and is not used for anything. Unique for lambda create/PATCH lookup by s3_key after the early create write. */
+            s3_key: string;
+            /** @description The first registration year of the rent history covered by this page. */
+            start_year?: number | null;
+        };
+        /** @description GET /rh/history/report-content success payload. */
+        RhReportContentResponse: {
+            property_address: components["schemas"]["RhReportPropertyAddress"];
+            timeline_items: components["schemas"]["RhTimelineItem"][];
+        };
+        /** @description Property address lines for the report hero. */
+        RhReportPropertyAddress: {
+            apartment?: string | null;
+            city_state_zip?: string | null;
+            street_address?: string | null;
+        };
+        /**
+         * @description POST run-analysis request body.
+         *
+         *     Alias of :class:`rh.serializers.RhHistoryIdRequestSerializer` (``history_id`` only).
+         */
+        RhRunAnalysisRequestRequest: {
+            /** Format: uuid */
+            history_id: string;
+        };
+        /** @description POST run-analysis response. */
+        RhRunAnalysisResponse: {
+            findings_current: components["schemas"]["RhFinding"][];
+            review_queue: components["schemas"]["RhReviewQueue"];
+        };
+        RhScanReviewResponse: {
+            db_count: number;
+            expected_page_count: number;
+            missing_year_ranges?: string[];
+            pages?: components["schemas"]["RhPageSummary"][];
+            processing_complete?: boolean;
+            status: components["schemas"]["RhScanReviewResponseStatusEnum"];
+        };
+        /**
+         * @description * `pending` - pending
+         *     * `ready` - ready
+         * @enum {string}
+         */
+        RhScanReviewResponseStatusEnum: "pending" | "ready";
+        /** @description One report timeline element (subset of catalog timeline-item.schema.json). */
+        RhTimelineItem: {
+            data: {
+                [key: string]: unknown;
+            };
+            end_year?: number | null;
+            pills: components["schemas"]["PillsEnum"][];
+            type: components["schemas"]["TypeEnum"];
+            year: number;
+        };
+        /**
+         * @description * `destab__viol__prehstpa` - destab__viol__prehstpa
+         * @enum {string}
+         */
+        TypeEnum: "destab__viol__prehstpa";
     };
     responses: never;
     parameters: never;
@@ -2386,6 +2564,211 @@ export interface operations {
             };
             /** @description Too many invalid attempts; request a new code. */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+        };
+    };
+    history_combine_pages_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RhHistoryIdRequestRequest"];
+            };
+        };
+        responses: {
+            /** @description Combine completed and history updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhHistoryCombinePagesOkResponse"];
+                };
+            };
+            /** @description Validation failed (e.g. non-contiguous reg_year). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+            /** @description Missing or invalid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description RhProfile or RhHistory not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+        };
+    };
+    history_report_content_retrieve: {
+        parameters: {
+            query: {
+                /** @description UUID of the RhHistory whose report timeline should be returned. */
+                history_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhReportContentResponse"];
+                };
+            };
+            /** @description Validation failed, combine-pages not completed, analysis not run, or findings review queue has pending items. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+            /** @description Missing or invalid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description RhProfile or RhHistory not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+        };
+    };
+    history_run_analysis_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RhRunAnalysisRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhRunAnalysisResponse"];
+                };
+            };
+            /** @description Validation failed or combine-pages not completed. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+            /** @description Missing or invalid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description RhProfile or RhHistory not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+            /** @description Analysis has already been run for this history. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+        };
+    };
+    history_scan_review_retrieve: {
+        parameters: {
+            query: {
+                /** @description When true, skip the pending gate and return ready with partial data. */
+                accept_partial?: boolean;
+                /** @description Number of pages the client uploaded (minimum 1); may exceed post-dedup survivor count. */
+                expected_page_count: number;
+                /** @description UUID of the RhHistory to check. */
+                history_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Scan review poll succeeded (pending or ready). */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhScanReviewResponse"];
+                };
+            };
+            /** @description Invalid query params or accept_partial with no processed pages. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+            /** @description Missing or invalid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description RhProfile or RhHistory not found. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

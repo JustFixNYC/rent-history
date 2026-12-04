@@ -1,12 +1,14 @@
 import { requireTimelineField } from "../../format";
 import type { TimelineElementData } from "../../types";
-import { ImproperOverchargeImplications } from "../implications/implications";
+import { PosthstpaRentIncreaseQuestionImplications } from "../implications/implications";
 import {
-  IaiNeededForRentParagraph,
-  LegalRentExceedsAllowedParagraph,
-  RgbIncreaseParagraph,
-} from "../paragraphs/IncreasePreferentialParagraphs";
-import { InvestigateIaiCostsParagraph } from "../paragraphs/InvestigateIaiCostsParagraph";
+  IaiExplanationBullets,
+  IaiExplanationLead,
+  PosthstpaViolationEvidenceIntro,
+  RentIncreaseFromPriorYearStep,
+  StandardAllowableIncreaseStep,
+  UnexplainedAmountStep,
+} from "../paragraphs/PosthstpaIncreaseViolationEvidence";
 import { IncreaseLegalViolPosthstpaTitle } from "../titles/titles";
 import type { TimelineComposerContext, TimelineContent } from "./types";
 
@@ -15,31 +17,62 @@ export function composeIncreaseLegalViolPosthstpa(
   context: TimelineComposerContext
 ): TimelineContent {
   const findingYear = context.findingYear;
+  const previousYear = requireTimelineField(
+    data.previous_year,
+    "previous_year"
+  );
+  const previousRent = requireTimelineField(
+    data.previous_rent,
+    "previous_rent"
+  );
   const legalRent = requireTimelineField(data.legal_rent, "legal_rent");
-  const rgbIncreasePercentage = requireTimelineField(
-    data.rgb_increase_percentage,
-    "rgb_increase_percentage"
+  const maxRent = requireTimelineField(data.max_rent, "max_rent");
+  const unexplainedAmount = requireTimelineField(
+    data.unexplained_amount,
+    "unexplained_amount"
   );
   const iaiAmount = requireTimelineField(data.iai_amount, "iai_amount");
+  const leaseTerm = requireTimelineField(data.lease_term, "lease_term");
+  const iaiNotedOnDocument = data.iai_noted_on_document === true;
 
   return {
-    title: <IncreaseLegalViolPosthstpaTitle />,
+    title: (
+      <IncreaseLegalViolPosthstpaTitle
+        previousYear={previousYear}
+        findingYear={findingYear}
+      />
+    ),
     description: (
       <>
-        <RgbIncreaseParagraph
-          year={findingYear}
-          legalRent={legalRent}
-          rgbIncreasePercentage={rgbIncreasePercentage}
+        <PosthstpaViolationEvidenceIntro />
+        <ol className="timeline-element__ordered-list">
+          <RentIncreaseFromPriorYearStep
+            rentKind="legal"
+            previousYear={previousYear}
+            findingYear={findingYear}
+            previousRent={previousRent}
+            currentRent={legalRent}
+          />
+          <StandardAllowableIncreaseStep
+            rentKind="legal"
+            findingYear={findingYear}
+            leaseTerm={leaseTerm}
+            maxRent={maxRent}
+          />
+          <UnexplainedAmountStep unexplainedAmount={unexplainedAmount} />
+          <IaiExplanationLead
+            variant="legal"
+            iaiNotedOnDocument={iaiNotedOnDocument}
+            findingYear={findingYear}
+            previousYear={previousYear}
+          />
+        </ol>
+        <IaiExplanationBullets
+          unexplainedAmount={unexplainedAmount}
+          iaiAmount={iaiAmount}
         />
-        <LegalRentExceedsAllowedParagraph
-          year={findingYear}
-          legalRent={legalRent}
-          variant="rgb"
-        />
-        <IaiNeededForRentParagraph year={findingYear} rent={legalRent} />
-        <InvestigateIaiCostsParagraph iaiAmount={iaiAmount} />
       </>
     ),
-    whatThisMeans: <ImproperOverchargeImplications />,
+    whatThisMeans: <PosthstpaRentIncreaseQuestionImplications />,
   };
 }

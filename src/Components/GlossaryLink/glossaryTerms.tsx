@@ -90,3 +90,55 @@ export const StandardRgbIncreasesLink = () => {
     />
   );
 };
+
+export const StandardAllowableRentIncreaseLink = () => {
+  const { _ } = useLingui();
+  return (
+    <GlossaryLink
+      term={_(msg`standard allowable rent increase`)}
+      modalTitle={_(msg`Standard allowable rent increase`)}
+    />
+  );
+};
+
+export const PreferentialRentLink = () => {
+  const { _ } = useLingui();
+  return (
+    <GlossaryLink
+      term={_(msg`preferential rent`)}
+      modalTitle={_(msg`Preferential rent`)}
+    />
+  );
+};
+
+export const LegalRegulatedRentLink = () => {
+  const { _ } = useLingui();
+  return (
+    <GlossaryLink
+      term={_(msg`legal regulated rent`)}
+      modalTitle={_(msg`Legal regulated rent`)}
+    />
+  );
+};
+
+export const SuccessionLink = () => {
+  const { _ } = useLingui();
+  return (
+    <GlossaryLink term={_(msg`succession`)} modalTitle={_(msg`Succession`)} />
+  );
+};
+
+export const DhcrLink = () => {
+  const { _ } = useLingui();
+  return <GlossaryLink term={_(msg`DHCR`)} modalTitle={_(msg`DHCR`)} />;
+};
+
+export const MissingRegistrationLink = () => {
+  const { _ } = useLingui();
+  return (
+    <GlossaryLink
+      term={_(msg`missing registration`)}
+      modalTitle={_(msg`Missing registration`)}
+    />
+  );
+};

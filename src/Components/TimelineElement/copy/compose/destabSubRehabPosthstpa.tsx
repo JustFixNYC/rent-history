@@ -1,10 +1,18 @@
-import { SubstantialRehabExplainedParagraph } from "../paragraphs/SubstantialRehabExplainedParagraph";
+import type { TimelineElementData } from "../../types";
+import { DestabSubRehabPosthstpaImplications } from "../implications/implications";
+import { DestabSubRehabPosthstpaEvidence } from "../paragraphs/DestabSubRehabPosthstpaEvidence";
 import { DestabSubRehabPosthstpaTitle } from "../titles/titles";
-import type { TimelineComposer } from "./types";
+import type { TimelineComposerContext, TimelineContent } from "./types";
 
-export const composeDestabSubRehabPosthstpa: TimelineComposer = () => {
+export function composeDestabSubRehabPosthstpa(
+  _data: TimelineElementData,
+  context: TimelineComposerContext
+): TimelineContent {
+  const findingYear = context.findingYear;
+
   return {
-    title: <DestabSubRehabPosthstpaTitle />,
-    description: <SubstantialRehabExplainedParagraph />,
+    title: <DestabSubRehabPosthstpaTitle year={findingYear} />,
+    description: <DestabSubRehabPosthstpaEvidence findingYear={findingYear} />,
+    whatThisMeans: <DestabSubRehabPosthstpaImplications />,
   };
-};
+}

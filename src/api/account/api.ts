@@ -32,6 +32,7 @@ import type {
   RhMagicLinkVerifyResponse,
   RhOtpTokenResponse,
   RhSendMagicLinkSmsResponse,
+  RhReportContentResponse,
   RhScanPresignRequest,
   RhScanPresignResponse,
   RhScanUploadAckRequest,
@@ -398,6 +399,20 @@ export const getRhFindingsState = (
 ): Promise<RhFindingsStateResponse> =>
   unwrapAccountResponse(
     getAccountClient().GET("/rh/history/findings-state", {
+      headers: bearerHeaders(accessToken),
+      params: { query: { history_id: historyId } },
+    })
+  );
+
+/**
+ * `GET /rh/history/report-content` — OAuth2 bearer; timeline items and property address.
+ */
+export const getRhHistoryReportContent = (
+  accessToken: string,
+  historyId: string
+): Promise<RhReportContentResponse> =>
+  unwrapAccountResponse(
+    getAccountClient().GET("/rh/history/report-content", {
       headers: bearerHeaders(accessToken),
       params: { query: { history_id: historyId } },
     })

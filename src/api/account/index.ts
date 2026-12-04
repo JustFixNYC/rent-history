@@ -61,6 +61,11 @@ export type {
   RhScanReviewResponse,
   RhQueueDelta,
   RhReviewQueue,
+  RhReportContentResponse,
+  RhReportPropertyAddress,
+  RhTimelineItem,
+  RhRunAnalysisRequestRequest,
+  RhRunAnalysisResponse,
   ReportPdfLocale,
   RhProfile,
   RhScanPresignRequest,
@@ -95,6 +100,7 @@ export {
   useRhFindingsState,
   useValidateRhFinding,
 } from "./hooks/findingsReview";
+export { useRhReportContent } from "./hooks/reportContent";
 export {
   useScanPipelineBootstrap,
   useScanPipelineStatus,
@@ -122,6 +128,7 @@ export {
   downloadRhHistoryReportPdf,
   emailRhHistoryReportPdf,
   getRhFindingsState,
+  getRhHistoryReportContent,
   getRhHistoryAnalysisPages,
   getRhHistoryScanPipelineStatus,
   postRhHistoryScanPresign,

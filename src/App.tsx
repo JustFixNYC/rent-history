@@ -20,7 +20,7 @@ import { PageLayout } from "./Components/Pages/PageLayout/PageLayout";
 import { RentQuestions } from "./Components/Pages/RentQuestions/RentQuestions";
 import Scanner from "./Components/Pages/Scanner/Scanner";
 import { parseLocaleFromPath } from "./i18n";
-import { RhSessionProvider } from "./session/RhSessionContext";
+import { RhSessionProvider, useRhSession } from "./session/RhSessionContext";
 import { getRhAuthSession } from "./session/rhSessionStorage";
 import { ConfirmAddress } from "./Components/Pages/ConfirmAddress/ConfirmAddress";
 import Report from "./Components/Pages/Report/Report";
@@ -37,6 +37,8 @@ import { analyzeLoginPath } from "./routes/analyzeRoutes";
 
 const RequireOtpToken = () => {
   const location = useLocation();
+  // Re-render when session auth is written or cleared (e.g. logout, OTP verify).
+  useRhSession();
   const currentSession = getRhAuthSession();
   if (currentSession) {
     return <Outlet />;
