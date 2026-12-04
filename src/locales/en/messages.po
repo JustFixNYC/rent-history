@@ -690,13 +690,13 @@ msgid "findings.NONREGISTRATION_PREHSTPA.intro.description"
 msgstr "Apartment is missing registration from year {missingFromYear} onward. We'll check whether this non registration can be explained by destabilization."
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:19
-msgid "findings.NONREGISTRATION_PREHSTPA.intro.title"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:18
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.intro.title"
 msgstr "Apartment missing registration"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:18
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.intro.title"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:19
+msgid "findings.NONREGISTRATION_PREHSTPA.intro.title"
 msgstr "Apartment missing registration"
 
 #. js-lingui-explicit-id
@@ -753,17 +753,17 @@ msgid "BBL"
 msgstr "BBL"
 
 #. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:87
+msgid "timeline.copy.increase_no_viol_prehstpa.longevity_disqualifier"
+msgstr "Because the previous tenancy lasted only {previousTenancyYears} years, the landlord could not have added a longevity bonus."
+
+#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/DestabHrvdNoViolPrehstpaEvidence.tsx:49
 #: src/Components/TimelineElement/copy/paragraphs/DestabNoViolHrvdPrevOverchargePrehstpaEvidence.tsx:70
 #: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrehstpaEvidence.tsx:49
 #: src/Components/TimelineElement/copy/paragraphs/DestabNoViolPrevOverchargePrehstpaEvidence.tsx:70
 #: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:177
 msgid "timeline.copy.destab_prehstpa_viol.longevity_disqualifier"
-msgstr "Because the previous tenancy lasted only {previousTenancyYears} years, the landlord could not have added a longevity bonus."
-
-#. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:87
-msgid "timeline.copy.increase_no_viol_prehstpa.longevity_disqualifier"
 msgstr "Because the previous tenancy lasted only {previousTenancyYears} years, the landlord could not have added a longevity bonus."
 
 #. js-lingui-explicit-id
@@ -777,13 +777,13 @@ msgid "timeline.copy.revoke_pref_posthstpa.tenancy_change_confirmed"
 msgstr "Because there was a change in tenancy from {previousYear} to {findingYear}, the landlord could have removed the preferential rent and offered a legal regulated rent."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:141
-msgid "timeline.copy.destab_prehstpa_viol.bonus_with_longevity"
+#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:51
+msgid "timeline.copy.increase_no_viol_prehstpa.bonus_with_longevity"
 msgstr "Because there was a change in tenancy in {findingYear}, and the previous tenancy lasted {previousTenancyYears} years, the landlord could have added a vacancy bonus and a longevity bonus to increase the rent by {vacancyLongevityBonusPct}%, bringing the rent to {formattedRent}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/IncreaseNoViolPrehstpaEvidence.tsx:51
-msgid "timeline.copy.increase_no_viol_prehstpa.bonus_with_longevity"
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:141
+msgid "timeline.copy.destab_prehstpa_viol.bonus_with_longevity"
 msgstr "Because there was a change in tenancy in {findingYear}, and the previous tenancy lasted {previousTenancyYears} years, the landlord could have added a vacancy bonus and a longevity bonus to increase the rent by {vacancyLongevityBonusPct}%, bringing the rent to {formattedRent}."
 
 #. js-lingui-explicit-id
@@ -1110,13 +1110,13 @@ msgid "findings.OVERCHARGE_PREFRENTREMOVED_POSTHSTPA.result.dismissed.body"
 msgstr "dismissed fidning copy TK"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:121
-msgid "findings.NONREGISTRATION_PREHSTPA.result.dismissed.body"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:89
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.result.dismissed.body"
 msgstr "dismissed finding result copy TK"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:89
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.result.dismissed.body"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:121
+msgid "findings.NONREGISTRATION_PREHSTPA.result.dismissed.body"
 msgstr "dismissed finding result copy TK"
 
 #. js-lingui-explicit-id
@@ -1352,13 +1352,13 @@ msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.ocr.heading"
 msgstr "First, let's make sure we are working with the right values"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:35
-msgid "findings.NONREGISTRATION_PREHSTPA.ocr.heading"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:34
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.ocr.heading"
 msgstr "First, let's make sure we are working with the right values"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:34
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.ocr.heading"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:35
+msgid "findings.NONREGISTRATION_PREHSTPA.ocr.heading"
 msgstr "First, let's make sure we are working with the right values"
 
 #. js-lingui-explicit-id
@@ -3371,13 +3371,13 @@ msgid "timeline.copy.exempt_starting_year"
 msgstr "The apartment was listed as exempt from rent stabilization starting in year {year}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
-msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
+msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
 msgstr "The apartment was listed as exempt starting in {findingYear}, which means it was destabilized."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
-msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
+msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
 msgstr "The apartment was listed as exempt starting in {findingYear}, which means it was destabilized."
 
 #. js-lingui-explicit-id
@@ -4175,13 +4175,13 @@ msgid "We've found potential violations in your apartment's rent history."
 msgstr "We've found potential violations in your apartment's rent history."
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:59
-msgid "findings.NONREGISTRATION_PREHSTPA.vacancy.body"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:50
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.vacancy.body"
 msgstr "Were you living in this apartment in <0/>?"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:50
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.vacancy.body"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:59
+msgid "findings.NONREGISTRATION_PREHSTPA.vacancy.body"
 msgstr "Were you living in this apartment in <0/>?"
 
 #. js-lingui-explicit-id
@@ -4353,13 +4353,13 @@ msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.intro.eyebrow"
 msgstr "Year {findingYear}"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:13
-msgid "findings.NONREGISTRATION_PREHSTPA.intro.eyebrow"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:12
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.intro.eyebrow"
 msgstr "Year {findingYear}"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:12
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.intro.eyebrow"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:13
+msgid "findings.NONREGISTRATION_PREHSTPA.intro.eyebrow"
 msgstr "Year {findingYear}"
 
 #. js-lingui-explicit-id

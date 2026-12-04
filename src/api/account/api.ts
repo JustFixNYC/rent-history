@@ -33,7 +33,6 @@ import type {
   RhOtpTokenResponse,
   RhSendMagicLinkSmsResponse,
   RhReportContentResponse,
-  RhRunAnalysisResponse,
   RhScanPresignRequest,
   RhScanPresignResponse,
   RhScanUploadAckRequest,
