@@ -31,6 +31,8 @@ import AssertYourRightsPage from "./Components/Pages/RightsPages/AssertYourRight
 import KnowYourRightsPage from "./Components/Pages/RightsPages/KnowYourRights/KnowYourRightsPage";
 import DevPage from "./Components/Pages/DevPage/DevPage";
 import ResumePage from "./Components/Pages/ResumePage/ResumePage";
+import SampleDataCatalogPage from "./Components/Pages/SampleData/SampleDataCatalogPage";
+import { SampleDataFlowGate } from "./Components/Pages/SampleData/SampleDataFlowGate";
 import CompilingWaitingPage from "./Components/Pages/CompilingWaitingPage/CompilingWaitingPage";
 import ScanReviewPage from "./Components/Pages/ScanReviewPage/ScanReviewPage";
 import { analyzeLoginPath } from "./routes/analyzeRoutes";
@@ -63,6 +65,22 @@ const analyzeRoutes = (
       <Route path="findings-overview" element={<FindingsOverviewPage />} />
       <Route path="report" element={<Report />} />
       <Route path="findings-review" element={<FindingsReviewPage />} />
+      <Route
+        path="sample-data"
+        element={
+          <SampleDataFlowGate>
+            <SampleDataCatalogPage />
+          </SampleDataFlowGate>
+        }
+      />
+      <Route
+        path="sample-data/:scenarioId"
+        element={
+          <SampleDataFlowGate>
+            <SampleDataCatalogPage />
+          </SampleDataFlowGate>
+        }
+      />
     </Route>
   </>
 );

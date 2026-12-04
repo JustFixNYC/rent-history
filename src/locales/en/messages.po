@@ -322,7 +322,7 @@ msgid "{0} buildings"
 msgstr "{0} buildings"
 
 #. placeholder {0}: history.apartment
-#: src/Components/Pages/AccountPage/AccountPage.tsx:99
+#: src/Components/Pages/AccountPage/AccountPage.tsx:101
 msgid "{address}, Apt {0}"
 msgstr "{address}, Apt {0}"
 
@@ -690,13 +690,13 @@ msgid "findings.NONREGISTRATION_PREHSTPA.intro.description"
 msgstr "Apartment is missing registration from year {missingFromYear} onward. We'll check whether this non registration can be explained by destabilization."
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:18
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.intro.title"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:19
+msgid "findings.NONREGISTRATION_PREHSTPA.intro.title"
 msgstr "Apartment missing registration"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:19
-msgid "findings.NONREGISTRATION_PREHSTPA.intro.title"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:18
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.intro.title"
 msgstr "Apartment missing registration"
 
 #. js-lingui-explicit-id
@@ -910,8 +910,8 @@ msgstr "Call the Housing Court Answers hotline"
 msgid "Camera access"
 msgstr "Camera access"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:344
-#: src/Components/Pages/AccountPage/AccountPage.tsx:365
+#: src/Components/Pages/AccountPage/AccountPage.tsx:374
+#: src/Components/Pages/AccountPage/AccountPage.tsx:395
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -929,7 +929,7 @@ msgstr "Check out the Letter Sender"
 msgid "Check your eligibility"
 msgstr "Check your eligibility"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:187
+#: src/Components/Pages/AccountPage/AccountPage.tsx:199
 msgid "Check your phone for a resume link."
 msgstr "Check your phone for a resume link."
 
@@ -976,11 +976,11 @@ msgstr "Compiling progress"
 msgid "Compiling your rent history"
 msgstr "Compiling your rent history"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:266
+#: src/Components/Pages/AccountPage/AccountPage.tsx:288
 msgid "Completed"
 msgstr "Completed"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:283
+#: src/Components/Pages/AccountPage/AccountPage.tsx:313
 msgid "Completed {completedOn}"
 msgstr "Completed {completedOn}"
 
@@ -1053,8 +1053,8 @@ msgstr "Current and previous leases"
 msgid "Currently Rent Stabilized"
 msgstr "Currently Rent Stabilized"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:274
-#: src/Components/Pages/AccountPage/AccountPage.tsx:338
+#: src/Components/Pages/AccountPage/AccountPage.tsx:304
+#: src/Components/Pages/AccountPage/AccountPage.tsx:368
 msgid "Delete"
 msgstr "Delete"
 
@@ -1110,13 +1110,13 @@ msgid "findings.OVERCHARGE_PREFRENTREMOVED_POSTHSTPA.result.dismissed.body"
 msgstr "dismissed fidning copy TK"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:89
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.result.dismissed.body"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:121
+msgid "findings.NONREGISTRATION_PREHSTPA.result.dismissed.body"
 msgstr "dismissed finding result copy TK"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:121
-msgid "findings.NONREGISTRATION_PREHSTPA.result.dismissed.body"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:89
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.result.dismissed.body"
 msgstr "dismissed finding result copy TK"
 
 #. js-lingui-explicit-id
@@ -1352,13 +1352,13 @@ msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.ocr.heading"
 msgstr "First, let's make sure we are working with the right values"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:34
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.ocr.heading"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:35
+msgid "findings.NONREGISTRATION_PREHSTPA.ocr.heading"
 msgstr "First, let's make sure we are working with the right values"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:35
-msgid "findings.NONREGISTRATION_PREHSTPA.ocr.heading"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:34
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.ocr.heading"
 msgstr "First, let's make sure we are working with the right values"
 
 #. js-lingui-explicit-id
@@ -1444,7 +1444,7 @@ msgstr "Get your report"
 msgid "Glossary"
 msgstr "Glossary"
 
-#: src/Components/Pages/ResumePage/ResumePage.tsx:90
+#: src/Components/Pages/ResumePage/ResumePage.tsx:95
 msgid "Go to login"
 msgstr "Go to login"
 
@@ -1559,23 +1559,23 @@ msgid "timeline.copy.outdated.explanation.tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired after {yearLastRegistered}. But the laws around tax exemptions and rent stabilization are complex, learn more here ."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:156
-msgid "timeline.copy.nonreg_end.explanation.tax"
-msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired during the years of missing registration. But the laws around tax exemptions and rent stabilization are complex, learn more here."
-
-#. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:42
 msgid "timeline.copy.nonreg_end_rh_ends.explanation.tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired during the years of missing registration. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
-msgid "timeline.copy.destab_prehstpa_viol.other_tax"
-msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired in {findingYear}. But the laws around tax exemptions and rent stabilization are complex, learn more here."
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndOverchargeEvidence.tsx:156
+msgid "timeline.copy.nonreg_end.explanation.tax"
+msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired during the years of missing registration. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
 msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
+msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired in {findingYear}. But the laws around tax exemptions and rent stabilization are complex, learn more here."
+
+#. js-lingui-explicit-id
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
+msgid "timeline.copy.destab_prehstpa_viol.other_tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired in {findingYear}. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:29
@@ -1788,7 +1788,7 @@ msgstr "If your neighbors are facing similar problems, you can work together to 
 msgid "In instances where residents disagree with management decisions or believe their rights have been violated, they have the right to grieve these issues through a formal process. Residents can file grievances online through the resident portal or on paper by visiting the management office."
 msgstr "In instances where residents disagree with management decisions or believe their rights have been violated, they have the right to grieve these issues through a formal process. Residents can file grievances online through the resident portal or on paper by visiting the management office."
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:268
+#: src/Components/Pages/AccountPage/AccountPage.tsx:290
 msgid "In progress"
 msgstr "In progress"
 
@@ -2086,7 +2086,7 @@ msgstr "Loading scanner…"
 msgid "Loading timeline…"
 msgstr "Loading timeline…"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:235
+#: src/Components/Pages/AccountPage/AccountPage.tsx:257
 msgid "Loading your rent histories…"
 msgstr "Loading your rent histories…"
 
@@ -2102,12 +2102,12 @@ msgstr "Location"
 msgid "Log in"
 msgstr "Log in"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:316
-#: src/Components/Pages/AccountPage/AccountPage.tsx:360
+#: src/Components/Pages/AccountPage/AccountPage.tsx:346
+#: src/Components/Pages/AccountPage/AccountPage.tsx:390
 msgid "Log out"
 msgstr "Log out"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:353
+#: src/Components/Pages/AccountPage/AccountPage.tsx:383
 msgid "Log out?"
 msgstr "Log out?"
 
@@ -2504,6 +2504,10 @@ msgstr "PACT Rights and Responsibilities Fact Sheet"
 msgid "Page {0} scan image"
 msgstr "Page {0} scan image"
 
+#: src/Components/Pages/SampleData/SampleDataFlowGate.tsx:21
+msgid "Page not found"
+msgstr "Page not found"
+
 #: src/Components/RentHistoryPageCard/RentHistoryPageCard.tsx:54
 msgid "Page scan preview"
 msgstr "Page scan preview"
@@ -2512,7 +2516,7 @@ msgstr "Page scan preview"
 #~ msgid "Page(s) successfully scanned."
 #~ msgstr "Page(s) successfully scanned."
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:323
+#: src/Components/Pages/AccountPage/AccountPage.tsx:353
 msgid "Permanently delete this rent history?"
 msgstr "Permanently delete this rent history?"
 
@@ -2826,7 +2830,7 @@ msgstr "Restart"
 msgid "Results are based on information found in your rent history and the answers you provide."
 msgstr "Results are based on information found in your rent history and the answers you provide."
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:253
+#: src/Components/Pages/AccountPage/AccountPage.tsx:275
 msgid "Resume"
 msgstr "Resume"
 
@@ -2863,9 +2867,17 @@ msgstr "Review next steps you can take below."
 msgid "Review Scan"
 msgstr "Review Scan"
 
+#: src/Components/Pages/AccountPage/AccountPage.tsx:248
+msgid "Review with sample data"
+msgstr "Review with sample data"
+
 #: src/Components/Pages/Scanner/Scanner.tsx:337
 #~ msgid "Review your scanned pages before continuing. Full scan review UI will appear here."
 #~ msgstr "Review your scanned pages before continuing. Full scan review UI will appear here."
+
+#: src/Components/Pages/AccountPage/AccountPage.tsx:298
+msgid "Sample"
+msgstr "Sample"
 
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:447
 #~ msgid "Save address"
@@ -2884,7 +2896,7 @@ msgstr "Saving…"
 msgid "Scan"
 msgstr "Scan"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:227
+#: src/Components/Pages/AccountPage/AccountPage.tsx:239
 msgid "Scan a new rent history"
 msgstr "Scan a new rent history"
 
@@ -2991,7 +3003,7 @@ msgstr "Select Year"
 msgid "Send a free, legally vetted letter to notify your landlord of repair issues"
 msgstr "Send a free, legally vetted letter to notify your landlord of repair issues"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:299
+#: src/Components/Pages/AccountPage/AccountPage.tsx:329
 msgid "Send resume link (test)"
 msgstr "Send resume link (test)"
 
@@ -3003,7 +3015,7 @@ msgstr "Send verification code"
 msgid "Show supporting evidence"
 msgstr "Show supporting evidence"
 
-#: src/Components/Pages/ResumePage/ResumePage.tsx:75
+#: src/Components/Pages/ResumePage/ResumePage.tsx:80
 msgid "Signing you in…"
 msgstr "Signing you in…"
 
@@ -3033,7 +3045,7 @@ msgstr "Skip or Re-scan"
 msgid "Skip or re-scan?"
 msgstr "Skip or re-scan?"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:194
+#: src/Components/Pages/AccountPage/AccountPage.tsx:206
 msgid "SMS delivery is pending. Check your phone shortly."
 msgstr "SMS delivery is pending. Check your phone shortly."
 
@@ -3053,7 +3065,7 @@ msgstr "Something went wrong"
 msgid "Something went wrong while sending your verification code."
 msgstr "Something went wrong while sending your verification code."
 
-#: src/Components/Pages/ResumePage/ResumePage.tsx:64
+#: src/Components/Pages/ResumePage/ResumePage.tsx:69
 msgid "Something went wrong while signing you in. Please try again."
 msgstr "Something went wrong while signing you in. Please try again."
 
@@ -3102,7 +3114,7 @@ msgstr "Start review"
 msgid "Start scanning"
 msgstr "Start scanning"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:285
+#: src/Components/Pages/AccountPage/AccountPage.tsx:315
 msgid "Started {startedOn}"
 msgstr "Started {startedOn}"
 
@@ -3281,13 +3293,13 @@ msgid "timeline.copy.outdated.rent_increase_step.pref"
 msgstr "The <0/> listed in your rent history increased from {formattedPrevious} in {yearLastRegistered} to {formattedCurrent} in {rentAnswerYear}, based on what you let us know."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
-msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
+msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
 msgstr "The apartment is <0/> from {gapStartYear} onward."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
-msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
+msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
 msgstr "The apartment is <0/> from {gapStartYear} onward."
 
 #. js-lingui-explicit-id
@@ -3371,13 +3383,13 @@ msgid "timeline.copy.exempt_starting_year"
 msgstr "The apartment was listed as exempt from rent stabilization starting in year {year}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
-msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
+msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
 msgstr "The apartment was listed as exempt starting in {findingYear}, which means it was destabilized."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
-msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
+msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
 msgstr "The apartment was listed as exempt starting in {findingYear}, which means it was destabilized."
 
 #. js-lingui-explicit-id
@@ -3524,6 +3536,10 @@ msgstr "The maximum the landlord was allowed to charge in year {year} ({maxForma
 #: src/Components/Pages/RightsPages/KnowYourRights/content/NycEvictionProtectionsContent.tsx:13
 msgid "The only way your landlord can legally evict you is through an eviction lawsuit in housing court. Lockouts (also known as unlawful evictions or self-help evictions) are illegal. All tenants, including those in private residential programs, have the right to stay in their home unless they choose to leave or are evicted through a court process."
 msgstr "The only way your landlord can legally evict you is through an eviction lawsuit in housing court. Lockouts (also known as unlawful evictions or self-help evictions) are illegal. All tenants, including those in private residential programs, have the right to stay in their home unless they choose to leave or are evicted through a court process."
+
+#: src/Components/Pages/SampleData/SampleDataFlowGate.tsx:23
+msgid "The page you requested is not available."
+msgstr "The page you requested is not available."
 
 #. js-lingui-explicit-id
 #: src/Components/TimelineElement/copy/paragraphs/RentInYearParagraph.tsx:22
@@ -3753,11 +3769,11 @@ msgstr "This may take up to 30 seconds."
 #~ msgid "This page could not be processed correctly. Use Restart scanning to capture a clearer image of every page."
 #~ msgstr "This page could not be processed correctly. Use Restart scanning to capture a clearer image of every page."
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:326
+#: src/Components/Pages/AccountPage/AccountPage.tsx:356
 msgid "This rent history, completed on {deleteDate}, will be permanently deleted. This can't be undone."
 msgstr "This rent history, completed on {deleteDate}, will be permanently deleted. This can't be undone."
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:331
+#: src/Components/Pages/AccountPage/AccountPage.tsx:361
 msgid "This rent history, started on {deleteDate}, will be permanently deleted. This can't be undone."
 msgstr "This rent history, started on {deleteDate}, will be permanently deleted. This can't be undone."
 
@@ -3914,7 +3930,7 @@ msgstr "Unable to resend code right now. Please try again."
 msgid "Unable to restart scanning. Please try again."
 msgstr "Unable to restart scanning. Please try again."
 
-#: src/Components/Pages/ResumePage/ResumePage.tsx:86
+#: src/Components/Pages/ResumePage/ResumePage.tsx:91
 msgid "Unable to resume"
 msgstr "Unable to resume"
 
@@ -3926,7 +3942,7 @@ msgstr "Unable to save your answers. Please try again."
 #~ msgid "Unable to save your rent. Please try again."
 #~ msgstr "Unable to save your rent. Please try again."
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:171
+#: src/Components/Pages/AccountPage/AccountPage.tsx:183
 msgid "Unable to send resume link right now."
 msgstr "Unable to send resume link right now."
 
@@ -3969,7 +3985,7 @@ msgstr "Unlock NYC"
 msgid "Unsupported finding type: {0}"
 msgstr "Unsupported finding type: {0}"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:97
+#: src/Components/Pages/AccountPage/AccountPage.tsx:99
 msgid "Untitled rent history"
 msgstr "Untitled rent history"
 
@@ -4029,7 +4045,7 @@ msgstr "Verify"
 msgid "View rent history"
 msgstr "View rent history"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:252
+#: src/Components/Pages/AccountPage/AccountPage.tsx:274
 #: src/Components/Pages/FindingsOverview/FindingsOverviewPage.tsx:141
 #: src/Components/Pages/FindingsReview/FindingReviewFlow.tsx:210
 msgid "View report"
@@ -4081,7 +4097,7 @@ msgstr "We could not generate your report PDF. Please try again."
 msgid "We couldn't finish processing your scans. Please come back later and try again from your account."
 msgstr "We couldn't finish processing your scans. Please come back later and try again from your account."
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:239
+#: src/Components/Pages/AccountPage/AccountPage.tsx:261
 msgid "We couldn't load your rent histories. Please try again later."
 msgstr "We couldn't load your rent histories. Please try again later."
 
@@ -4175,13 +4191,13 @@ msgid "We've found potential violations in your apartment's rent history."
 msgstr "We've found potential violations in your apartment's rent history."
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:50
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.vacancy.body"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:59
+msgid "findings.NONREGISTRATION_PREHSTPA.vacancy.body"
 msgstr "Were you living in this apartment in <0/>?"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:59
-msgid "findings.NONREGISTRATION_PREHSTPA.vacancy.body"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:50
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.vacancy.body"
 msgstr "Were you living in this apartment in <0/>?"
 
 #. js-lingui-explicit-id
@@ -4353,13 +4369,13 @@ msgid "findings.OVERCHARGE_LEGALRENT_POSTHSTPA.intro.eyebrow"
 msgstr "Year {findingYear}"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:12
-msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.intro.eyebrow"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:13
+msgid "findings.NONREGISTRATION_PREHSTPA.intro.eyebrow"
 msgstr "Year {findingYear}"
 
 #. js-lingui-explicit-id
-#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREHSTPA/ReviewCopy.tsx:13
-msgid "findings.NONREGISTRATION_PREHSTPA.intro.eyebrow"
+#: src/Components/Pages/FindingsReview/findings/NONREGISTRATION_PREFRENT_POSTHSTPA/ReviewCopy.tsx:12
+msgid "findings.NONREGISTRATION_PREFRENT_POSTHSTPA.intro.eyebrow"
 msgstr "Year {findingYear}"
 
 #. js-lingui-explicit-id
@@ -4421,7 +4437,7 @@ msgstr "You can reach out even if you’re not sure whether your landlord has do
 msgid "You can use NYC’s eligibility tool to find out whether you may qualify."
 msgstr "You can use NYC’s eligibility tool to find out whether you may qualify."
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:245
+#: src/Components/Pages/AccountPage/AccountPage.tsx:267
 msgid "You don't have any rent histories yet."
 msgstr "You don't have any rent histories yet."
 
@@ -4521,7 +4537,7 @@ msgstr "You reported that a preferential rent was not charged during the first y
 msgid "You told us your document goes through <0>{declaredLastRegYear}</0>, but the last registration year we found is still <1>{scannedMaxRegYear}</1>. Re-scan the pages covering the missing years below."
 msgstr "You told us your document goes through <0>{declaredLastRegYear}</0>, but the last registration year we found is still <1>{scannedMaxRegYear}</1>. Re-scan the pages covering the missing years below."
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:355
+#: src/Components/Pages/AccountPage/AccountPage.tsx:385
 msgid "You'll need to enter your phone number to access your reports again."
 msgstr "You'll need to enter your phone number to access your reports again."
 
@@ -4682,7 +4698,7 @@ msgstr "Your rent history only includes data up to {yearLastRegistered}."
 msgid "Your Rent History Report"
 msgstr "Your Rent History Report"
 
-#: src/Components/Pages/AccountPage/AccountPage.tsx:222
+#: src/Components/Pages/AccountPage/AccountPage.tsx:234
 msgid "Your rent history report(s)"
 msgstr "Your rent history report(s)"
 

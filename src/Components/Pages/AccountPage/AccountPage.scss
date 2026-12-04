@@ -27,10 +27,19 @@
   &__scan-new.jfcl-button {
     padding: jfcl.$JF_SPACING_05 jfcl.$JF_SPACING_06;
     width: 100%;
-    margin: 1rem 0 1.5rem;
+    margin: 1rem 0 0.75rem;
 
     @include layout.desktop {
-      margin: 2rem 0;
+      margin: 2rem 0 0.75rem;
+    }
+  }
+
+  &__sample-data.jfcl-button {
+    width: 100%;
+    margin: 0 0 1.5rem;
+
+    @include layout.desktop {
+      margin-bottom: 2rem;
     }
   }
 
@@ -65,7 +74,10 @@
 
   &__card-top {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
+    align-items: center;
+    gap: jfcl.$JF_SPACING_03;
 
     .jfcl-pill {
       @include jfcl.small_text_mobile;

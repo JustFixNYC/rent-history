@@ -220,9 +220,18 @@ export type RhFinalizeScanRequest = Schemas["RhFinalizeScanRequestRequest"];
 
 /** `POST /rh/history/finalize-scan` response. */
 export type RhFinalizeScanResponse = Schemas["RhFinalizeScanResponse"];
-
 /** One item from `GET /rh/histories`. */
 export type RhHistoryList = Schemas["RhHistoryList"];
+
+export type RhSampleScenarioSummary = Schemas["RhSampleScenarioSummary"];
+export type RhSampleScenarioDetail = Schemas["RhSampleScenarioDetail"];
+export type RhSampleScenarioListResponse =
+  Schemas["RhSampleScenarioListResponse"];
+export type RhApplySampleScenarioRequest =
+  Schemas["RhApplySampleScenarioRequestRequest"];
+export type RhApplySampleScenarioResponse =
+  Schemas["RhApplySampleScenarioResponse"];
+export type RhStandardizedTableRow = Schemas["RhStandardizedTableRow"];
 
 /** `POST /rh/history/delete` success body. */
 export type RhHistoryDeleteResponse = Schemas["RhHistoryDeleteResponse"];

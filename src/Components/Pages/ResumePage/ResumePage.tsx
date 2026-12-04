@@ -53,7 +53,12 @@ const ResumePage: React.FC = () => {
         clearRhSessionDocument();
         setRhAuthSession(session);
         switchRhHistory(historyId);
-        navigate(historyResumePath(locale, session.last_step_reached));
+        navigate(
+          historyResumePath(locale, {
+            last_step_reached: session.last_step_reached,
+            sample_scenario_id: session.sample_scenario_id ?? null,
+          })
+        );
       })
       .catch((error: unknown) => {
         setPageState("error");

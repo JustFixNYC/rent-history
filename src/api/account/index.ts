@@ -64,8 +64,14 @@ export type {
   RhReportContentResponse,
   RhReportPropertyAddress,
   RhTimelineItem,
+  RhApplySampleScenarioRequest,
+  RhApplySampleScenarioResponse,
   RhRunAnalysisRequestRequest,
   RhRunAnalysisResponse,
+  RhSampleScenarioDetail,
+  RhSampleScenarioListResponse,
+  RhSampleScenarioSummary,
+  RhStandardizedTableRow,
   ReportPdfLocale,
   RhProfile,
   RhScanPresignRequest,
@@ -102,6 +108,11 @@ export {
 } from "./hooks/findingsReview";
 export { useRhReportContent } from "./hooks/reportContent";
 export {
+  useApplyRhSampleScenario,
+  useRhSampleScenarioDetail,
+  useRhSampleScenarios,
+} from "./hooks/sampleData";
+export {
   useScanPipelineBootstrap,
   useScanPipelineStatus,
 } from "./hooks/scanPipelineStatus";
@@ -130,6 +141,9 @@ export {
   getRhFindingsState,
   getRhHistoryReportContent,
   getRhHistoryAnalysisPages,
+  applyRhSampleScenario,
+  getRhSampleScenarioDetail,
+  listRhSampleScenarios,
   getRhHistoryScanPipelineStatus,
   postRhHistoryScanPresign,
   sendRhMagicLinkSms,

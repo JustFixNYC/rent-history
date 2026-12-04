@@ -552,6 +552,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/rh/history/apply-sample-scenario": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Apply a sample scenario to an owned history
+         * @description Loads canonical rows onto RhHistory, applies static address/NYCDB fields, and advances last_step_reached to SAMPLE_DATA_PREVIEW. Rejected when analysis has already run. Responds with 404 when RH_ENABLE_SAMPLE_DATA is not enabled.
+         */
+        post: operations["history_apply_sample_scenario_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rh/history/sample-scenarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List canonical sample scenarios
+         * @description Returns catalog metadata for dev sample-data analyze flows. Responds with 404 when RH_ENABLE_SAMPLE_DATA is not enabled.
+         */
+        get: operations["history_sample_scenarios_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/rh/history/sample-scenarios/{scenario_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get a sample scenario with frozen rows
+         * @description Returns catalog summary fields plus scenario rows, meta, and address defaults for preview. Responds with 404 when RH_ENABLE_SAMPLE_DATA is not enabled.
+         */
+        get: operations["history_sample_scenarios_retrieve_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -629,16 +689,17 @@ export interface components {
         /**
          * @description * `ADDRESS_CONFIRMATION` - Address Confirmation
          *     * `APARTMENT_INFO` - Apartment Info
+         *     * `SAMPLE_DATA_PREVIEW` - Sample Data Preview
          *     * `DOCUMENT_SCAN` - Document Scan
          *     * `COMPILING` - Compiling
          *     * `SCAN_REVIEW` - Scan Review
          *     * `FINDINGS_OVERVIEW` - Findings Overview
          *     * `FINDINGS_REVIEW` - Findings Review
          *     * `REPORT` - Report
-         *     * `REPORT_GENERATION` - REPORT_GENERATION
+         *     * `REPORT_GENERATION` - Report Generation
          * @enum {string}
          */
-        LastStepReachedEnum: "ADDRESS_CONFIRMATION" | "APARTMENT_INFO" | "DOCUMENT_SCAN" | "COMPILING" | "SCAN_REVIEW" | "FINDINGS_OVERVIEW" | "FINDINGS_REVIEW" | "REPORT" | "REPORT_GENERATION";
+        LastStepReachedEnum: "ADDRESS_CONFIRMATION" | "APARTMENT_INFO" | "DOCUMENT_SCAN" | "COMPILING" | "SCAN_REVIEW" | "FINDINGS_OVERVIEW" | "FINDINGS_REVIEW" | "REPORT" | "REPORT_GENERATION" | "SAMPLE_DATA_PREVIEW";
         /** @enum {unknown} */
         NullEnum: null;
         /**
@@ -913,18 +974,20 @@ export interface components {
              *
              *     * `ADDRESS_CONFIRMATION` - Address Confirmation
              *     * `APARTMENT_INFO` - Apartment Info
+             *     * `SAMPLE_DATA_PREVIEW` - Sample Data Preview
              *     * `DOCUMENT_SCAN` - Document Scan
-             *     * `COMPILING` - Compiling
              *     * `SCAN_REVIEW` - Scan Review
              *     * `FINDINGS_OVERVIEW` - Findings Overview
              *     * `FINDINGS_REVIEW` - Findings Review
-             *     * `REPORT` - Report
+             *     * `REPORT_GENERATION` - Report Generation
              */
             readonly last_step_reached: (components["schemas"]["LastStepReachedEnum"] | components["schemas"]["NullEnum"]) | null;
             /** @description Whether the user currently lives in the apartment on this rent history. */
             readonly lives_in_apt: boolean | null;
             /** Format: date-time */
             readonly updated_at: string;
+            /** @description Catalog id when this history was populated from a dev sample scenario; null for normal scan-driven histories. */
+            readonly sample_scenario_id: string | null;
         };
         /** @description POST /rh/history/report-email body. */
         RhHistoryReportEmailCreateRequestRequest: {
@@ -1018,6 +1081,7 @@ export interface components {
             refresh_token: string;
             scope: string;
             token_type: string;
+            sample_scenario_id?: string | null;
         };
         RhOtpDelivery: {
             message?: string;
@@ -1353,6 +1417,54 @@ export interface components {
          * @enum {string}
          */
         TypeEnum: "destab__viol__prehstpa";
+        RhApplySampleScenarioRequestRequest: {
+            /** Format: uuid */
+            history_id: string;
+            scenario_id: string;
+        };
+        RhApplySampleScenarioResponse: {
+            address: string | null;
+            apartment: string | null;
+            row_count: number;
+            scenario_id: string;
+            status: string;
+        };
+        RhSampleScenarioDetail: {
+            defaults: components["schemas"]["RhSampleScenarioDisplayDefaults"];
+            description: string;
+            expected_finding_types: string[];
+            expected_timeline_slugs: string[];
+            id: string;
+            label: string;
+            meta: components["schemas"]["RhSampleScenarioMeta"];
+            review_notes: string;
+            rows: components["schemas"]["RhStandardizedTableRow"][];
+        };
+        RhSampleScenarioDisplayDefaults: {
+            address: string;
+            apartment: string;
+            bbl: string;
+            bin: string;
+        };
+        RhSampleScenarioListResponse: {
+            scenarios: components["schemas"]["RhSampleScenarioSummary"][];
+        };
+        RhSampleScenarioMeta: {
+            /** Format: double */
+            current_rent: number | null;
+            is_421a_rh: boolean | null;
+            is_j51_rh: boolean | null;
+            lives_in_apt: boolean;
+            present_year?: number | null;
+        };
+        RhSampleScenarioSummary: {
+            description: string;
+            expected_finding_types: string[];
+            expected_timeline_slugs: string[];
+            id: string;
+            label: string;
+            review_notes: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -2775,6 +2887,122 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["RhApiErrorResponse"];
                 };
+            };
+        };
+    };
+    history_apply_sample_scenario_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RhApplySampleScenarioRequestRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApplySampleScenarioResponse"];
+                };
+            };
+            /** @description Validation error or analysis already run. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+            /** @description Missing or invalid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description RhProfile/RhHistory not found or feature disabled. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhApiErrorResponse"];
+                };
+            };
+        };
+    };
+    history_sample_scenarios_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhSampleScenarioListResponse"];
+                };
+            };
+            /** @description Missing or invalid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sample data feature disabled. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    history_sample_scenarios_retrieve_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scenario_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RhSampleScenarioDetail"];
+                };
+            };
+            /** @description Missing or invalid access token. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sample data feature disabled. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

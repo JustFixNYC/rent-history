@@ -1,0 +1,25 @@
+.sample-rows-preview {
+  overflow-x: auto;
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--jf-color-gray-200, #e5e5e5);
+    }
+
+    th {
+      font-weight: 600;
+    }
+  }
+
+  &__note {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--jf-color-gray-700, #4a4a4a);
+  }
+}

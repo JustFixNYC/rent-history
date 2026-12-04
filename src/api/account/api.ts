@@ -33,6 +33,11 @@ import type {
   RhOtpTokenResponse,
   RhSendMagicLinkSmsResponse,
   RhReportContentResponse,
+  RhApplySampleScenarioRequest,
+  RhApplySampleScenarioResponse,
+  RhSampleScenarioDetail,
+  RhSampleScenarioListResponse,
+  RhRunAnalysisResponse,
   RhScanPresignRequest,
   RhScanPresignResponse,
   RhScanUploadAckRequest,
@@ -417,3 +422,51 @@ export const getRhHistoryReportContent = (
       params: { query: { history_id: historyId } },
     })
   );
+
+/**
+ * `POST /rh/history/run-analysis` — run analysis and return findings payload.
+ */
+export const postRhHistoryRunAnalysis = (
+  accessToken: string,
+  historyId: string
+): Promise<RhRunAnalysisResponse> =>
+  unwrapAccountResponse(
+    getAccountClient().POST("/rh/history/run-analysis", {
+      headers: bearerHeaders(accessToken),
+      body: { history_id: historyId },
+    })
+  ) as Promise<RhRunAnalysisResponse>;
+
+/** `GET /rh/history/sample-scenarios` — dev sample scenario catalog. */
+export const listRhSampleScenarios = (
+  accessToken: string
+): Promise<RhSampleScenarioListResponse> =>
+  unwrapAccountResponse(
+    getAccountClient().GET("/rh/history/sample-scenarios", {
+      headers: bearerHeaders(accessToken),
+    })
+  ) as Promise<RhSampleScenarioListResponse>;
+
+/** `GET /rh/history/sample-scenarios/{scenario_id}` — rows + meta for preview. */
+export const getRhSampleScenarioDetail = (
+  accessToken: string,
+  scenarioId: string
+): Promise<RhSampleScenarioDetail> =>
+  unwrapAccountResponse(
+    getAccountClient().GET("/rh/history/sample-scenarios/{scenario_id}", {
+      headers: bearerHeaders(accessToken),
+      params: { path: { scenario_id: scenarioId } },
+    })
+  ) as Promise<RhSampleScenarioDetail>;
+
+/** `POST /rh/history/apply-sample-scenario` — load canonical rows onto a history. */
+export const applyRhSampleScenario = (
+  accessToken: string,
+  body: RhApplySampleScenarioRequest
+): Promise<RhApplySampleScenarioResponse> =>
+  unwrapAccountResponse(
+    getAccountClient().POST("/rh/history/apply-sample-scenario", {
+      headers: bearerHeaders(accessToken),
+      body,
+    })
+  ) as Promise<RhApplySampleScenarioResponse>;
