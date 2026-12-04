@@ -66,8 +66,6 @@ export type {
   RhTimelineItem,
   RhApplySampleScenarioRequest,
   RhApplySampleScenarioResponse,
-  RhRunAnalysisRequestRequest,
-  RhRunAnalysisResponse,
   RhSampleScenarioDetail,
   RhSampleScenarioListResponse,
   RhSampleScenarioSummary,

@@ -9,7 +9,6 @@ import {
   useRhSampleScenarioDetail,
   useRhSampleScenarios,
 } from "../../../api/account";
-import { useRunRhAnalysis } from "../../../api/account/hooks/findingsReview";
 import {
   getRhAuthSession,
   setRhHistoryId,
@@ -69,7 +68,6 @@ const SampleDataCatalogPage = () => {
   });
   const applyScenario = useApplyRhSampleScenario();
   const createHistory = useCreateRhHistory();
-  const runAnalysis = useRunRhAnalysis();
 
   const [selectionMode, setSelectionMode] =
     useState<SampleCatalogSelectionMode>("timeline");
@@ -82,18 +80,10 @@ const SampleDataCatalogPage = () => {
     null
   );
   const [actionError, setActionError] = useState<string | null>(null);
+  const [runAnalysisError, setRunAnalysisError] = useState<string | null>(null);
   const deepLinkInitializedFor = useRef<string | null>(null);
 
   const scenarios = data?.scenarios ?? [];
-
-  const runAnalysisError =
-    runAnalysis.isError && isAccountApiError(runAnalysis.error)
-      ? runAnalysis.error.errorCode === "analysis_already_run"
-        ? "This history already ran analysis—start a new sample session from Account."
-        : runAnalysis.error.message
-      : runAnalysis.isError
-      ? "Unable to run analysis. Please try again."
-      : null;
 
   useEffect(() => {
     if (!routeScenarioId || scenarios.length === 0) {
@@ -166,17 +156,24 @@ const SampleDataCatalogPage = () => {
     setAppliedScenarioId(null);
   };
 
-  const handleRunAnalysis = () => {
+  const handleRunAnalysis = async () => {
     if (!accessToken || !historyId || !locale) return;
 
-    runAnalysis.mutate(
-      { accessToken, historyId },
-      {
-        onSuccess: () => {
-          navigate(analyzePath(locale, "findings-overview"));
-        },
-      }
-    );
+    setRunAnalysisError(null);
+    try {
+      await applyScenario.mutateAsync({
+        accessToken,
+        historyId,
+        run_analysis: true,
+      });
+      navigate(analyzePath(locale, "findings-overview"));
+    } catch (error) {
+      setRunAnalysisError(
+        isAccountApiError(error)
+          ? error.message
+          : "Unable to run analysis. Please try again."
+      );
+    }
   };
 
   const syncAppliedScenarioUrl = (scenarioId: string) => {
@@ -393,7 +390,7 @@ const SampleDataCatalogPage = () => {
                   !historyId ||
                   !resolvedScenarioId ||
                   appliedScenarioId !== resolvedScenarioId ||
-                  runAnalysis.isPending
+                  applyScenario.isPending
                 }
                 size="small"
               />

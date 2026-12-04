@@ -12,10 +12,10 @@ describe("historyResumePath", () => {
     ).toBe("/en/analyze/rent-questions");
   });
 
-  it("maps REPORT_GENERATION to the report route", () => {
+  it("maps REPORT to the report route", () => {
     expect(
       historyResumePath("en", {
-        last_step_reached: "REPORT_GENERATION",
+        last_step_reached: "REPORT",
         sample_scenario_id: null,
       })
     ).toBe("/en/analyze/report");

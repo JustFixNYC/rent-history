@@ -6,6 +6,11 @@ import {
   listRhSampleScenarios,
 } from "../api";
 import { accountQueryKeys } from "../queryKeys";
+import type {
+  RhFinding,
+  RhFindingsStateResponse,
+  RhReviewQueue,
+} from "../types";
 
 export type UseRhSampleScenariosParams = {
   accessToken: string | undefined;
@@ -47,22 +52,38 @@ export const useApplyRhSampleScenario = () => {
       accessToken,
       historyId,
       scenarioId,
+      run_analysis,
     }: {
       accessToken: string;
       historyId: string;
-      scenarioId: string;
+      scenarioId?: string;
+      run_analysis?: boolean;
     }) =>
       applyRhSampleScenario(accessToken, {
         history_id: historyId,
-        scenario_id: scenarioId,
+        run_analysis: run_analysis ?? false,
+        ...(scenarioId !== undefined ? { scenario_id: scenarioId } : {}),
       }),
-    onSuccess: (_data, { scenarioId }) => {
-      void queryClient.invalidateQueries({
-        queryKey: accountQueryKeys.sampleScenarioDetail(scenarioId),
-      });
-      void queryClient.invalidateQueries({
-        queryKey: accountQueryKeys.histories(),
-      });
+    onSuccess: (data, { historyId, scenarioId, run_analysis }) => {
+      if (data.findings_current != null && data.review_queue != null) {
+        queryClient.setQueryData<RhFindingsStateResponse>(
+          accountQueryKeys.findingsState(historyId),
+          {
+            findings_current: data.findings_current as RhFinding[],
+            review_queue: data.review_queue as RhReviewQueue,
+          }
+        );
+      }
+      if (scenarioId) {
+        void queryClient.invalidateQueries({
+          queryKey: accountQueryKeys.sampleScenarioDetail(scenarioId),
+        });
+      }
+      if (scenarioId || run_analysis) {
+        void queryClient.invalidateQueries({
+          queryKey: accountQueryKeys.histories(),
+        });
+      }
     },
   });
 };
