@@ -1055,7 +1055,7 @@ msgid "Content TBD"
 msgstr ""
 
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:253
-#: src/Components/Pages/Scanner/FileUploadScreen.tsx:274
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:276
 #: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:258
 msgid "Continue"
 msgstr "Continuar"
@@ -1608,13 +1608,13 @@ msgid "timeline.copy.nonreg_end.explanation.tax"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
-msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
+msgid "timeline.copy.destab_prehstpa_viol.other_tax"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
-msgid "timeline.copy.destab_prehstpa_viol.other_tax"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
+msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
 msgstr ""
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:29
@@ -1868,7 +1868,7 @@ msgid "J51 expiration"
 msgstr ""
 
 #: src/Components/Pages/Scanner/FileUploadScreen.tsx:205
-msgid "JPEG, PNG, WebP, GIF, or PDF up to 15 MB each"
+msgid "JPEG, PNG, WebP, or GIF up to 15 MB each; PDF up to 40 MB"
 msgstr ""
 
 #: src/Components/Pages/Landing/Landing.tsx:170
@@ -2784,12 +2784,12 @@ msgstr ""
 #~ msgstr ""
 
 #: src/Components/Pages/Report/ReportEmailForm.tsx:222
-#: src/Components/Pages/Scanner/FileUploadScreen.tsx:231
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:233
 msgid "Remove"
 msgstr ""
 
 #. placeholder {0}: entry.file.name
-#: src/Components/Pages/Scanner/FileUploadScreen.tsx:229
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:231
 msgid "Remove {0}"
 msgstr ""
 
@@ -3064,7 +3064,7 @@ msgstr "Seleccionar estado del apt."
 msgid "Select Year"
 msgstr "Seleccionar año"
 
-#: src/Components/Pages/Scanner/FileUploadScreen.tsx:212
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:214
 msgid "Selected files"
 msgstr ""
 
@@ -3452,13 +3452,13 @@ msgid "timeline.copy.exempt_starting_year"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
-msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
+msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
-msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
+msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -4070,7 +4070,7 @@ msgstr ""
 msgid "Upload your rent history"
 msgstr ""
 
-#: src/Components/Pages/Scanner/FileUploadScreen.tsx:259
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:261
 msgid "Uploading your rent history… ({pagesUploaded} of {pagesTotal})"
 msgstr ""
 

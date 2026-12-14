@@ -1034,7 +1034,7 @@ msgid "Content TBD"
 msgstr "Content TBD"
 
 #: src/Components/Pages/ConfirmAddress/ConfirmAddress.tsx:253
-#: src/Components/Pages/Scanner/FileUploadScreen.tsx:274
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:276
 #: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:258
 msgid "Continue"
 msgstr "Continue"
@@ -1587,13 +1587,13 @@ msgid "timeline.copy.nonreg_end.explanation.tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired during the years of missing registration. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
-msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
+#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
+msgid "timeline.copy.destab_prehstpa_viol.other_tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired in {findingYear}. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabPrehstpaViolEvidence.tsx:213
-msgid "timeline.copy.destab_prehstpa_viol.other_tax"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:39
+msgid "timeline.copy.destab_posthstpa_viol.explanation.tax"
 msgstr "If the building participated in a <0/> like j51 or 421a, and that program expired in {findingYear}. But the laws around tax exemptions and rent stabilization are complex, learn more here."
 
 #: src/Components/Pages/RightsPages/AssertYourRights/content/AyrAskLandlordContent.tsx:29
@@ -1843,8 +1843,8 @@ msgid "J51 expiration"
 msgstr "J51 expiration"
 
 #: src/Components/Pages/Scanner/FileUploadScreen.tsx:205
-msgid "JPEG, PNG, WebP, GIF, or PDF up to 15 MB each"
-msgstr "JPEG, PNG, WebP, GIF, or PDF up to 15 MB each"
+msgid "JPEG, PNG, WebP, or GIF up to 15 MB each; PDF up to 40 MB"
+msgstr "JPEG, PNG, WebP, or GIF up to 15 MB each; PDF up to 40 MB"
 
 #: src/Components/Pages/Landing/Landing.tsx:170
 #: src/Components/Pages/PageLayout/Footer.tsx:101
@@ -2747,12 +2747,12 @@ msgstr "Receive your rent history by mail. Take the first step to learning about
 #~ msgstr "Recommended"
 
 #: src/Components/Pages/Report/ReportEmailForm.tsx:222
-#: src/Components/Pages/Scanner/FileUploadScreen.tsx:231
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:233
 msgid "Remove"
 msgstr "Remove"
 
 #. placeholder {0}: entry.file.name
-#: src/Components/Pages/Scanner/FileUploadScreen.tsx:229
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:231
 msgid "Remove {0}"
 msgstr "Remove {0}"
 
@@ -3027,7 +3027,7 @@ msgstr "Select Apt Stat"
 msgid "Select Year"
 msgstr "Select Year"
 
-#: src/Components/Pages/Scanner/FileUploadScreen.tsx:212
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:214
 msgid "Selected files"
 msgstr "Selected files"
 
@@ -3415,13 +3415,13 @@ msgid "timeline.copy.exempt_starting_year"
 msgstr "The apartment was listed as exempt from rent stabilization starting in year {year}."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
-msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
+msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
 msgstr "The apartment was listed as exempt starting in {findingYear}, which means it was destabilized."
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/DestabSubRehabPosthstpaEvidence.tsx:24
-msgid "timeline.copy.destab_sub_rehab_posthstpa.exempt_step"
+#: src/Components/TimelineElement/copy/paragraphs/DestabViolPosthstpaEvidence.tsx:17
+msgid "timeline.copy.destab_posthstpa_viol.exempt_step"
 msgstr "The apartment was listed as exempt starting in {findingYear}, which means it was destabilized."
 
 #. js-lingui-explicit-id
@@ -4033,7 +4033,7 @@ msgstr "Upload files instead"
 msgid "Upload your rent history"
 msgstr "Upload your rent history"
 
-#: src/Components/Pages/Scanner/FileUploadScreen.tsx:259
+#: src/Components/Pages/Scanner/FileUploadScreen.tsx:261
 msgid "Uploading your rent history… ({pagesUploaded} of {pagesTotal})"
 msgstr "Uploading your rent history… ({pagesUploaded} of {pagesTotal})"
 

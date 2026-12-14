@@ -3,6 +3,7 @@ import { getDocument } from "pdfjs-dist";
 import "./pdfJsWorker";
 import {
   MAX_PDF_PAGES_PER_FILE,
+  MAX_SCAN_PDF_SOURCE_FILE_BYTES,
   MAX_SCAN_SOURCE_FILE_BYTES,
   ToJpegPagesError,
 } from "./toJpegPages";
@@ -142,11 +143,15 @@ export async function validateScanUploadFileForSelection(
     };
   }
 
-  if (file.size > MAX_SCAN_SOURCE_FILE_BYTES) {
+  const maxFileBytes = isPdfFile(file)
+    ? MAX_SCAN_PDF_SOURCE_FILE_BYTES
+    : MAX_SCAN_SOURCE_FILE_BYTES;
+  if (file.size > maxFileBytes) {
     return {
       ok: false,
-      message:
-        "Each file must be 15 MB or smaller. Choose a smaller file or use Start scanning.",
+      message: isPdfFile(file)
+        ? "Each PDF must be 40 MB or smaller. Choose a smaller file or use Start scanning."
+        : "Each file must be 15 MB or smaller. Choose a smaller file or use Start scanning.",
     };
   }
 

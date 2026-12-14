@@ -3,6 +3,7 @@ import { getDocument } from "pdfjs-dist";
 import "./pdfJsWorker";
 
 export const MAX_SCAN_SOURCE_FILE_BYTES = 15 * 1024 * 1024;
+export const MAX_SCAN_PDF_SOURCE_FILE_BYTES = 40 * 1024 * 1024;
 export const MAX_PDF_PAGES_PER_FILE = 10;
 export const JPEG_ENCODE_QUALITY = 0.85;
 export const PDF_RENDER_SCALE = 2.0;
@@ -64,9 +65,14 @@ function assertFileCanBeConverted(file: File): void {
     );
   }
 
-  if (file.size > MAX_SCAN_SOURCE_FILE_BYTES) {
+  const maxBytes = isPdfFile(file)
+    ? MAX_SCAN_PDF_SOURCE_FILE_BYTES
+    : MAX_SCAN_SOURCE_FILE_BYTES;
+  if (file.size > maxBytes) {
     throw new ToJpegPagesError(
-      "Each file must be 15 MB or smaller. Choose a smaller file or use Start scanning."
+      isPdfFile(file)
+        ? "Each PDF must be 40 MB or smaller. Choose a smaller file or use Start scanning."
+        : "Each file must be 15 MB or smaller. Choose a smaller file or use Start scanning."
     );
   }
 

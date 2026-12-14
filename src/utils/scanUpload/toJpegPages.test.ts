@@ -11,6 +11,7 @@ vi.mock("./pdfJsWorker", () => ({}));
 
 import {
   JPEG_ENCODE_QUALITY,
+  MAX_SCAN_PDF_SOURCE_FILE_BYTES,
   MAX_SCAN_SOURCE_FILE_BYTES,
   PDF_RENDER_SCALE,
   ToJpegPagesError,
@@ -187,7 +188,7 @@ describe("toJpegPages", () => {
     });
   });
 
-  it("rejects files larger than 15 MB", async () => {
+  it("rejects images larger than 15 MB", async () => {
     const createImageBitmapMock = vi.fn();
     vi.stubGlobal("createImageBitmap", createImageBitmapMock);
 
@@ -199,6 +200,17 @@ describe("toJpegPages", () => {
         "Each file must be 15 MB or smaller. Choose a smaller file or use Start scanning.",
     });
     expect(createImageBitmapMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects PDFs larger than 40 MB", async () => {
+    const oversized = new Uint8Array(MAX_SCAN_PDF_SOURCE_FILE_BYTES + 1);
+    const file = makeFile(oversized, "huge.pdf", "application/pdf");
+
+    await expect(toJpegPages(file)).rejects.toMatchObject({
+      userMessage:
+        "Each PDF must be 40 MB or smaller. Choose a smaller file or use Start scanning.",
+    });
+    expect(mockGetDocument).not.toHaveBeenCalled();
   });
 
   it("rejects a PDF with more than 10 pages as a whole", async () => {

@@ -202,7 +202,9 @@ export const FileUploadScreen = ({
             )}
           </p>
           <p className="scanner-file-upload__dropzone-hint">
-            <Trans>JPEG, PNG, WebP, GIF, or PDF up to 15 MB each</Trans>
+            <Trans>
+              JPEG, PNG, WebP, or GIF up to 15 MB each; PDF up to 40 MB
+            </Trans>
           </p>
         </div>
 
