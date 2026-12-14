@@ -2129,7 +2129,7 @@ msgstr ""
 msgid "Loading scan previews…"
 msgstr ""
 
-#: src/Components/Pages/ScanReviewPage/ScanReviewPage.tsx:94
+#: src/Components/Pages/ScanReviewPage/ScanReviewPage.tsx:133
 msgid "Loading scan status…"
 msgstr ""
 
@@ -3362,13 +3362,13 @@ msgid "timeline.copy.outdated.rent_increase_step.pref"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
-msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
+msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
 msgstr ""
 
 #. js-lingui-explicit-id
-#: src/Components/TimelineElement/copy/paragraphs/NonregEndPrehstpaEvidence.tsx:17
-msgid "timeline.copy.nonreg_end.missing_reg_onward_glossary"
+#: src/Components/TimelineElement/copy/paragraphs/NonregEndRhEndsEvidence.tsx:25
+msgid "timeline.copy.nonreg_end_rh_ends.missing_reg_onward"
 msgstr ""
 
 #. js-lingui-explicit-id
@@ -3938,6 +3938,10 @@ msgstr ""
 
 #: src/Components/scanFlow/BootstrapPipelineErrorCallout.tsx:36
 msgid "Try again"
+msgstr ""
+
+#: src/Components/Pages/ScanReviewPage/ScanReviewPage.tsx:97
+msgid "Unable to clear prior scans. Please try again."
 msgstr ""
 
 #: src/Components/Pages/ScanReviewPage/ScanReviewFlow.tsx:210

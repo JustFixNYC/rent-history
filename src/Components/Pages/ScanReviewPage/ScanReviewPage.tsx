@@ -1,6 +1,8 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useLingui } from "@lingui/react";
+import { msg } from "@lingui/core/macro";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { AnalysisFlowProgress } from "../../AnalysisFlowProgress/AnalysisFlowProgress";
 import { BootstrapPipelineErrorCallout } from "../../scanFlow/BootstrapPipelineErrorCallout";
@@ -12,7 +14,11 @@ import {
   getRhAuthSession,
   getRhHistoryId,
 } from "../../../session/rhSessionStorage";
-import { useScanReviewBootstrapRestore } from "../../../api/account";
+import {
+  accountQueryKeys,
+  deleteAllRhScannedPages,
+  useScanReviewBootstrapRestore,
+} from "../../../api/account";
 import { ScanReviewErrorScreen } from "./ScanReviewErrorScreen";
 import { ScanReviewFlow } from "./ScanReviewFlow";
 import { ScanReviewRecoveryScreen } from "./ScanReviewRecoveryScreen";
@@ -20,15 +26,22 @@ import { ScanReviewTotalFailureScreen } from "./ScanReviewTotalFailureScreen";
 import { ScanReviewEntryScreen } from "./scanReviewModes";
 import { resolveScanReviewScreen } from "./scanReviewScreenState";
 import { getDhcrRentHistoryRequestUrl } from "./scanReviewExternalLinks";
-import { navigateToPreScan } from "../Scanner/scannerFlowUtils";
+import {
+  flowErrorFromApi,
+  navigateToPreScan,
+  requireRhScanContext,
+} from "../Scanner/scannerFlowUtils";
 import { analyzePath } from "../../../routes/analyzeRoutes";
 
 import "./ScanReviewScreen.scss";
 
 const ScanReviewPage = () => {
-  const { i18n } = useLingui();
+  const { _, i18n } = useLingui();
   const location = useLocation();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [isRescanPending, setIsRescanPending] = useState(false);
+  const [rescanError, setRescanError] = useState<string | null>(null);
 
   const locationState = location.state as ScanReviewLocationState | null;
   const accessToken = getRhAuthSession()?.accessToken;
@@ -62,6 +75,32 @@ const ScanReviewPage = () => {
   const handleRescan = useCallback(() => {
     navigateToPreScan(navigate, i18n.locale);
   }, [i18n.locale, navigate]);
+
+  const handleFullDocumentRescan = useCallback(async () => {
+    const context = requireRhScanContext(historyId);
+    if (!context) return;
+
+    const { token, historyId: activeHistoryId } = context;
+
+    setRescanError(null);
+    setIsRescanPending(true);
+    try {
+      await deleteAllRhScannedPages(token, activeHistoryId);
+      void queryClient.invalidateQueries({
+        queryKey: accountQueryKeys.scanPipelineStatus(activeHistoryId),
+      });
+      navigateToPreScan(navigate, i18n.locale);
+    } catch (error) {
+      setRescanError(
+        flowErrorFromApi(
+          error,
+          _(msg`Unable to clear prior scans. Please try again.`)
+        )
+      );
+    } finally {
+      setIsRescanPending(false);
+    }
+  }, [_, historyId, i18n.locale, navigate, queryClient]);
 
   const handleComeBackLater = useCallback(() => {
     navigate(analyzePath(i18n.locale, "account"));
@@ -111,7 +150,9 @@ const ScanReviewPage = () => {
         return (
           <ScanReviewRecoveryScreen
             recoveryConfig={screenState.recoveryConfig}
-            onPrimaryAction={handleRescan}
+            isRescanPending={isRescanPending}
+            rescanError={rescanError}
+            onPrimaryAction={handleFullDocumentRescan}
           />
         );
 
@@ -119,7 +160,9 @@ const ScanReviewPage = () => {
         return (
           <ScanReviewRecoveryScreen
             recoveryConfig={screenState.recoveryConfig}
-            onPrimaryAction={handleRescan}
+            isRescanPending={isRescanPending}
+            rescanError={rescanError}
+            onPrimaryAction={handleFullDocumentRescan}
             onSecondaryAction={handleRequestRentHistory}
           />
         );
@@ -145,7 +188,13 @@ const ScanReviewPage = () => {
 
       case ScanReviewEntryScreen.incrementalFlow:
         if (!accessToken || !historyId) {
-          return <ScanReviewTotalFailureScreen onTotalRescan={handleRescan} />;
+          return (
+            <ScanReviewTotalFailureScreen
+              isRescanPending={isRescanPending}
+              rescanError={rescanError}
+              onTotalRescan={handleFullDocumentRescan}
+            />
+          );
         }
 
         return (
@@ -162,7 +211,13 @@ const ScanReviewPage = () => {
         );
 
       case ScanReviewEntryScreen.totalFailure:
-        return <ScanReviewTotalFailureScreen onTotalRescan={handleRescan} />;
+        return (
+          <ScanReviewTotalFailureScreen
+            isRescanPending={isRescanPending}
+            rescanError={rescanError}
+            onTotalRescan={handleFullDocumentRescan}
+          />
+        );
     }
   };
 
