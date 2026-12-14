@@ -1,7 +1,7 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { I18nProvider } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { PreScanScreen } from "./PreScanScreen";
 
@@ -19,6 +19,10 @@ const renderPreScan = (
 };
 
 describe("PreScanScreen", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
   it("shows Start scanning in default variant", () => {
     renderPreScan();
     expect(
@@ -35,5 +39,47 @@ describe("PreScanScreen", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Skip or Re-scan" }));
     expect(onSkipOrRescan).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows Upload files instead when onUploadFilesInstead is provided", () => {
+    const onUploadFilesInstead = vi.fn();
+    renderPreScan({ onUploadFilesInstead });
+
+    const uploadButton = screen.getByRole("button", {
+      name: "Upload files instead",
+    });
+    fireEvent.click(uploadButton);
+    expect(onUploadFilesInstead).toHaveBeenCalledTimes(1);
+  });
+
+  it("enables upload when history is ready even if scanner init is pending", () => {
+    renderPreScan({
+      onUploadFilesInstead: vi.fn(),
+      historyCreatePhase: "ready",
+      scannerInitStatus: "pending",
+      startDisabled: true,
+    });
+
+    expect(
+      screen.getByRole("button", { name: "Upload files instead" })
+    ).not.toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Start scanning" })
+    ).toBeDisabled();
+  });
+
+  it("shows Skip or Re-scan and upload in postCompileReturn variant", () => {
+    renderPreScan({
+      variant: "postCompileReturn",
+      onSkipOrRescan: vi.fn(),
+      onUploadFilesInstead: vi.fn(),
+    });
+
+    expect(
+      screen.getByRole("button", { name: "Skip or Re-scan" })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Upload files instead" })
+    ).toBeInTheDocument();
   });
 });

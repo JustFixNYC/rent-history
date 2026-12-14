@@ -16,6 +16,7 @@ import Scanner from "./Scanner";
 import { AccountApiError } from "../../../api/account";
 import * as accountApi from "../../../api/account/api";
 import { uploadScan } from "../../../api/account/scanPresign";
+import * as toJpegPagesModule from "../../../utils/scanUpload/toJpegPages";
 import * as scannerOverlay from "./scanner-overlay";
 import {
   clearRhAuthSession,
@@ -147,6 +148,16 @@ vi.mock("../../EmblaCarousel/EmblaCarousel", () => ({
   default: () => null,
 }));
 
+vi.mock("../../../utils/scanUpload/toJpegPages", async (importOriginal) => {
+  const actual = await importOriginal<
+    typeof import("../../../utils/scanUpload/toJpegPages")
+  >();
+  return {
+    ...actual,
+    toJpegPages: vi.fn(),
+  };
+});
+
 vi.mock("./scanner-overlay", async () => {
   const actual = await vi.importActual<typeof import("./scanner-overlay")>(
     "./scanner-overlay"
@@ -261,6 +272,31 @@ const clickStartScanning = async () => {
     name: "Start scanning",
   });
   fireEvent.click(startButton);
+};
+
+const goToFileUploadPhase = async () => {
+  const uploadLink = await screen.findByRole("button", {
+    name: "Upload files instead",
+  });
+  fireEvent.click(uploadLink);
+  await screen.findByTestId("file-upload-dropzone");
+};
+
+const selectFileOnUploadScreen = async (file: File) => {
+  const input = screen.getByTestId("file-upload-input");
+  Object.defineProperty(input, "files", {
+    configurable: true,
+    value: [file],
+  });
+  fireEvent.change(input);
+  await waitFor(() => {
+    expect(screen.queryByText("Checking files…")).not.toBeInTheDocument();
+    expect(screen.getByText(file.name)).toBeInTheDocument();
+  });
+};
+
+const clickUploadContinue = () => {
+  fireEvent.click(screen.getByRole("button", { name: "Continue" }));
 };
 
 const advanceToScanComplete = async () => {
@@ -1099,6 +1135,160 @@ describe("Scanner postCompileReturn mode", () => {
     await waitFor(() => {
       expect(scannerHarness.lastInstance?.launch).toHaveBeenCalled();
     });
+  });
+});
+
+describe("Scanner file upload path", () => {
+  const jpegBlob = () => new Blob(["jpeg"], { type: "image/jpeg" });
+
+  beforeEach(() => {
+    cleanup();
+    window.sessionStorage.clear();
+    setRhAuthSession(tokenPayload);
+    setRhHistoryId(historyId);
+    mockBootstrapNoRestorablePages();
+    vi.mocked(toJpegPagesModule.toJpegPages).mockResolvedValue([jpegBlob()]);
+    vi.mocked(uploadScan).mockResolvedValue(undefined);
+    vi.mocked(accountApi.finalizeRhHistoryScan).mockResolvedValue({
+      status: "ok",
+      expected_page_count: 1,
+      uploads_observed_count: 1,
+      pages_landed_count: 1,
+      pages_terminal_count: 1,
+      scan_pipeline_status: "awaiting_uploads",
+    });
+    vi.stubGlobal("crypto", {
+      randomUUID: vi.fn().mockReturnValue("upload-page-uuid"),
+    });
+  });
+
+  afterEach(() => {
+    vi.clearAllMocks();
+    window.sessionStorage.clear();
+    clearRhAuthSession();
+  });
+
+  it("uploads JPEG pages, finalizes, and navigates to compiling", async () => {
+    renderScanner();
+    await goToFileUploadPhase();
+
+    const png = new File(["img"], "page.png", { type: "image/png" });
+    await selectFileOnUploadScreen(png);
+    clickUploadContinue();
+
+    await waitFor(() => {
+      expect(uploadScan).toHaveBeenCalledWith(
+        `1/${historyId}/upload-page-uuid.jpg`,
+        expect.any(Blob),
+        { retries: 1 }
+      );
+      expect(accountApi.finalizeRhHistoryScan).toHaveBeenCalledWith(
+        "access-token",
+        finalizeScanRequest()
+      );
+      expect(navigateMock).toHaveBeenCalledWith("/en/analyze/compiling", {
+        replace: true,
+      });
+    });
+  });
+
+  it("returns to pre-scan without compiling when all uploads fail", async () => {
+    vi.mocked(uploadScan).mockRejectedValue(new Error("upload failed"));
+
+    renderScanner();
+    await goToFileUploadPhase();
+    await selectFileOnUploadScreen(
+      new File(["img"], "page.png", { type: "image/png" })
+    );
+    clickUploadContinue();
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole("button", { name: "Start scanning" })
+      ).toBeInTheDocument();
+    });
+    expect(accountApi.finalizeRhHistoryScan).not.toHaveBeenCalled();
+    expect(navigateMock).not.toHaveBeenCalledWith(
+      "/en/analyze/compiling",
+      expect.anything()
+    );
+  });
+
+  it("finalizes when some uploads fail but at least one succeeds", async () => {
+    vi.mocked(uploadScan)
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error("upload failed"));
+    vi.stubGlobal("crypto", {
+      randomUUID: vi
+        .fn()
+        .mockReturnValueOnce("page-a")
+        .mockReturnValueOnce("page-b"),
+    });
+
+    renderScanner();
+    await goToFileUploadPhase();
+    await selectFileOnUploadScreen(
+      new File(["a"], "page-a.png", { type: "image/png" })
+    );
+    await selectFileOnUploadScreen(
+      new File(["b"], "page-b.png", { type: "image/png" })
+    );
+    clickUploadContinue();
+
+    await waitFor(() => {
+      expect(uploadScan).toHaveBeenCalledTimes(2);
+      expect(accountApi.finalizeRhHistoryScan).toHaveBeenCalledWith(
+        "access-token",
+        finalizeScanRequest()
+      );
+      expect(navigateMock).toHaveBeenCalledWith("/en/analyze/compiling", {
+        replace: true,
+      });
+    });
+  });
+
+  it("navigates to scan-review with failedUploadCount when finalize fails after uploads", async () => {
+    vi.mocked(uploadScan)
+      .mockResolvedValueOnce(undefined)
+      .mockRejectedValueOnce(new Error("upload failed"));
+    vi.mocked(accountApi.finalizeRhHistoryScan).mockRejectedValueOnce(
+      new AccountApiError(400, {
+        error: "finalize failed",
+        error_code: "validation_error",
+      })
+    );
+    vi.stubGlobal("crypto", {
+      randomUUID: vi
+        .fn()
+        .mockReturnValueOnce("page-a")
+        .mockReturnValueOnce("page-b"),
+    });
+
+    renderScanner();
+    await goToFileUploadPhase();
+    await selectFileOnUploadScreen(
+      new File(["a"], "page-a.png", { type: "image/png" })
+    );
+    await selectFileOnUploadScreen(
+      new File(["b"], "page-b.png", { type: "image/png" })
+    );
+    clickUploadContinue();
+
+    await waitFor(() => {
+      expect(navigateMock).toHaveBeenCalledWith("/en/analyze/scan-review", {
+        replace: true,
+        state: expect.objectContaining({
+          failedUploadCount: 1,
+        }),
+      });
+    });
+  });
+
+  it("does not launch Dynamsoft when using file upload", async () => {
+    renderScanner();
+    await goToFileUploadPhase();
+
+    expect(scannerHarness.lastInstance?.launch).not.toHaveBeenCalled();
   });
 });
 

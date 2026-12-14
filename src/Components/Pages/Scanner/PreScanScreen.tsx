@@ -2,6 +2,8 @@ import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 
+import { LinkStyledButton } from "@justfixnyc/component-library";
+
 import { StepNumberBadge } from "../../StepNumberBadge/StepNumberBadge";
 import { FlowNav } from "../../FlowNav";
 
@@ -21,6 +23,8 @@ export type PreScanScreenProps = {
   onStartScanning: () => void;
   /** When `postCompileReturn`, opens Skip/Re-scan modal instead of launching scanner. */
   onSkipOrRescan?: () => void;
+  onUploadFilesInstead?: () => void;
+  uploadDisabled?: boolean;
   variant?: PreScanScreenVariant;
   startDisabled?: boolean;
   historyCreatePhase?: "idle" | "creating" | "ready" | "error";
@@ -33,6 +37,8 @@ export const PreScanScreen = ({
   onBack,
   onStartScanning,
   onSkipOrRescan,
+  onUploadFilesInstead,
+  uploadDisabled = false,
   variant = "default",
   startDisabled = false,
   historyCreatePhase = "ready",
@@ -42,11 +48,12 @@ export const PreScanScreen = ({
 }: PreScanScreenProps) => {
   const { _ } = useLingui();
 
+  const historyReady = historyCreatePhase === "ready" && !historyCreateError;
+
   const canStart =
-    historyCreatePhase === "ready" &&
-    scannerInitStatus === "ready" &&
-    !startDisabled &&
-    !historyCreateError;
+    historyReady && scannerInitStatus === "ready" && !startDisabled;
+
+  const canUpload = historyReady && !uploadDisabled;
 
   const isPostCompileReturn = variant === "postCompileReturn";
   const handleNext = isPostCompileReturn
@@ -110,15 +117,30 @@ export const PreScanScreen = ({
         </p>
       )}
 
-      <FlowNav
-        onBack={onBack}
-        onNext={handleNext}
-        backDisabled={historyCreatePhase === "creating"}
-        nextDisabled={!canStart}
-        nextLabel={
-          isPostCompileReturn ? _(msg`Skip or Re-scan`) : _(msg`Start scanning`)
-        }
-      />
+      <div className="scanner-pre-scan__footer">
+        {onUploadFilesInstead && (
+          <LinkStyledButton
+            type="button"
+            className="scanner-pre-scan__upload-link"
+            onClick={onUploadFilesInstead}
+            disabled={!canUpload}
+            data-testid="pre-scan-upload-files"
+          >
+            <Trans>Upload files instead</Trans>
+          </LinkStyledButton>
+        )}
+        <FlowNav
+          onBack={onBack}
+          onNext={handleNext}
+          backDisabled={historyCreatePhase === "creating"}
+          nextDisabled={!canStart}
+          nextLabel={
+            isPostCompileReturn
+              ? _(msg`Skip or Re-scan`)
+              : _(msg`Start scanning`)
+          }
+        />
+      </div>
     </div>
   );
 };

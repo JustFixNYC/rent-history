@@ -1,4 +1,8 @@
-export type ScannerPhase = "pre-scan" | "scanning" | "camera-access";
+export type ScannerPhase =
+  | "pre-scan"
+  | "file-upload"
+  | "scanning"
+  | "camera-access";
 
 export type LaunchFailureReason =
   | "not_ready"
