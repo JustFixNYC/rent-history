@@ -8,6 +8,7 @@ import {
   resolveCatalogSelectionFromScenarioId,
   resolveScenariosForSelection,
   scenariosWithTimelineSlug,
+  uniqueTimelineSlugsFromScenarios,
 } from "./sampleDataCatalogLogic";
 
 const DESTAB_SUMMARY: RhSampleScenarioSummary = {
@@ -19,19 +20,63 @@ const DESTAB_SUMMARY: RhSampleScenarioSummary = {
   review_notes: "Review notes",
 };
 
+const DESTAB_HRVD_SUMMARY: RhSampleScenarioSummary = {
+  id: "destab_hrvd_viol_prehstpa",
+  label: "Pre-HSTPA HRVD-noted destabilization (viol)",
+  description: "Fixture",
+  expected_timeline_slugs: ["destab__hrvd__viol__prehstpa"],
+  expected_finding_types: ["HRVD", "OVERCHARGE_PREHSTPA"],
+  review_notes: "Review notes",
+};
+
+const UI_NOT_READY_SUMMARY: RhSampleScenarioSummary = {
+  id: "future_timeline_slug",
+  label: "BE-only slug",
+  description: "Fixture",
+  expected_timeline_slugs: ["destab__future__not_in_composers"],
+  expected_finding_types: ["HRVD"],
+  review_notes: "",
+};
+
 const scenarios = [DESTAB_SUMMARY];
+const bothDestabScenarios = [DESTAB_SUMMARY, DESTAB_HRVD_SUMMARY];
 
 describe("sampleDataCatalogLogic", () => {
+  it("collects unique sorted timeline slugs from scenarios", () => {
+    expect(uniqueTimelineSlugsFromScenarios(bothDestabScenarios)).toEqual([
+      "destab__hrvd__viol__prehstpa",
+      "destab__viol__prehstpa",
+    ]);
+  });
+
   it("enables destab timeline slug when fixture and UI exist", () => {
     expect(
       getTimelineTypeOptionState(scenarios, "destab__viol__prehstpa")
     ).toEqual({ kind: "enabled" });
   });
 
+  it("enables destab hrvd timeline slug when fixture and UI exist", () => {
+    expect(
+      getTimelineTypeOptionState(
+        bothDestabScenarios,
+        "destab__hrvd__viol__prehstpa"
+      )
+    ).toEqual({ kind: "enabled" });
+  });
+
   it("disables timeline slug when report UI is not ready", () => {
     expect(
-      getTimelineTypeOptionState(scenarios, "destab__viol__posthstpa")
+      getTimelineTypeOptionState(
+        [UI_NOT_READY_SUMMARY],
+        "destab__future__not_in_composers"
+      )
     ).toEqual({ kind: "disabled", reason: "ui_not_ready" });
+  });
+
+  it("disables timeline slug when no fixture in catalog", () => {
+    expect(
+      getTimelineTypeOptionState(scenarios, "destab__viol__posthstpa")
+    ).toEqual({ kind: "disabled", reason: "no_fixture" });
   });
 
   it("disables finding type without fixture", () => {
@@ -63,6 +108,18 @@ describe("sampleDataCatalogLogic", () => {
     ).toEqual({
       mode: "timeline",
       selectedSlug: "destab__viol__prehstpa",
+    });
+  });
+
+  it("derives catalog selection for hrvd destab deep links", () => {
+    expect(
+      resolveCatalogSelectionFromScenarioId(
+        bothDestabScenarios,
+        "destab_hrvd_viol_prehstpa"
+      )
+    ).toEqual({
+      mode: "timeline",
+      selectedSlug: "destab__hrvd__viol__prehstpa",
     });
   });
 
