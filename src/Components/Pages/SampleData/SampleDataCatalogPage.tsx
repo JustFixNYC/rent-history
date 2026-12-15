@@ -19,11 +19,11 @@ import { sampleDataPath } from "./sampleDataRoutes";
 import { useEnsureHistoryId } from "./useEnsureHistoryId";
 import {
   ALL_SAMPLE_FINDING_TYPE_SLUGS,
-  ALL_SAMPLE_TIMELINE_TYPE_SLUGS,
   getFindingTypeOptionState,
   getTimelineTypeOptionState,
   resolveCatalogSelectionFromScenarioId,
   resolveScenariosForSelection,
+  uniqueTimelineSlugsFromScenarios,
   type SampleCatalogSelectionMode,
   type TypeOptionState,
 } from "./sampleDataCatalogLogic";
@@ -138,9 +138,14 @@ const SampleDataCatalogPage = () => {
   const sampleDisabledOnServer =
     isError && isAccountApiError(error) && error.status === 404;
 
+  const timelineSlugOptions = useMemo(
+    () => uniqueTimelineSlugsFromScenarios(scenarios),
+    [scenarios]
+  );
+
   const slugOptions =
     selectionMode === "timeline"
-      ? ALL_SAMPLE_TIMELINE_TYPE_SLUGS
+      ? timelineSlugOptions
       : ALL_SAMPLE_FINDING_TYPE_SLUGS;
 
   const handleModeChange = (mode: SampleCatalogSelectionMode) => {
